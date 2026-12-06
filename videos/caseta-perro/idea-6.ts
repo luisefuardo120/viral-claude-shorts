@@ -1,0 +1,40 @@
+// Idea propia 6. Guion: Guiones/6 - La puerta de la caseta de tu perro NO va en el medio.txt
+// La caseta va cambiando: grande en el suelo → con patas → talla justa → puerta a un lado → con solapa.
+import { Idea } from "../motor/idea";
+
+export const IDEA: Idea = {
+  titulo: "La puerta de la caseta de tu perro NO va en el medio",
+  subir: "La puerta de la caseta de tu perro NO va en el medio 🐶",
+  tags: "#perros #caseta #mascotas #cuidadoanimal #shorts",
+  animal: "perro",
+  cuantos: 1,
+  recinto: "ninguno",
+  lugar: "jardin",
+  musica: "curioso",
+  momentos: [
+    { en: "puerta", pon: "caseta-solapa", donde: [0, -0.45], uno: { donde: [0.55, 0.35], accion: "contento" } },
+    { en: "nunca", problema: "alerta", donde: [0.55, 0.35] },
+    { en: "caja", quita: "caseta-solapa", pon: "caseta-suelo", donde: [0, -0.45], uno: { donde: [0.6, 0.35], accion: "nada" } },
+    { en: "frío", problema: "frio", donde: [0.6, 0.35], uno: { accion: "temblar" } },
+    { en: "húmedo", problema: "agua", donde: [0.6, 0.35] },
+    { en: "patas", quita: "caseta-suelo", pon: "caseta-patas", donde: [0, -0.45] },
+    { en: ["eso es", 1], nombre: "el suelo elevado", uno: { accion: "contento" } },
+    { en: "enorme", problema: "frio", donde: [0.6, 0.35], uno: { accion: "temblar" } },
+    { en: "haces", quita: "caseta-patas", pon: "caseta-justa", donde: [0, -0.45], uno: { accion: "nada" } },
+    { en: "tumbarse", uno: { accion: "dormir" } },
+    { en: ["eso es", 2], nombre: "la talla justa", uno: { accion: "contento" } },
+    { en: ["medio", 2], problema: "alerta", donde: [0, 0.1] },
+    { en: "viento", problema: "frio", donde: [0.6, 0.35], uno: { accion: "temblar" } },
+    { en: "lluvia", problema: "agua", donde: [0.6, 0.35] },
+    { en: "mueves", quita: "caseta-justa", pon: "caseta-lado", donde: [0, -0.45], uno: { accion: "nada" } },
+    { en: "acurruca", uno: { donde: [-0.25, 0.25], accion: "dormir" } },
+    { en: ["eso es", 3], nombre: "la puerta desplazada" },
+    { en: "invierno", noche: true, problema: "frio", donde: [-0.25, 0.25], uno: { accion: "temblar" } },
+    { en: "cortina", quita: "caseta-lado", pon: "caseta-solapa", donde: [0, -0.45], uno: { accion: "dormir" } },
+    { en: ["eso es", 4], nombre: "la solapa", noche: false, uno: { donde: [0.55, 0.35], accion: "contento" } },
+    { en: "mantas", pon: "manta", donde: [0.55, 0.75], problema: "alerta" },
+    { en: "congelan", problema: "frio", donde: [0.55, 0.75] },
+    { en: "paja", quita: "manta", pon: "paja", donde: [0.45, 0.75], tam: 0.45, uno: { accion: "nada" } },
+    { en: "abajo", uno: { accion: "contento" } },
+  ],
+};
