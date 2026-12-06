@@ -1,5 +1,5 @@
 --- a/src/motor/Short.tsx	2026-12-01 14:39:04.000000000 +0000
-+++ b/src/motor/Short.tsx	2026-12-06 05:44:35.393523662 +0000
++++ b/src/motor/Short.tsx	2026-12-06 06:35:11.158308261 +0000
 @@ -177,6 +177,7 @@
        return [x, yS + (r.agua ? 1.0 : 0.4), z];
      };
@@ -90,6 +90,21 @@
        {texto}
      </div>
    );
+@@ -497,12 +536,12 @@
+ 
+   return (
+     <AbsoluteFill style={{ background: C.pared }}>
+-      <AbsoluteFill style={{ filter: `saturate(0.92) brightness(${1 - noche * 0.35})` }}>
++      <AbsoluteFill style={{ filter: `saturate(0.92) brightness(${1 - noche * 0.15})` }}>
+         <ThreeCanvas width={width} height={height} gl={{ antialias: true }}>
+           <Escena idea={idea} hechos={hechos} mundo={mundo} lista={lista} />
+         </ThreeCanvas>
+       </AbsoluteFill>
+-      {noche > 0 && <AbsoluteFill style={{ background: "#1c2a5a", mixBlendMode: "multiply", opacity: noche * 0.45 }} />}
++      {noche > 0 && <AbsoluteFill style={{ background: "#3a5aa8", mixBlendMode: "multiply", opacity: noche * 0.35 }} />}
+ 
+       {hechos
+         .filter((h) => h.problema)
 @@ -521,7 +560,15 @@
          .map((h, k) => (
            <Nombre key={k} texto={h.nombre!} t={t} desde={h.t} hasta={siguiente(h)} />
@@ -133,22 +148,23 @@
    momentos: Momento[];
  };
 --- a/src/motor/objetos.ts	2026-12-01 14:30:32.000000000 +0000
-+++ b/src/motor/objetos.ts	2026-12-06 04:45:06.687590092 +0000
-@@ -730,6 +730,33 @@
++++ b/src/motor/objetos.ts	2026-12-06 06:35:11.157221092 +0000
+@@ -730,6 +730,34 @@
    return { g, radio: 0.5, alto: 0.7 };
  };
  
 +
 +// ================================================================ CASETA DEL PERRO (añadida para Curiosfera)
 +// grande: demasiado amplia para calentarla; patas: suelo elevado; lado: puerta desplazada a un lado; solapa: cortina en la puerta
-+const caseta = (o: { grande?: boolean; patas?: boolean; lado?: boolean; solapa?: boolean }) => (): Objeto => {
++const caseta = (o: { grande?: boolean; patas?: boolean; lado?: boolean; solapa?: boolean; corte?: boolean }) => (): Objeto => {
 +  const g = new THREE.Group();
 +  const an = o.grande ? 2.6 : 1.7, fo = o.grande ? 1.9 : 1.3, al = o.grande ? 1.7 : 1.3, y0 = o.patas ? 0.32 : 0;
 +  const madera = "#d3ad80", pw = 0.62, ph = 0.82, px = o.lado ? -an / 2 + 0.2 + pw / 2 : 0;
 +  if (o.patas) for (const sx of [-1, 1]) for (const sz of [-1, 1]) caja(g, [0.14, y0, 0.14], [sx * (an / 2 - 0.12), y0 / 2, sz * (fo / 2 - 0.12)], C.maderaOscura, false);
 +  caja(g, [an, 0.08, fo], [0, y0 + 0.04, 0], C.maderaOscura, false);
 +  caja(g, [an, al, 0.08], [0, y0 + al / 2, -fo / 2], madera, true);
-+  for (const s of [-1, 1]) caja(g, [0.08, al, fo], [s * an / 2, y0 + al / 2, 0], madera, true);
++  for (const s of [-1, 1]) if (!(o.corte && s === 1)) caja(g, [0.08, al, fo], [s * an / 2, y0 + al / 2, 0], madera, true);   // corte: sin la pared derecha, para ver dentro
++  if (o.corte) caja(g, [0.02, al, 0.08], [an / 2, y0 + al / 2, fo / 2], "#8a6a4a", false);
 +  // frente con el hueco de la puerta: panel izquierdo, panel derecho y dintel
 +  const izq = px - pw / 2 + an / 2, der = an / 2 - (px + pw / 2);
 +  if (izq > 0.02) caja(g, [izq, al, 0.08], [-an / 2 + izq / 2, y0 + al / 2, fo / 2], madera, true);
@@ -162,13 +178,13 @@
 +  for (const s of [-1, 1]) { const geo = new THREE.ExtrudeGeometry(tri, { depth: 0.08, bevelEnabled: false }); geo.translate(0, 0, -0.04); pieza(g, geo, madera, [s * an / 2, y0 + al, 0], { rot: [0, Math.PI / 2, 0] }); }
 +  // tejado a dos aguas
 +  for (const s of [-1, 1]) caja(g, [an + 0.3, 0.09, fo * 0.62], [0, y0 + al + fo * 0.17, s * fo * 0.26], "#c0614f", true, [s * 0.62, 0, 0]);
-+  return { g, radio: Math.max(an, fo) / 2 + 0.1, alto: y0 + al + 0.5 };
++  return { g, radio: o.corte ? 0.05 : Math.max(an, fo) / 2 + 0.1, alto: y0 + al + 0.5 };   // corte: el perro puede entrar
 +};
 +
  // ---------------------------------------------------------------- registro
  export const CREAR: Record<string, () => Objeto> = {
    // pollitos
-@@ -766,6 +793,11 @@
+@@ -766,6 +794,13 @@
    parque,
    pelota,
    "cuenco-agua": cuencoAgua,
@@ -177,6 +193,8 @@
 +  "caseta-justa": caseta({ patas: true }),
 +  "caseta-lado": caseta({ patas: true, lado: true }),
 +  "caseta-solapa": caseta({ patas: true, lado: true, solapa: true }),
++  "caseta-corte": caseta({ patas: true, lado: true, corte: true }),
++  "caseta-corte-solapa": caseta({ patas: true, lado: true, solapa: true, corte: true }),
    // genéricos
    termometro,
    ventilador,
