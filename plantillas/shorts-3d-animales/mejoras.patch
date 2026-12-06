@@ -1,5 +1,15 @@
---- a/src/motor/Short.tsx	2026-12-01 14:39:04.000000000 +0000
-+++ b/src/motor/Short.tsx	2026-12-06 07:29:51.306513535 +0000
+diff -ruN a/remotion.config.ts b/remotion.config.ts
+--- a/remotion.config.ts	2026-12-06 16:42:40.062229055 +0000
++++ b/remotion.config.ts	2026-12-06 16:42:40.038418429 +0000
+@@ -6,3 +6,5 @@
+ Config.setJpegQuality(95);
+ // en ordenadores lentos los fondos tardan en cargar
+ Config.setDelayRenderTimeoutInMilliseconds(300000);
++// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
++if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
+diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
+--- a/src/motor/Short.tsx	2026-12-06 16:42:40.061515094 +0000
++++ b/src/motor/Short.tsx	2026-12-06 16:42:40.026701634 +0000
 @@ -177,6 +177,8 @@
        return [x, yS + (r.agua ? 1.0 : 0.4), z];
      };
@@ -141,8 +151,21 @@
  
        {!sinVoz && voz && <Audio src={staticFile(voz)} />}
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
---- a/src/motor/idea.ts	2026-12-01 14:35:20.000000000 +0000
-+++ b/src/motor/idea.ts	2026-12-06 07:29:51.305977607 +0000
+diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
+--- a/src/motor/animales.ts	2026-12-06 16:42:40.062110741 +0000
++++ b/src/motor/animales.ts	2026-12-06 16:42:40.034792189 +0000
+@@ -541,7 +541,7 @@
+       const abrir = e.accion === "resbalar" ? k : 0;
+       patas[0].rotation.z = abrir * 0.6;
+       patas[1].rotation.z = -abrir * 0.6;
+-      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0);
++      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0).lerp(new THREE.Color("#b8c4d9"), e.accion === "temblar" ? k * 0.55 : 0);   // con frío: se pone gris azulado
+     },
+   };
+ };
+diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
+--- a/src/motor/idea.ts	2026-12-06 16:42:40.061700531 +0000
++++ b/src/motor/idea.ts	2026-12-06 16:42:40.029233886 +0000
 @@ -37,6 +37,8 @@
    donde?: Donde;
    /** Tamaño del objeto (1 = normal). */
@@ -175,9 +198,74 @@
 +  clave?: string[];
    momentos: Momento[];
  };
---- a/src/motor/objetos.ts	2026-12-01 14:30:32.000000000 +0000
-+++ b/src/motor/objetos.ts	2026-12-06 07:27:52.277604878 +0000
-@@ -730,6 +730,34 @@
+diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
+--- a/src/motor/objetos.ts	2026-12-06 16:42:40.061775868 +0000
++++ b/src/motor/objetos.ts	2026-12-06 16:42:40.031643529 +0000
+@@ -466,14 +466,59 @@
+ };
+ 
+ // ================================================================ PERROS
+-const camaPerro = (): Objeto => {
++const camaPerro = (borde = "#8fb8d9", fondo = "#f2e6d0") => (): Objeto => {
+   const g = new THREE.Group();
+-  const borde = new THREE.TorusGeometry(0.85, 0.28, 16, 40);
+-  pieza(g, borde, "#8fb8d9", [0, 0.28, 0], { rot: [Math.PI / 2, 0, 0], redondo: true, grueso: 0.04 });
+-  cilindro(g, 0.85, 0.85, 0.2, [0, 0.12, 0], "#f2e6d0", { lados: 40 });
++  const aro = new THREE.TorusGeometry(0.85, 0.28, 16, 40);
++  pieza(g, aro, borde, [0, 0.28, 0], { rot: [Math.PI / 2, 0, 0], redondo: true, grueso: 0.04 });
++  cilindro(g, 0.85, 0.85, 0.2, [0, 0.12, 0], fondo, { lados: 40 });
+   return { g, radio: 1.13, alto: 0.56 };
+ };
+ 
++/** Catre elevado (cama de verano): marco con cuatro patas y una tela tensa que deja pasar el aire por debajo. */
++const camaElevada = (): Objeto => {
++  const g = new THREE.Group();
++  const an = 2.0, fo = 1.4, y = 0.42, tubo = "#6f8fae";
++  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cilindro(g, 0.05, 0.06, y, [sx * (an / 2 - 0.06), y / 2, sz * (fo / 2 - 0.06)], tubo, { lados: 10 });
++  for (const sz of [-1, 1]) palo(g, 0.055, an, [0, y, sz * (fo / 2 - 0.06)], tubo);
++  for (const sx of [-1, 1]) palo(g, 0.055, fo, [sx * (an / 2 - 0.06), y, 0], tubo, [Math.PI / 2, 0, 0]);
++  // la tela tensa, con rejilla para que se vea que transpira
++  caja(g, [an - 0.16, 0.035, fo - 0.16], [0, y + 0.005, 0], "#9fd3c7");
++  const rej = new THREE.Group();
++  for (let i = -4; i <= 4; i++) caja(rej, [0.015, 0.004, fo - 0.24], [i * 0.2, y + 0.026, 0], "#7fb9ac");
++  for (let k = -2; k <= 2; k++) caja(rej, [an - 0.24, 0.004, 0.015], [0, y + 0.027, k * 0.22], "#7fb9ac");
++  g.add(rej);
++  return { g, radio: 1.1, alto: y + 0.06 };
++};
++
++/** Cama nido (cama de invierno): bordes altos y mullidos, casi cerrada, con una capota detrás. */
++const camaNido = (): Objeto => {
++  const g = new THREE.Group();
++  const r = 0.85, col = "#c99a7a", dentro = "#f3e3cf";
++  cilindro(g, r, r, 0.16, [0, 0.08, 0], dentro, { lados: 40 });
++  // pared alta y gruesa (abierta delante para que se vea al perro)
++  const perfil = [new THREE.Vector2(r - 0.18, 0.12), new THREE.Vector2(r + 0.12, 0.0), new THREE.Vector2(r + 0.2, 0.3), new THREE.Vector2(r + 0.12, 0.62), new THREE.Vector2(r - 0.05, 0.66), new THREE.Vector2(r - 0.2, 0.45), new THREE.Vector2(r - 0.18, 0.12)];
++  const pared = new THREE.LatheGeometry(perfil, 40, Math.PI * 0.22, Math.PI * 1.56);
++  pieza(g, pared, mat(col, false, { side: THREE.DoubleSide }), [0, 0, 0], { umbral: 40 });
++  // capota: media cúpula por detrás que casi la cierra
++  const cup = new THREE.SphereGeometry(r + 0.12, 32, 16, Math.PI * 1.05, Math.PI * 0.9, 0, Math.PI / 2);
++  pieza(g, cup, mat("#b88a6b", false, { side: THREE.DoubleSide }), [0, 0.5, 0], { esc: [1, 0.62, 1], umbral: 40 });
++  // pelito del forro en el borde
++  const borde = new THREE.TorusGeometry(r + 0.04, 0.09, 10, 40, Math.PI * 1.56);
++  pieza(g, borde, dentro, [0, 0.64, 0], { rot: [Math.PI / 2, 0, Math.PI * 0.72], redondo: true, grueso: 0.04 });
++  return { g, radio: 1.05, alto: 0.6 };
++};
++
++/** Cama de espuma firme (perro mayor): colchón bajo y grueso, con la espuma de huevera a la vista en el lateral. */
++const camaEspuma = (): Objeto => {
++  const g = new THREE.Group();
++  const an = 1.9, fo = 1.3;
++  caja(g, [an, 0.2, fo], [0, 0.1, 0], "#f0d98a", true);           // la espuma
++  for (let i = 0; i < 9; i++) esfera(g, 0.05, [-an / 2 + 0.11 + i * 0.21, 0.1, fo / 2 + 0.005], "#e6c96e", [1, 1, 0.4], 0.03);
++  caja(g, [an + 0.04, 0.12, fo + 0.04], [0, 0.26, 0], "#a9b5c9");  // funda
++  caja(g, [an - 0.2, 0.01, fo - 0.2], [0, 0.325, 0], "#bcc7d8");
++  return { g, radio: 1.0, alto: 0.34 };
++};
++
+ const manta = (): Objeto => {
+   const g = new THREE.Group();
+   // manta doblada: dos capas con el pliegue redondo delante
+@@ -730,6 +775,34 @@
    return { g, radio: 0.5, alto: 0.7 };
  };
  
@@ -212,7 +300,19 @@
  // ---------------------------------------------------------------- registro
  export const CREAR: Record<string, () => Objeto> = {
    // pollitos
-@@ -766,6 +794,15 @@
+@@ -759,13 +832,26 @@
+   "comedero-tolva": comederoTolva,
+   conchas,
+   // perros
+-  "cama-perro": camaPerro,
++  "cama-perro": camaPerro(),
++  "cama-social": camaPerro("#e8a99b", "#fbefe3"),
++  "cama-elevada": camaElevada,
++  "cama-nido": camaNido,
++  "cama-espuma": camaEspuma,
+   manta,
+   empapador,
+   "mordedor-perro": mordedorPerro,
    parque,
    pelota,
    "cuenco-agua": cuencoAgua,
@@ -228,22 +328,3 @@
    // genéricos
    termometro,
    ventilador,
---- a/src/motor/animales.ts	2026-12-01 14:28:34.000000000 +0000
-+++ b/src/motor/animales.ts	2026-12-06 16:19:47.597236400 +0000
-@@ -541,7 +541,7 @@
-       const abrir = e.accion === "resbalar" ? k : 0;
-       patas[0].rotation.z = abrir * 0.6;
-       patas[1].rotation.z = -abrir * 0.6;
--      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0);
-+      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0).lerp(new THREE.Color("#b8c4d9"), e.accion === "temblar" ? k * 0.55 : 0);   // con frío: se pone gris azulado
-     },
-   };
- };
---- a/remotion.config.ts	2026-12-01 14:23:46.000000000 +0000
-+++ b/remotion.config.ts	2026-12-06 04:12:11.431226123 +0000
-@@ -6,3 +6,5 @@
- Config.setJpegQuality(95);
- // en ordenadores lentos los fondos tardan en cargar
- Config.setDelayRenderTimeoutInMilliseconds(300000);
-+// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
-+if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
