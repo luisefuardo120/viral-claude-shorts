@@ -228,6 +228,17 @@
    // genéricos
    termometro,
    ventilador,
+--- a/src/motor/animales.ts	2026-12-01 14:28:34.000000000 +0000
++++ b/src/motor/animales.ts	2026-12-06 16:19:47.597236400 +0000
+@@ -541,7 +541,7 @@
+       const abrir = e.accion === "resbalar" ? k : 0;
+       patas[0].rotation.z = abrir * 0.6;
+       patas[1].rotation.z = -abrir * 0.6;
+-      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0);
++      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0).lerp(new THREE.Color("#b8c4d9"), e.accion === "temblar" ? k * 0.55 : 0);   // con frío: se pone gris azulado
+     },
+   };
+ };
 --- a/remotion.config.ts	2026-12-01 14:23:46.000000000 +0000
 +++ b/remotion.config.ts	2026-12-06 04:12:11.431226123 +0000
 @@ -6,3 +6,5 @@
