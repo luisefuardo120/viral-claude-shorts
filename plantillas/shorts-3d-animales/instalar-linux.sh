@@ -4,6 +4,7 @@
 # dos ajustes de esta máquina: el navegador ya instalado de Playwright y el 3D por software.
 # Uso: bash plantillas/shorts-3d-animales/instalar-linux.sh [carpeta]   (por defecto /home/user/shorts-3d-animales)
 set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
 DEST="${1:-/home/user/shorts-3d-animales}"
 mkdir -p "$DEST" && cd "$DEST"
 if [ ! -f CLAUDE.md ]; then
@@ -19,9 +20,7 @@ cd "$(dirname "$0")"
 exec .venv/bin/python herramientas/animales.py "$@"
 LANZ
 chmod +x animales
-if ! grep -q 'process.platform === "linux"' remotion.config.ts; then cat >> remotion.config.ts <<'CFG'
-// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
-if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
-CFG
-fi
+# nuestras mejoras (subtítulos karaoke arriba, insignias ✓/✗, medidas en rojo, plano de detalle, la caseta del perro,
+# y el navegador/3D de esta máquina): se aplican una sola vez
+patch -p1 -N --silent < "$HERE/mejoras.patch" || echo "  (las mejoras ya estaban aplicadas)"
 ./animales comprobar

@@ -7,3 +7,7 @@ licencia solo cubre usarla en tus vídeos—, sino cómo reinstalarla en una ses
 
 Queda en `/home/user/shorts-3d-animales` (fuera del proyecto). Necesita que la red permita `yss.ale-ferr.com`.
 Los vídeos que se hagan con ella sí pueden guardarse aquí, en `videos/`.
+
+`mejoras.patch` son nuestros cambios a la plantilla (el instalador los aplica): subtítulos arriba en dos líneas tipo
+karaoke con palabras clave en rojo (`clave` en la idea), insignias abajo con ✓/✗ (`insignia` en un momento), líneas
+rojas de medida (`medida`), primerísimo plano (`camara: "detalle"`) y la caseta del perro en cinco versiones.

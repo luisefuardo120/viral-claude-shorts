@@ -1,0 +1,190 @@
+--- a/src/motor/Short.tsx	2026-12-01 14:39:04.000000000 +0000
++++ b/src/motor/Short.tsx	2026-12-06 05:44:35.393523662 +0000
+@@ -177,6 +177,7 @@
+       return [x, yS + (r.agua ? 1.0 : 0.4), z];
+     };
+     if (h.camara === "general") toma = { ...general(h.t - 0.25), az };
++    else if (h.camara === "detalle") { const c = h.uno?.donde ? centroDonde(h.uno.donde) : h.donde ? centroDonde(h.donde) : ultimoCentro; toma = cerca(c, 4.3); ultimoCentro = c; }
+     else if (h.problema) toma = cerca(h.donde ? centroDonde(h.donde) : ultimoCentro);
+     else if (h.pon) {
+       const s = sitioObjeto(h);
+@@ -425,20 +426,58 @@
+ // ---------------------------------------------------------------- textos y efectos encima
+ const contorno = (px: number) => ({ WebkitTextStroke: `${px}px #222`, paintOrder: "stroke fill" as const });
+ 
+-const Subtitulo: React.FC<{ tiempos: Tiempos; t: number }> = ({ tiempos, t }) => {
++const sinTilde = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
++// subtítulo arriba, en bloques de unas 6 palabras: las dichas en blanco, las que faltan apagadas, las clave en rojo
++const Subtitulo: React.FC<{ tiempos: Tiempos; t: number; clave: string[] }> = ({ tiempos, t, clave }) => {
+   const ps = tiempos.palabras;
+   let k = -1;
+   for (let i = 0; i < ps.length; i++) if (ps[i].ini <= t) k = i;
+   if (k < 0 || t > ps[k].fin + 0.6) return null;
+-  const txt = ps[k].p.replace(/[.,;:¿?¡!…"«»]/g, "").toLowerCase();
+-  const s = interpolate(t - ps[k].ini, [0, 0.08], [0.85, 1], clamp);
++  let ini = k; while (ini > 0 && k - ini < 5 && !/[.?!…]$/.test(ps[ini - 1].p) && (k - ini < 3 || !/[,;:]$/.test(ps[ini - 1].p))) ini--;
++  ini = k - ((k - ini) % 6);
++  const fin = Math.min(ps.length, ini + 6);
++  const claves = clave.map(sinTilde);
+   return (
+-    <div style={{ position: "absolute", top: 1360, width: "100%", textAlign: "center", fontFamily: FUENTE, fontWeight: 600, fontSize: 66, color: "white", ...contorno(7), transform: `scale(${s})` }}>
+-      {txt}
++    <div style={{ position: "absolute", top: 205, left: 70, width: 940, textAlign: "center", fontFamily: FUENTE, fontWeight: 800, fontSize: 60, lineHeight: 1.12, ...contorno(8) }}>
++      {ps.slice(ini, fin).map((w, i) => {
++        const txt = w.p.replace(/[.,;:¿?¡!…"«»]/g, "").toLowerCase(), dicha = ini + i <= k, rojo = claves.includes(sinTilde(txt));
++        const s = ini + i === k ? interpolate(t - w.ini, [0, 0.08], [0.85, 1], clamp) : 1;
++        return <span key={i} style={{ display: "inline-block", margin: "0 9px", color: rojo ? "#ff4040" : "white", opacity: dicha ? 1 : 0.45, transform: `scale(${s})` }}>{txt}</span>;
++      })}
++    </div>
++  );
++};
++
++// insignias abajo: círculo con ✓ / ✗ / ! y una palabra
++const Insignia: React.FC<{ texto: string; bien?: boolean; mal?: boolean; t: number; desde: number; hasta: number; x: number }> = ({ texto, bien, mal, t, desde, hasta, x }) => {
++  if (t < desde || t > hasta) return null;
++  const s = interpolate(t, [desde, desde + 0.28], [0.2, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
++  const color = bien ? "#3ccb6b" : mal ? "#ff4b4b" : "#ffc531", signo = bien ? "✓" : mal ? "✗" : "!";
++  return (
++    <div style={{ position: "absolute", left: x, top: 1555, transform: `translate(-50%,-50%) scale(${s})`, textAlign: "center", fontFamily: FUENTE, fontWeight: 800 }}>
++      <div style={{ width: 118, height: 118, margin: "0 auto", borderRadius: 59, background: "white", border: `9px solid ${color}`, boxShadow: "0 0 0 5px #222", color, fontSize: 76, lineHeight: "104px" }}>{signo}</div>
++      <div style={{ marginTop: 10, fontSize: 40, color: "white", whiteSpace: "nowrap", ...contorno(7) }}>{texto}</div>
+     </div>
+   );
+ };
+ 
++// línea roja de medida entre dos puntos de la pantalla, con su cifra
++const Medida: React.FC<{ texto: string; a: { x: number; y: number }; b: { x: number; y: number }; t: number; desde: number; hasta: number }> = ({ texto, a, b, t, desde, hasta }) => {
++  if (t < desde || t > hasta) return null;
++  const p = interpolate(t, [desde, desde + 0.45], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }), op = interpolate(t, [hasta - 0.25, hasta], [1, 0], clamp);
++  const ex = a.x + (b.x - a.x) * p, ey = a.y + (b.y - a.y) * p, ang = Math.atan2(b.y - a.y, b.x - a.x), nx = -Math.sin(ang) * 22, ny = Math.cos(ang) * 22;
++  return (
++    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: op }}>
++      <g stroke="#ff3b3b" strokeWidth={8} strokeLinecap="round">
++        <line x1={a.x} y1={a.y} x2={ex} y2={ey} />
++        <line x1={a.x - nx} y1={a.y - ny} x2={a.x + nx} y2={a.y + ny} />
++        {p > 0.98 && <line x1={b.x - nx} y1={b.y - ny} x2={b.x + nx} y2={b.y + ny} />}
++      </g>
++      {p > 0.6 && <text x={(a.x + b.x) / 2 - nx * 2.2} y={(a.y + b.y) / 2 - ny * 2.2 + 18} textAnchor="middle" fontFamily={FUENTE} fontWeight={800} fontSize={58} fill="#ff4b4b" stroke="#222" strokeWidth={9} paintOrder="stroke">{texto}</text>}
++    </svg>
++  );
++};
++
+ const ARTICULOS = ["el", "la", "los", "las", "un", "una", "unos", "unas"];
+ 
+ const Nombre: React.FC<{ texto: string; t: number; desde: number; hasta: number }> = ({ texto, t, desde, hasta }) => {
+@@ -449,7 +488,7 @@
+   const s = interpolate(t, [desde, desde + 0.3], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
+   const tam = resto.length > 16 ? 76 : 92;
+   return (
+-    <div style={{ position: "absolute", left: 540, top: 380, width: 960, transform: `translate(-50%,-50%) scale(${s}) rotate(-4deg)`, textAlign: "center", fontFamily: FUENTE, fontWeight: 800, lineHeight: 0.95, ...contorno(10) }}>
++    <div style={{ position: "absolute", left: 540, top: 470, width: 960, transform: `translate(-50%,-50%) scale(${s}) rotate(-4deg)`, textAlign: "center", fontFamily: FUENTE, fontWeight: 800, lineHeight: 0.95, ...contorno(10) }}>
+       {art && <div style={{ fontSize: 46, color: "white" }}>{art}</div>}
+       <div style={{ fontSize: tam, color: "#ffc531" }}>{resto}</div>
+     </div>
+@@ -461,7 +500,7 @@
+   const s = interpolate(t, [desde, desde + 0.27], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
+   const x = hueco === 0 ? 300 : 780;
+   return (
+-    <div style={{ position: "absolute", left: x, top: 250, transform: `translate(-50%,-50%) scale(${s})`, fontFamily: FUENTE, fontWeight: 800, fontSize: 74, color: "#ffc531", whiteSpace: "nowrap", ...contorno(9) }}>
++    <div style={{ position: "absolute", left: x, top: 600, transform: `translate(-50%,-50%) scale(${s})`, fontFamily: FUENTE, fontWeight: 800, fontSize: 74, color: "#ffc531", whiteSpace: "nowrap", ...contorno(9) }}>
+       {texto}
+     </div>
+   );
+@@ -521,7 +560,15 @@
+         .map((h, k) => (
+           <Nombre key={k} texto={h.nombre!} t={t} desde={h.t} hasta={siguiente(h)} />
+         ))}
+-      <Subtitulo tiempos={tiempos} t={t} />
++      {(() => { const ins = hechos.filter((h) => h.insignia); return ins.map((h, k) => {
++        const finDe = (o: Hecho) => Math.min(o.t + 3.4, fin - 0.05, ins.find((x) => x.t > o.t + 1.0)?.t ?? 1e9);   // las que llegan juntas (< 1 s) se ven a la vez; la siguiente tanda las sustituye
++        const hasta = finDe(h), juntas = ins.filter((o) => o.t <= h.t + 0.01 && finDe(o) > h.t);
++        const x = juntas.length < 2 ? 540 : juntas.indexOf(h) % 2 ? 760 : 320;
++        return <Insignia key={k} {...h.insignia!} t={t} desde={h.t} hasta={hasta} x={x} />; }); })()}
++      {hechos.filter((h) => h.medida).map((h, k) => {
++        const m = h.medida!, [x1, z1] = aSitio(mundo.recinto, m.de), [x2, z2] = aSitio(mundo.recinto, m.a), y0 = mundo.recinto.suelo;
++        return <Medida key={k} texto={m.texto} a={proyectar(cam, [x1, y0 + (m.alto ?? 0), z1])} b={proyectar(cam, [x2, y0 + (m.alto2 ?? m.alto ?? 0), z2])} t={t} desde={h.t} hasta={siguiente(h) + 0.8} />; })}
++      <Subtitulo tiempos={tiempos} t={t} clave={idea.clave ?? []} />
+ 
+       {!sinVoz && voz && <Audio src={staticFile(voz)} />}
+       <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
+--- a/src/motor/idea.ts	2026-12-01 14:35:20.000000000 +0000
++++ b/src/motor/idea.ts	2026-12-06 05:42:46.092883397 +0000
+@@ -49,8 +49,12 @@
+   noche?: boolean;
+   /** Aparece en transparente un animal grande (la madre que los calentaba…) en «donde». */
+   recuerdo?: TipoAnimal;
+-  /** Fuerza el plano: general (todo el recinto), medio, cerca. Si no, la cámara decide sola. */
+-  camara?: "general" | "medio" | "cerca";
++  /** Fuerza el plano: general (todo el recinto), medio, cerca, detalle (primerísimo plano). Si no, la cámara decide sola. */
++  camara?: "general" | "medio" | "cerca" | "detalle";
++  /** Insignia abajo (círculo con ✓ verde, ✗ roja o «!» amarilla y una palabra debajo): «sin dormir», «piso liso»… */
++  insignia?: { texto: string; bien?: boolean; mal?: boolean };
++  /** Línea roja de medida entre dos sitios, con su cifra: { texto: "20 cm", de: [-1, 0.9], a: [1, 0.9], alto: 0 }. */
++  medida?: { texto: string; de: Donde; a: Donde; alto?: number; alto2?: number };
+ };
+ 
+ export type Idea = {
+@@ -62,5 +66,7 @@
+   recinto: "caja" | "jaula" | "acuario" | "gallinero" | "ninguno";
+   lugar?: "casa" | "jardin"; // dónde está el recinto (por defecto: casa; el gallinero, jardín)
+   musica?: "alegre" | "tranquilo" | "curioso";
++  /** Palabras que salen en rojo en el subtítulo (sin tildes ni mayúsculas importa poco): ["desesperado", "columna"]. */
++  clave?: string[];
+   momentos: Momento[];
+ };
+--- a/src/motor/objetos.ts	2026-12-01 14:30:32.000000000 +0000
++++ b/src/motor/objetos.ts	2026-12-06 04:45:06.687590092 +0000
+@@ -730,6 +730,33 @@
+   return { g, radio: 0.5, alto: 0.7 };
+ };
+ 
++
++// ================================================================ CASETA DEL PERRO (añadida para Curiosfera)
++// grande: demasiado amplia para calentarla; patas: suelo elevado; lado: puerta desplazada a un lado; solapa: cortina en la puerta
++const caseta = (o: { grande?: boolean; patas?: boolean; lado?: boolean; solapa?: boolean }) => (): Objeto => {
++  const g = new THREE.Group();
++  const an = o.grande ? 2.6 : 1.7, fo = o.grande ? 1.9 : 1.3, al = o.grande ? 1.7 : 1.3, y0 = o.patas ? 0.32 : 0;
++  const madera = "#d3ad80", pw = 0.62, ph = 0.82, px = o.lado ? -an / 2 + 0.2 + pw / 2 : 0;
++  if (o.patas) for (const sx of [-1, 1]) for (const sz of [-1, 1]) caja(g, [0.14, y0, 0.14], [sx * (an / 2 - 0.12), y0 / 2, sz * (fo / 2 - 0.12)], C.maderaOscura, false);
++  caja(g, [an, 0.08, fo], [0, y0 + 0.04, 0], C.maderaOscura, false);
++  caja(g, [an, al, 0.08], [0, y0 + al / 2, -fo / 2], madera, true);
++  for (const s of [-1, 1]) caja(g, [0.08, al, fo], [s * an / 2, y0 + al / 2, 0], madera, true);
++  // frente con el hueco de la puerta: panel izquierdo, panel derecho y dintel
++  const izq = px - pw / 2 + an / 2, der = an / 2 - (px + pw / 2);
++  if (izq > 0.02) caja(g, [izq, al, 0.08], [-an / 2 + izq / 2, y0 + al / 2, fo / 2], madera, true);
++  if (der > 0.02) caja(g, [der, al, 0.08], [an / 2 - der / 2, y0 + al / 2, fo / 2], madera, true);
++  caja(g, [pw, al - ph, 0.08], [px, y0 + ph + (al - ph) / 2, fo / 2], madera, true);
++  const hueco = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), plano("#4a3a2a"));
++  hueco.position.set(px, y0 + ph / 2 + 0.08, fo / 2 - 0.05); g.add(hueco);
++  if (o.solapa) for (let k = 0; k < 4; k++) caja(g, [pw / 4 - 0.02, ph - 0.06, 0.02], [px - pw / 2 + pw / 8 + k * pw / 4, y0 + 0.08 + (ph - 0.06) / 2, fo / 2 + 0.06], "#6f8fae", false);
++  // frontones: triángulos delante y detrás, bajo el tejado
++  const tri = new THREE.Shape([new THREE.Vector2(-fo / 2, 0), new THREE.Vector2(fo / 2, 0), new THREE.Vector2(0, fo * 0.36)]);
++  for (const s of [-1, 1]) { const geo = new THREE.ExtrudeGeometry(tri, { depth: 0.08, bevelEnabled: false }); geo.translate(0, 0, -0.04); pieza(g, geo, madera, [s * an / 2, y0 + al, 0], { rot: [0, Math.PI / 2, 0] }); }
++  // tejado a dos aguas
++  for (const s of [-1, 1]) caja(g, [an + 0.3, 0.09, fo * 0.62], [0, y0 + al + fo * 0.17, s * fo * 0.26], "#c0614f", true, [s * 0.62, 0, 0]);
++  return { g, radio: Math.max(an, fo) / 2 + 0.1, alto: y0 + al + 0.5 };
++};
++
+ // ---------------------------------------------------------------- registro
+ export const CREAR: Record<string, () => Objeto> = {
+   // pollitos
+@@ -766,6 +793,11 @@
+   parque,
+   pelota,
+   "cuenco-agua": cuencoAgua,
++  "caseta-suelo": caseta({ grande: true }),
++  "caseta-patas": caseta({ grande: true, patas: true }),
++  "caseta-justa": caseta({ patas: true }),
++  "caseta-lado": caseta({ patas: true, lado: true }),
++  "caseta-solapa": caseta({ patas: true, lado: true, solapa: true }),
+   // genéricos
+   termometro,
+   ventilador,
+--- a/remotion.config.ts	2026-12-01 14:23:46.000000000 +0000
++++ b/remotion.config.ts	2026-12-06 04:12:11.431226123 +0000
+@@ -6,3 +6,5 @@
+ Config.setJpegQuality(95);
+ // en ordenadores lentos los fondos tardan en cargar
+ Config.setDelayRenderTimeoutInMilliseconds(300000);
++// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
++if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
