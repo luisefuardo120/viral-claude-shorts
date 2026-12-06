@@ -2,6 +2,19 @@
 
 Sacada del análisis de noviembre de 2026 (canales en español @hecho.aproposito y @XEngineeringXE, y @zackdfilms en inglés). Úsala para elegir el tema, escribir el guion y publicar cada video.
 
+## Estrategia principal (desde diciembre 2026): éxitos en inglés → versión en español
+
+Los Shorts en inglés con millones de vistas son temas comprobados; en español, las versiones bien hechas también explotan
+(periquito «Lo que ves en su plato NO es comida»: 3,7 M; serpiente «El escondite NO va en un solo lado»: 1,8 M).
+1. Cada semana: buscar en NexLev Shorts en inglés de los últimos 30 días con más de 1 M de vistas en nuestros temas
+   (ingeniería cotidiana «NO está de adorno», mascotas/animales «NUNCA hagas X», construcción «de hoyo a…»).
+2. Comprobar si ya existen en español y cuánto han hecho: solo elegir los que tienen hueco (versión en español floja o ninguna).
+3. Lista corta al usuario (vistas en inglés, mejor versión en español, recomendación). Él elige.
+4. Guion PROPIO con la fórmula del tema (no traducir palabra por palabra, no copiar planos: YouTube castiga el contenido
+   reutilizado), dibujos propios, datos verdaderos con fuentes (en mascotas, fuentes veterinarias). Velocidad: gana el primero.
+5. Mantener la identidad de Curiosfera: alternar ingeniería cotidiana y animales, siempre con la idea «nada está puesto porque sí».
+Las 5 ideas de la plantilla de animales ya están quemadas en español (12–38 mil): no repetirlas.
+
 ## Tema
 - Algo que todo el mundo **ve** y nadie entiende: un objeto o detalle de la calle, la carretera, el tren, el avión o el barco ("el cable en zigzag", "las piedras de la rampa", "las piezas con patas del rompeolas"). Son los que pasan del millón.
 - Nada de curiosidades generales (animales, cuerpo, historia): ahí compite Zack D. Films, que YouTube dobla al español.
