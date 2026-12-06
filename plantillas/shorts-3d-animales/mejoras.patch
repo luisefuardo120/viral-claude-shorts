@@ -1,6 +1,6 @@
 diff -ruN a/remotion.config.ts b/remotion.config.ts
---- a/remotion.config.ts	2026-12-06 16:42:40.062229055 +0000
-+++ b/remotion.config.ts	2026-12-06 17:02:53.474862129 +0000
+--- a/remotion.config.ts	2026-12-06 16:42:40.062228918 +0000
++++ b/remotion.config.ts	2026-12-06 19:19:27.220838276 +0000
 @@ -6,3 +6,5 @@
  Config.setJpegQuality(95);
  // en ordenadores lentos los fondos tardan en cargar
@@ -8,9 +8,19 @@ diff -ruN a/remotion.config.ts b/remotion.config.ts
 +// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
 +if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
 diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
---- a/src/motor/Short.tsx	2026-12-06 16:42:40.061515094 +0000
-+++ b/src/motor/Short.tsx	2026-12-06 17:02:53.460691150 +0000
-@@ -170,13 +170,15 @@
+--- a/src/motor/Short.tsx	2026-12-06 16:42:40.061515092 +0000
++++ b/src/motor/Short.tsx	2026-12-06 19:19:27.212167876 +0000
+@@ -112,7 +112,8 @@
+   let actual: EstadoForma = { forma: "sueltos", alto: 0, t: -99 };
+   for (const h of hechos) {
+     if (h.t > t) break;
+-    if (h.animales) actual = { forma: h.animales, donde: h.donde, alto: h.alto ?? 0, t: h.t, antes: { forma: actual.forma, donde: actual.donde, alto: actual.alto } };
++    if (h.animales && h.t < 0.6 && actual.t === -99) actual = { forma: h.animales, donde: h.donde, alto: h.alto ?? 0, t: -99 };   // en el primer medio segundo: ya están ahí (gancho sin paseo)
++    else if (h.animales) actual = { forma: h.animales, donde: h.donde, alto: h.alto ?? 0, t: h.t, antes: { forma: actual.forma, donde: actual.donde, alto: actual.alto } };
+   }
+   return actual;
+ };
+@@ -170,13 +171,15 @@
    for (const h of hechos) {
      let toma: Toma | null = null;
      const az = azs[k % azs.length];
@@ -28,7 +38,16 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
      else if (h.problema) toma = cerca(h.donde ? centroDonde(h.donde) : ultimoCentro);
      else if (h.pon) {
        const s = sitioObjeto(h);
-@@ -242,6 +244,32 @@
+@@ -196,6 +199,8 @@
+       k++;
+     }
+   }
++  // gancho: si el primer momento llega en el primer medio segundo, se empieza ya en ese plano (sin venir de lejos)
++  if (lista.length > 1 && lista[1].t < 0.6) { lista.shift(); lista[0] = { ...lista[0], t: 0 }; }
+   // final: plano general con toda la casa terminada
+   const tf = Math.max(fin - 4.2, (lista[lista.length - 1]?.t ?? 0) + 1.5);
+   if (tf < fin - 1) lista.push({ ...general(tf), az: frontal ? -4 : 30 });
+@@ -242,6 +247,32 @@
    sitioObjeto: (h: Hecho) => V3;
  };
  
@@ -61,7 +80,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  const crearMundo = (idea: Idea, hechos: Hecho[]): Mundo => {
    const recinto = crearRecinto(idea.recinto);
    const lugar = idea.lugar ?? (idea.recinto === "gallinero" ? "jardin" : "casa");
-@@ -252,6 +280,7 @@
+@@ -252,6 +283,7 @@
      const a = crearAnimal(idea.animal, i);
      if (a.nada) a.g.scale.multiplyScalar(1.6); // los peces, más grandes: el acuario es grande
      raiz.add(a.g);
@@ -69,7 +88,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
      return a;
    });
    const sitioObjeto = (h: Hecho): V3 => {
-@@ -266,6 +295,7 @@
+@@ -266,6 +298,7 @@
      .filter((h) => h.pon)
      .map((h) => {
        const o = crearObjeto(h.pon!);
@@ -77,7 +96,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        const sitio = sitioObjeto(h);
        o.g.position.set(...sitio);
        o.g.visible = false;
-@@ -326,6 +356,18 @@
+@@ -326,6 +359,18 @@
        const baja = interpolate(t, [h.t - 0.2, h.t + 1.0], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.1)) });
        o.g.position.set(sitio[0], sitio[1] + (1 - baja) * 8, sitio[2]);
        o.g.scale.setScalar(tam * (qu < 1 ? qu : 1));
@@ -96,7 +115,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
      } else {
        o.g.position.set(...sitio);
        o.g.scale.set(tam * Math.max(k, 0.001), tam * Math.max(k, 0.001), tam * Math.max(k, 0.001));
-@@ -404,6 +446,8 @@
+@@ -404,6 +449,8 @@
      // montón: los de atrás, encima
      if (fo.forma === "monton" && !a.nada) y += (i >= Math.ceil(n * 0.6) ? radio * 0.9 : 0) * p;
      a.g.position.set(x, y, z);
@@ -105,7 +124,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
      if (andando && Math.abs(dx) + Math.abs(dz) > 0.01) a.g.rotation.y = Math.atan2(dx, dz);
      else if (!andando) {
        // quietos: miran más o menos a la cámara
-@@ -415,8 +459,8 @@
+@@ -415,8 +462,8 @@
  
    return (
      <>
@@ -116,7 +135,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        <primitive object={mundo.raiz} />
      </>
    );
-@@ -425,20 +469,58 @@
+@@ -425,20 +472,58 @@
  // ---------------------------------------------------------------- textos y efectos encima
  const contorno = (px: number) => ({ WebkitTextStroke: `${px}px #222`, paintOrder: "stroke fill" as const });
  
@@ -180,7 +199,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  const ARTICULOS = ["el", "la", "los", "las", "un", "una", "unos", "unas"];
  
  const Nombre: React.FC<{ texto: string; t: number; desde: number; hasta: number }> = ({ texto, t, desde, hasta }) => {
-@@ -449,7 +531,7 @@
+@@ -449,7 +534,7 @@
    const s = interpolate(t, [desde, desde + 0.3], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
    const tam = resto.length > 16 ? 76 : 92;
    return (
@@ -189,7 +208,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {art && <div style={{ fontSize: 46, color: "white" }}>{art}</div>}
        <div style={{ fontSize: tam, color: "#ffc531" }}>{resto}</div>
      </div>
-@@ -461,7 +543,7 @@
+@@ -461,7 +546,7 @@
    const s = interpolate(t, [desde, desde + 0.27], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
    const x = hueco === 0 ? 300 : 780;
    return (
@@ -198,7 +217,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {texto}
      </div>
    );
-@@ -497,12 +579,12 @@
+@@ -497,12 +582,12 @@
  
    return (
      <AbsoluteFill style={{ background: C.pared }}>
@@ -213,7 +232,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  
        {hechos
          .filter((h) => h.problema)
-@@ -521,7 +603,15 @@
+@@ -521,7 +606,15 @@
          .map((h, k) => (
            <Nombre key={k} texto={h.nombre!} t={t} desde={h.t} hasta={siguiente(h)} />
          ))}
@@ -231,20 +250,157 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {!sinVoz && voz && <Audio src={staticFile(voz)} />}
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
 diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
---- a/src/motor/animales.ts	2026-12-06 16:42:40.062110741 +0000
-+++ b/src/motor/animales.ts	2026-12-06 17:02:53.466459149 +0000
-@@ -541,7 +541,7 @@
+--- a/src/motor/animales.ts	2026-12-06 16:42:40.062110900 +0000
++++ b/src/motor/animales.ts	2026-12-06 19:19:27.216018628 +0000
+@@ -541,7 +541,136 @@
        const abrir = e.accion === "resbalar" ? k : 0;
        patas[0].rotation.z = abrir * 0.6;
        patas[1].rotation.z = -abrir * 0.6;
 -      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0);
 +      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0).lerp(new THREE.Color("#b8c4d9"), e.accion === "temblar" ? k * 0.55 : 0);   // con frío: se pone gris azulado
++    },
++  };
++};
++
++// ---------------------------------------------------------------- GATO (diseño propio: atigrado, pecho y patitas blancas)
++const COLORES_GATO = [
++  { c: "#f0a95c", r: "#d9833a", n: "#fbf3e6" },   // naranja atigrado
++  { c: "#9aa3ad", r: "#6f7882", n: "#f4f1ec" },   // gris atigrado
++  { c: "#3f3b40", r: "#2c292d", n: "#f4f1ec" },   // negro con babero
++];
++
++const gato = (i: number): Animal => {
++  const pal = COLORES_GATO[i % COLORES_GATO.length];
++  const cm = mat(pal.c);
++  const rm = mat(pal.r);
++  const nm = mat(pal.n);
++  const g = new THREE.Group();
++  const cuerpoG = new THREE.Group();
++  g.add(cuerpoG);
++  // cuerpo esbelto y rayas en el lomo
++  const cuerpo = bola(cuerpoG, 0.26, cm, [0, 0.4, -0.1], [0.75, 0.72, 1.35]);
++  bola(cuerpoG, 0.14, nm, [0, 0.36, 0.14], [0.85, 0.95, 0.7], 0.1); // pecho blanco
++  for (let k = 0; k < 3; k++) bola(cuerpoG, 0.06, rm, [0, 0.58, -0.3 + k * 0.14], [2.6, 0.35, 0.55], 0.04);
++  // patas (4), finas, con calcetín blanco
++  const patas: THREE.Group[] = [];
++  for (const [x, z] of [[0.1, 0.1], [-0.1, 0.1], [0.1, -0.28], [-0.1, -0.28]] as const) {
++    const p = new THREE.Group();
++    p.position.set(x, 0.3, z);
++    const geo = new THREE.CylinderGeometry(0.05, 0.045, 0.28, 14);
++    geo.translate(0, -0.14, 0);
++    p.add(new THREE.Mesh(geo, cm), aristas(geo, 40));
++    bola(p, 0.058, nm, [0, -0.28, 0.025], [1, 0.6, 1.3], 0.1);
++    cuerpoG.add(p);
++    patas.push(p);
++  }
++  // cola larga en dos tramos (se levanta en «?» cuando está contento)
++  const cola = new THREE.Group();
++  cola.position.set(0, 0.48, -0.42);
++  const tramo = (padre: THREE.Object3D, mt: THREE.Material) => {
++    const geo = new THREE.CapsuleGeometry(0.048, 0.26, 6, 12);
++    geo.translate(0, 0.15, 0);
++    const m = new THREE.Mesh(geo, mt);
++    const h = casco(geo, 0);
++    h.scale.setScalar(1.12);
++    padre.add(m, h);
++  };
++  tramo(cola, cm);
++  const punta = new THREE.Group();
++  punta.position.y = 0.3;
++  tramo(punta, rm);
++  cola.add(punta);
++  cuerpoG.add(cola);
++  // cabeza redonda
++  const cabeza = new THREE.Group();
++  cabeza.position.set(0, 0.72, 0.18);
++  cuerpoG.add(cabeza);
++  bola(cabeza, 0.23, cm, [0, 0, 0], [1.12, 0.95, 0.95]);
++  bola(cabeza, 0.09, nm, [0, -0.08, 0.17], [1.35, 0.8, 0.8], 0.08); // morrito blanco
++  bola(cabeza, 0.05, rm, [0, 0.17, 0.12], [1.8, 0.35, 0.6], 0.03);  // raya de la frente
++  const nariz = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.03, 3), new THREE.MeshBasicMaterial({ color: "#e98a95" }));
++  nariz.rotation.set(Math.PI / 2, 0, Math.PI);
++  nariz.position.set(0, -0.04, 0.27);
++  cabeza.add(nariz);
++  // bigotes: tres a cada lado
++  const bigMat = new THREE.MeshBasicMaterial({ color: 0x2a2a2e });
++  for (const s of [1, -1]) for (const k of [-1, 0, 1]) {
++    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.22, 4), bigMat);
++    b.position.set(s * 0.17, -0.08 + k * 0.025, 0.2);
++    b.rotation.set(0, 0, Math.PI / 2 + s * k * 0.15);
++    cabeza.add(b);
++  }
++  cara(cabeza, 0.1, 0.04, 0.19, 0.045, true);
++  // orejas de punta (con el interior rosa)
++  const orejas = [1, -1].map((s) => {
++    const o = new THREE.Group();
++    o.position.set(s * 0.13, 0.17, -0.02);
++    const geo = new THREE.ConeGeometry(0.085, 0.17, 4);
++    geo.translate(0, 0.085, 0);
++    o.add(new THREE.Mesh(geo, cm), aristas(geo, 30));
++    const den = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.11, 3), mat("#f4b6b6"));
++    den.position.set(0, 0.06, 0.03);
++    o.add(den);
++    o.rotation.set(-0.1, s * 0.35, s * -0.3);
++    cabeza.add(o);
++    return o;
++  });
++  return {
++    g,
++    radio: 0.45,
++    alto: 0.95,
++    animar: (e: EstadoAnimal) => {
++      const k = e.intensidad ?? 1;
++      const dormir = e.accion === "dormir" ? k : 0;
++      const contento = e.accion === "contento" ? k : 0;
++      const paso = e.andando ? e.t * 11 + e.i : 0;
++      patas.forEach((p, n) => {
++        const fase = n === 0 || n === 3 ? 0 : Math.PI;
++        p.rotation.x = e.andando ? Math.sin(paso + fase) * 0.5 : 0;
++        p.scale.y = 1 - dormir * 0.85;
++      });
++      cuerpoG.position.y = e.andando ? Math.abs(Math.sin(paso)) * 0.03 : 0;
++      // dormir: hecho una rosquilla, con la cola rodeándolo
++      cuerpoG.position.y -= dormir * 0.24;
++      cuerpo.scale.set(1 + dormir * 0.2, 1 - dormir * 0.12, 1 - dormir * 0.1);
++      cabeza.position.set(dormir * 0.1, 0.72 - dormir * 0.4, 0.18 - dormir * 0.02);
++      cabeza.rotation.z = dormir * 0.45;
++      // cola: tranquila se mece; contenta, tiesa hacia arriba con la punta doblada; dormido, enroscada
++      cola.rotation.x = -0.9 + contento * 0.7 - dormir * 0.75;
++      cola.rotation.z = Math.sin(e.t * 2.2 + e.i) * 0.3 * (1 - dormir) * (1 - contento * 0.7) + dormir * 1.2;
++      punta.rotation.x = 0.5 + contento * 0.6 - dormir * 0.3;
++      punta.rotation.z = dormir * 0.9;
++      // beber/comer: baja la cabeza al cuenco
++      const comer = e.accion === "comer" || e.accion === "beber" ? k : 0;
++      cabeza.rotation.x = comer * 0.75;
++      cabeza.position.y -= comer * 0.24;
++      cabeza.position.z += comer * 0.12;
++      cabeza.rotation.y = e.andando || comer || dormir ? 0 : Math.sin(e.t * 0.8 + e.i * 2) * 0.35;
++      // orejas: se mueven un poco; con miedo o frío, hacia atrás
++      const atras = e.accion === "temblar" ? k : 0;
++      orejas.forEach((o, s) => {
++        o.rotation.x = -0.1 - atras * 0.6 + (e.andando ? Math.sin(paso + s) * 0.08 : Math.sin(e.t * 1.7 + s * 3) * 0.05);
++      });
++      nariz.position.y = -0.04 + (!e.andando ? Math.sin(e.t * 18 + e.i) * 0.004 : 0);
++      const tiembla = e.accion === "temblar" ? Math.sin(e.t * 60 + e.i) * 0.03 * k : 0;
++      cuerpoG.position.x = tiembla;
++      const abrir = e.accion === "resbalar" ? k : 0;
++      patas[0].rotation.z = abrir * 0.6;
++      patas[1].rotation.z = -abrir * 0.6;
++      cm.color.set(pal.c).lerp(new THREE.Color("#8fb3cc"), e.accion === "mojado" ? k * 0.6 : 0).lerp(new THREE.Color("#b8c4d9"), e.accion === "temblar" ? k * 0.55 : 0);
      },
    };
  };
+@@ -553,6 +682,7 @@
+   pez,
+   gallina,
+   perro,
++  gato,
+ };
+ 
+ export const registrarAnimal = (tipo: TipoAnimal, f: (i: number) => Animal) => {
 diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
---- a/src/motor/escenario.ts	2026-12-06 17:03:05.869347028 +0000
-+++ b/src/motor/escenario.ts	2026-12-06 17:02:53.467818595 +0000
+--- a/src/motor/escenario.ts	2026-12-06 17:03:05.869346857 +0000
++++ b/src/motor/escenario.ts	2026-12-06 19:19:27.217339397 +0000
 @@ -31,7 +31,17 @@
  
  const casa = (raiz: THREE.Group, k: number) => {
@@ -286,8 +442,8 @@ diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
    g.add(alf);
    return { g, ancho: 6, fondo: 4.2, suelo: 0.04, escala: 1.15, paredAlta: 0 };
 diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
---- a/src/motor/estilo.ts	2026-12-06 17:03:05.869047720 +0000
-+++ b/src/motor/estilo.ts	2026-12-06 17:02:53.471572265 +0000
+--- a/src/motor/estilo.ts	2026-12-06 17:03:05.869047641 +0000
++++ b/src/motor/estilo.ts	2026-12-06 19:19:27.218502721 +0000
 @@ -19,8 +19,8 @@
  export const TINTA = 0x2a2a2e;
  
@@ -309,8 +465,8 @@ diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
    t.minFilter = t.magFilter = THREE.NearestFilter;
    t.needsUpdate = true;
 diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
---- a/src/motor/idea.ts	2026-12-06 16:42:40.061700531 +0000
-+++ b/src/motor/idea.ts	2026-12-06 17:02:53.463063024 +0000
+--- a/src/motor/idea.ts	2026-12-06 16:42:40.061700344 +0000
++++ b/src/motor/idea.ts	2026-12-06 19:19:27.213411333 +0000
 @@ -37,6 +37,8 @@
    donde?: Donde;
    /** Tamaño del objeto (1 = normal). */
@@ -344,8 +500,8 @@ diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
    momentos: Momento[];
  };
 diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
---- a/src/motor/objetos.ts	2026-12-06 16:42:40.061775868 +0000
-+++ b/src/motor/objetos.ts	2026-12-06 17:02:53.464809814 +0000
+--- a/src/motor/objetos.ts	2026-12-06 16:42:40.061775922 +0000
++++ b/src/motor/objetos.ts	2026-12-06 19:19:27.214626818 +0000
 @@ -466,14 +466,59 @@
  };
  
@@ -410,7 +566,7 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
  const manta = (): Objeto => {
    const g = new THREE.Group();
    // manta doblada: dos capas con el pliegue redondo delante
-@@ -730,6 +775,34 @@
+@@ -730,6 +775,120 @@
    return { g, radio: 0.5, alto: 0.7 };
  };
  
@@ -442,10 +598,96 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
 +  return { g, radio: o.corte ? 0.05 : Math.max(an, fo) / 2 + 0.1, alto: y0 + al + 0.5 };   // corte: el perro puede entrar
 +};
 +
++// ================================================================ GATOS (agua)
++/** Superficie de agua (disco celeste) a la altura y. */
++const agua = (padre: THREE.Object3D, r: number, y: number) => {
++  const a = new THREE.Mesh(new THREE.CircleGeometry(r, 36), plano("#8fd0ea"));
++  a.rotation.x = -Math.PI / 2;
++  a.position.y = y;
++  padre.add(a);
++  return a;
++};
++
++/** Cuenco hondo y estrecho (el malo: los bigotes rozan los bordes). */
++const cuencoHondo = (): Objeto => {
++  const g = new THREE.Group();
++  const perfil = [new THREE.Vector2(0.001, 0), new THREE.Vector2(0.2, 0), new THREE.Vector2(0.23, 0.4), new THREE.Vector2(0.2, 0.41), new THREE.Vector2(0.17, 0.05), new THREE.Vector2(0.001, 0.05)];
++  const geo = new THREE.LatheGeometry(perfil, 32);
++  g.add(new THREE.Mesh(geo, mat("#9aa7b0")), aristas(geo, 30));
++  agua(g, 0.19, 0.3);
++  return { g, radio: 0.24, alto: 0.42 };
++};
++
++/** Cuenco ancho y bajito de cerámica (el bueno). */
++const cuencoAncho = (): Objeto => {
++  const g = new THREE.Group();
++  const perfil = [new THREE.Vector2(0.001, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0.62, 0.14), new THREE.Vector2(0.58, 0.16), new THREE.Vector2(0.46, 0.04), new THREE.Vector2(0.001, 0.04)];
++  const geo = new THREE.LatheGeometry(perfil, 40);
++  g.add(new THREE.Mesh(geo, mat("#f4f1ea")), aristas(geo, 30));
++  const raya = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.012, 6, 48), plano("#6f9fc8"));
++  raya.rotation.x = Math.PI / 2;
++  raya.position.y = 0.15;
++  g.add(raya);
++  agua(g, 0.54, 0.12);
++  return { g, radio: 0.62, alto: 0.17 };
++};
++
++/** Fuente para gatos: agua que sale arriba y cae en cascada (se mueve). */
++const fuenteGato = (): Objeto => {
++  const g = new THREE.Group();
++  cilindro(g, 0.42, 0.46, 0.22, [0, 0.11, 0], "#f4f1ea", { lados: 36 });
++  const plato = agua(g, 0.4, 0.225);
++  const cupula = new THREE.SphereGeometry(0.22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
++  pieza(g, cupula, "#9fd3c7", [0, 0.22, 0], { esc: [1, 0.9, 1], umbral: 40 });
++  cilindro(g, 0.05, 0.06, 0.12, [0, 0.47, 0], "#6f9fc8", { lados: 16 });
++  // chorro: un paraguas de agua que cae por la cúpula
++  const chorro = new THREE.Mesh(new THREE.SphereGeometry(0.235, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#bfe8f6", transparent: true, opacity: 0.55, depthWrite: false }));
++  chorro.position.y = 0.22;
++  chorro.scale.set(1, 1.05, 1);
++  g.add(chorro);
++  const gota = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), plano("#bfe8f6"));
++  g.add(gota);
++  // ondas que se abren en el plato
++  const ondas = [0, 1, 2].map(() => {
++    const o = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.22, 40), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.7, depthWrite: false }));
++    o.rotation.x = -Math.PI / 2;
++    o.position.y = 0.23;
++    g.add(o);
++    return o;
++  });
++  return {
++    g, radio: 0.46, alto: 0.55,
++    animar: (t: number) => {
++      ondas.forEach((o, k) => {
++        const f = (t * 0.6 + k / 3) % 1;
++        o.scale.setScalar(1 + f * 0.85);
++        (o.material as THREE.MeshBasicMaterial).opacity = 0.7 * (1 - f);
++      });
++      const f = (t * 1.6) % 1;
++      gota.position.set(0, 0.55 + Math.sin(f * Math.PI) * 0.08, 0);
++      (chorro.material as THREE.MeshBasicMaterial).opacity = 0.45 + Math.sin(t * 9) * 0.1;
++      plato.position.y = 0.225 + Math.sin(t * 7) * 0.003;
++    },
++  };
++};
++
++/** Plato de comida húmeda con su lata al lado. */
++const comidaHumeda = (): Objeto => {
++  const g = new THREE.Group();
++  cilindro(g, 0.36, 0.3, 0.07, [0, 0.035, 0], "#e98f7c", { lados: 32 });
++  monton(g, new THREE.DodecahedronGeometry(0.06, 0), ["#b8705a", "#a35f4b", "#c98468"], 40, 0.24, 0.24, 0.1, 71, 0.08);
++  const lata = new THREE.Group();
++  lata.position.set(0.5, 0, 0.05);
++  cilindro(lata, 0.15, 0.15, 0.17, [0, 0.085, 0], "#c9ced4", { lados: 24 });
++  cilindro(lata, 0.152, 0.152, 0.09, [0, 0.085, 0], "#f0a95c", { lados: 24 });
++  g.add(lata);
++  return { g, radio: 0.5, alto: 0.2 };
++};
++
  // ---------------------------------------------------------------- registro
  export const CREAR: Record<string, () => Objeto> = {
    // pollitos
-@@ -759,13 +832,26 @@
+@@ -759,13 +918,30 @@
    "comedero-tolva": comederoTolva,
    conchas,
    // perros
@@ -461,6 +703,10 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
    parque,
    pelota,
    "cuenco-agua": cuencoAgua,
++  "cuenco-hondo": cuencoHondo,
++  "cuenco-ancho": cuencoAncho,
++  "fuente-gato": fuenteGato,
++  "comida-humeda": comidaHumeda,
 +  "caseta-suelo": caseta({ grande: true }),
 +  "caseta-patas": caseta({ grande: true, patas: true }),
 +  "caseta-justa": caseta({ patas: true }),
@@ -473,3 +719,15 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
    // genéricos
    termometro,
    ventilador,
+diff -ruN a/src/motor/tipos.ts b/src/motor/tipos.ts
+--- a/src/motor/tipos.ts	2026-12-06 19:19:27.204679964 +0000
++++ b/src/motor/tipos.ts	2026-12-06 19:19:27.219674552 +0000
+@@ -3,7 +3,7 @@
+ // Todo mira hacia +z (hacia la cámara cuando el animal está «de frente»).
+ import * as THREE from "three";
+ 
+-export type TipoAnimal = "pollito" | "conejo" | "pez" | "gallina" | "perro";
++export type TipoAnimal = "pollito" | "conejo" | "pez" | "gallina" | "perro" | "gato";
+ 
+ /** Lo que hace el animal en este fotograma (el motor lo calcula; el animal solo se mueve). */
+ export type EstadoAnimal = {
