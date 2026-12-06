@@ -1,14 +1,33 @@
 --- a/src/motor/Short.tsx	2026-12-01 14:39:04.000000000 +0000
-+++ b/src/motor/Short.tsx	2026-12-06 06:35:11.158308261 +0000
-@@ -177,6 +177,7 @@
++++ b/src/motor/Short.tsx	2026-12-06 07:29:51.306513535 +0000
+@@ -177,6 +177,8 @@
        return [x, yS + (r.agua ? 1.0 : 0.4), z];
      };
      if (h.camara === "general") toma = { ...general(h.t - 0.25), az };
++    else if (h.camara === "lado") { const c = h.donde ? centroDonde(h.donde) : ultimoCentro; toma = { ...cerca(c, 7.2), az: 58, elev: 16 }; ultimoCentro = c; }
 +    else if (h.camara === "detalle") { const c = h.uno?.donde ? centroDonde(h.uno.donde) : h.donde ? centroDonde(h.donde) : ultimoCentro; toma = cerca(c, 4.3); ultimoCentro = c; }
      else if (h.problema) toma = cerca(h.donde ? centroDonde(h.donde) : ultimoCentro);
      else if (h.pon) {
        const s = sitioObjeto(h);
-@@ -425,20 +426,58 @@
+@@ -326,6 +328,17 @@
+       const baja = interpolate(t, [h.t - 0.2, h.t + 1.0], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.1)) });
+       o.g.position.set(sitio[0], sitio[1] + (1 - baja) * 8, sitio[2]);
+       o.g.scale.setScalar(tam * (qu < 1 ? qu : 1));
++    } else if (h.armar && qu >= 1) {
++      // se arma pieza a pieza: cada parte cae desde arriba, una detrás de otra (en 1,4 s)
++      o.g.position.set(...sitio);
++      o.g.scale.setScalar(tam);
++      const hijos = o.g.children, paso = 1.4 / Math.max(1, hijos.length);
++      hijos.forEach((c, i) => {
++        c.userData.y0 ??= c.position.y;
++        const pi = interpolate(t, [h.t - 0.1 + i * paso, h.t + 0.25 + i * paso], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
++        c.visible = pi > 0.001;
++        c.position.y = c.userData.y0 + (1 - pi) * 1.6;
++      });
+     } else {
+       o.g.position.set(...sitio);
+       o.g.scale.set(tam * Math.max(k, 0.001), tam * Math.max(k, 0.001), tam * Math.max(k, 0.001));
+@@ -425,20 +438,58 @@
  // ---------------------------------------------------------------- textos y efectos encima
  const contorno = (px: number) => ({ WebkitTextStroke: `${px}px #222`, paintOrder: "stroke fill" as const });
  
@@ -26,9 +45,7 @@
 +  ini = k - ((k - ini) % 6);
 +  const fin = Math.min(ps.length, ini + 6);
 +  const claves = clave.map(sinTilde);
-   return (
--    <div style={{ position: "absolute", top: 1360, width: "100%", textAlign: "center", fontFamily: FUENTE, fontWeight: 600, fontSize: 66, color: "white", ...contorno(7), transform: `scale(${s})` }}>
--      {txt}
++  return (
 +    <div style={{ position: "absolute", top: 205, left: 70, width: 940, textAlign: "center", fontFamily: FUENTE, fontWeight: 800, fontSize: 60, lineHeight: 1.12, ...contorno(8) }}>
 +      {ps.slice(ini, fin).map((w, i) => {
 +        const txt = w.p.replace(/[.,;:¿?¡!…"«»]/g, "").toLowerCase(), dicha = ini + i <= k, rojo = claves.includes(sinTilde(txt));
@@ -44,7 +61,9 @@
 +  if (t < desde || t > hasta) return null;
 +  const s = interpolate(t, [desde, desde + 0.28], [0.2, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
 +  const color = bien ? "#3ccb6b" : mal ? "#ff4b4b" : "#ffc531", signo = bien ? "✓" : mal ? "✗" : "!";
-+  return (
+   return (
+-    <div style={{ position: "absolute", top: 1360, width: "100%", textAlign: "center", fontFamily: FUENTE, fontWeight: 600, fontSize: 66, color: "white", ...contorno(7), transform: `scale(${s})` }}>
+-      {txt}
 +    <div style={{ position: "absolute", left: x, top: 1555, transform: `translate(-50%,-50%) scale(${s})`, textAlign: "center", fontFamily: FUENTE, fontWeight: 800 }}>
 +      <div style={{ width: 118, height: 118, margin: "0 auto", borderRadius: 59, background: "white", border: `9px solid ${color}`, boxShadow: "0 0 0 5px #222", color, fontSize: 76, lineHeight: "104px" }}>{signo}</div>
 +      <div style={{ marginTop: 10, fontSize: 40, color: "white", whiteSpace: "nowrap", ...contorno(7) }}>{texto}</div>
@@ -72,7 +91,7 @@
  const ARTICULOS = ["el", "la", "los", "las", "un", "una", "unos", "unas"];
  
  const Nombre: React.FC<{ texto: string; t: number; desde: number; hasta: number }> = ({ texto, t, desde, hasta }) => {
-@@ -449,7 +488,7 @@
+@@ -449,7 +500,7 @@
    const s = interpolate(t, [desde, desde + 0.3], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
    const tam = resto.length > 16 ? 76 : 92;
    return (
@@ -81,7 +100,7 @@
        {art && <div style={{ fontSize: 46, color: "white" }}>{art}</div>}
        <div style={{ fontSize: tam, color: "#ffc531" }}>{resto}</div>
      </div>
-@@ -461,7 +500,7 @@
+@@ -461,7 +512,7 @@
    const s = interpolate(t, [desde, desde + 0.27], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
    const x = hueco === 0 ? 300 : 780;
    return (
@@ -90,7 +109,7 @@
        {texto}
      </div>
    );
-@@ -497,12 +536,12 @@
+@@ -497,12 +548,12 @@
  
    return (
      <AbsoluteFill style={{ background: C.pared }}>
@@ -105,7 +124,7 @@
  
        {hechos
          .filter((h) => h.problema)
-@@ -521,7 +560,15 @@
+@@ -521,7 +572,15 @@
          .map((h, k) => (
            <Nombre key={k} texto={h.nombre!} t={t} desde={h.t} hasta={siguiente(h)} />
          ))}
@@ -123,15 +142,24 @@
        {!sinVoz && voz && <Audio src={staticFile(voz)} />}
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
 --- a/src/motor/idea.ts	2026-12-01 14:35:20.000000000 +0000
-+++ b/src/motor/idea.ts	2026-12-06 05:42:46.092883397 +0000
-@@ -49,8 +49,12 @@
++++ b/src/motor/idea.ts	2026-12-06 07:29:51.305977607 +0000
+@@ -37,6 +37,8 @@
+   donde?: Donde;
+   /** Tamaño del objeto (1 = normal). */
+   tam?: number;
++  /** Con «pon»: el objeto se arma pieza a pieza (cae cada parte desde arriba) en vez de aparecer de golpe. */
++  armar?: boolean;
+   /** Quita un objeto que se puso antes (por su nombre). */
+   quita?: string;
+   /** Icono de problema encima de «donde» durante unos segundos. */
+@@ -49,8 +51,12 @@
    noche?: boolean;
    /** Aparece en transparente un animal grande (la madre que los calentaba…) en «donde». */
    recuerdo?: TipoAnimal;
 -  /** Fuerza el plano: general (todo el recinto), medio, cerca. Si no, la cámara decide sola. */
 -  camara?: "general" | "medio" | "cerca";
-+  /** Fuerza el plano: general (todo el recinto), medio, cerca, detalle (primerísimo plano). Si no, la cámara decide sola. */
-+  camara?: "general" | "medio" | "cerca" | "detalle";
++  /** Fuerza el plano: general (todo el recinto), medio, cerca, detalle (primerísimo plano), lado (desde el costado derecho: para ver dentro de una caseta abierta). Si no, la cámara decide sola. */
++  camara?: "general" | "medio" | "cerca" | "detalle" | "lado";
 +  /** Insignia abajo (círculo con ✓ verde, ✗ roja o «!» amarilla y una palabra debajo): «sin dormir», «piso liso»… */
 +  insignia?: { texto: string; bien?: boolean; mal?: boolean };
 +  /** Línea roja de medida entre dos sitios, con su cifra: { texto: "20 cm", de: [-1, 0.9], a: [1, 0.9], alto: 0 }. */
@@ -139,7 +167,7 @@
  };
  
  export type Idea = {
-@@ -62,5 +66,7 @@
+@@ -62,5 +68,7 @@
    recinto: "caja" | "jaula" | "acuario" | "gallinero" | "ninguno";
    lugar?: "casa" | "jardin"; // dónde está el recinto (por defecto: casa; el gallinero, jardín)
    musica?: "alegre" | "tranquilo" | "curioso";
@@ -148,7 +176,7 @@
    momentos: Momento[];
  };
 --- a/src/motor/objetos.ts	2026-12-01 14:30:32.000000000 +0000
-+++ b/src/motor/objetos.ts	2026-12-06 06:35:11.157221092 +0000
++++ b/src/motor/objetos.ts	2026-12-06 07:27:52.277604878 +0000
 @@ -730,6 +730,34 @@
    return { g, radio: 0.5, alto: 0.7 };
  };
@@ -184,7 +212,7 @@
  // ---------------------------------------------------------------- registro
  export const CREAR: Record<string, () => Objeto> = {
    // pollitos
-@@ -766,6 +794,13 @@
+@@ -766,6 +794,15 @@
    parque,
    pelota,
    "cuenco-agua": cuencoAgua,
@@ -194,6 +222,8 @@
 +  "caseta-lado": caseta({ patas: true, lado: true }),
 +  "caseta-solapa": caseta({ patas: true, lado: true, solapa: true }),
 +  "caseta-corte": caseta({ patas: true, lado: true, corte: true }),
++  "caseta-grande-corte": caseta({ grande: true, patas: true, corte: true }),
++  "caseta-justa-corte": caseta({ patas: true, corte: true }),
 +  "caseta-corte-solapa": caseta({ patas: true, lado: true, solapa: true, corte: true }),
    // genéricos
    termometro,
