@@ -1,6 +1,6 @@
 diff -ruN a/remotion.config.ts b/remotion.config.ts
 --- a/remotion.config.ts	2026-12-06 16:42:40.062229055 +0000
-+++ b/remotion.config.ts	2026-12-06 16:42:40.038418429 +0000
++++ b/remotion.config.ts	2026-12-06 17:02:53.474862129 +0000
 @@ -6,3 +6,5 @@
  Config.setJpegQuality(95);
  // en ordenadores lentos los fondos tardan en cargar
@@ -9,17 +9,75 @@ diff -ruN a/remotion.config.ts b/remotion.config.ts
 +if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
 diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
 --- a/src/motor/Short.tsx	2026-12-06 16:42:40.061515094 +0000
-+++ b/src/motor/Short.tsx	2026-12-06 16:42:40.026701634 +0000
-@@ -177,6 +177,8 @@
++++ b/src/motor/Short.tsx	2026-12-06 17:02:53.460691150 +0000
+@@ -170,13 +170,15 @@
+   for (const h of hechos) {
+     let toma: Toma | null = null;
+     const az = azs[k % azs.length];
+-    const cerca = (c: V3, dist = 7.6): Toma => ({ t: h.t - 0.25, mira: [c[0], c[1] + (frontal ? 0 : 0.35 * e), c[2]], dist: dist * e, elev: elevCerca, az });
+-    const medio = (c: V3): Toma => ({ t: h.t - 0.25, mira: [c[0] * 0.6, c[1] + (frontal ? 0.2 : 0.55 * e), c[2] * 0.6 - (frontal ? 0 : 0.3)], dist: 10.5 * e, elev: elevMedio, az });
++    const cerca = (c: V3, dist = 6.2): Toma => ({ t: h.t - 0.25, mira: [c[0], c[1] + (frontal ? 0 : 0.35 * e), c[2]], dist: dist * e, elev: elevCerca, az });
++    const medio = (c: V3): Toma => ({ t: h.t - 0.25, mira: [c[0] * 0.6, c[1] + (frontal ? 0.2 : 0.55 * e), c[2] * 0.6 - (frontal ? 0 : 0.3)], dist: 8.8 * e, elev: elevMedio, az });
+     const centroDonde = (d?: Donde): V3 => {
+       const [x, z] = aSitio(r, d);
        return [x, yS + (r.agua ? 1.0 : 0.4), z];
      };
      if (h.camara === "general") toma = { ...general(h.t - 0.25), az };
 +    else if (h.camara === "lado") { const c = h.donde ? centroDonde(h.donde) : ultimoCentro; toma = { ...cerca(c, 7.2), az: 58, elev: 16 }; ultimoCentro = c; }
-+    else if (h.camara === "detalle") { const c = h.uno?.donde ? centroDonde(h.uno.donde) : h.donde ? centroDonde(h.donde) : ultimoCentro; toma = cerca(c, 4.3); ultimoCentro = c; }
++    else if (h.camara === "detalle") { const c = h.uno?.donde ? centroDonde(h.uno.donde) : h.donde ? centroDonde(h.donde) : ultimoCentro; toma = cerca(c, 3.6); ultimoCentro = c; }
      else if (h.problema) toma = cerca(h.donde ? centroDonde(h.donde) : ultimoCentro);
      else if (h.pon) {
        const s = sitioObjeto(h);
-@@ -326,6 +328,17 @@
+@@ -242,6 +244,32 @@
+   sitioObjeto: (h: Hecho) => V3;
+ };
+ 
++// sombra suave de contacto (un óvalo oscuro difuminado bajo animales y objetos: les da peso, como en los 3D «de verdad»)
++const texSombra = (() => {
++  let t: THREE.CanvasTexture | null = null;
++  return () => {
++    if (t) return t;
++    const c = document.createElement("canvas");
++    c.width = c.height = 128;
++    const x = c.getContext("2d")!;
++    const g = x.createRadialGradient(64, 64, 8, 64, 64, 64);
++    g.addColorStop(0, "rgba(40,22,10,0.85)");
++    g.addColorStop(0.55, "rgba(40,22,10,0.45)");
++    g.addColorStop(1, "rgba(40,22,10,0)");
++    x.fillStyle = g;
++    x.fillRect(0, 0, 128, 128);
++    t = new THREE.CanvasTexture(c);
++    return t;
++  };
++})();
++const sombra = (r: number, fuerza = 0.6) => {
++  const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({ map: texSombra(), transparent: true, opacity: fuerza, depthWrite: false }));
++  m.rotation.x = -Math.PI / 2;
++  m.renderOrder = 1;
++  m.userData.sombra = true;
++  return m;
++};
++
+ const crearMundo = (idea: Idea, hechos: Hecho[]): Mundo => {
+   const recinto = crearRecinto(idea.recinto);
+   const lugar = idea.lugar ?? (idea.recinto === "gallinero" ? "jardin" : "casa");
+@@ -252,6 +280,7 @@
+     const a = crearAnimal(idea.animal, i);
+     if (a.nada) a.g.scale.multiplyScalar(1.6); // los peces, más grandes: el acuario es grande
+     raiz.add(a.g);
++    if (!a.nada) { a.g.userData.sombra = sombra(a.radio * 1.25, 0.7); raiz.add(a.g.userData.sombra); }
+     return a;
+   });
+   const sitioObjeto = (h: Hecho): V3 => {
+@@ -266,6 +295,7 @@
+     .filter((h) => h.pon)
+     .map((h) => {
+       const o = crearObjeto(h.pon!);
++      if (!o.colgante && !o.pared && o.radio > 0.2) { const sb = sombra(o.radio * 1.2, 0.5); sb.position.y = 0.012; o.g.add(sb); }
+       const sitio = sitioObjeto(h);
+       o.g.position.set(...sitio);
+       o.g.visible = false;
+@@ -326,6 +356,18 @@
        const baja = interpolate(t, [h.t - 0.2, h.t + 1.0], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.1)) });
        o.g.position.set(sitio[0], sitio[1] + (1 - baja) * 8, sitio[2]);
        o.g.scale.setScalar(tam * (qu < 1 ? qu : 1));
@@ -29,6 +87,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
 +      o.g.scale.setScalar(tam);
 +      const hijos = o.g.children, paso = 1.4 / Math.max(1, hijos.length);
 +      hijos.forEach((c, i) => {
++        if (c.userData.sombra) { c.visible = t > h.t - 0.1; return; }
 +        c.userData.y0 ??= c.position.y;
 +        const pi = interpolate(t, [h.t - 0.1 + i * paso, h.t + 0.25 + i * paso], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
 +        c.visible = pi > 0.001;
@@ -37,7 +96,27 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
      } else {
        o.g.position.set(...sitio);
        o.g.scale.set(tam * Math.max(k, 0.001), tam * Math.max(k, 0.001), tam * Math.max(k, 0.001));
-@@ -425,20 +438,58 @@
+@@ -404,6 +446,8 @@
+     // montón: los de atrás, encima
+     if (fo.forma === "monton" && !a.nada) y += (i >= Math.ceil(n * 0.6) ? radio * 0.9 : 0) * p;
+     a.g.position.set(x, y, z);
++    const sb = a.g.userData.sombra as THREE.Mesh | undefined;
++    if (sb) { sb.position.set(x, r.suelo + altoAntes + (fo.alto - altoAntes) * p + 0.03, z); sb.visible = a.g.visible; }
+     if (andando && Math.abs(dx) + Math.abs(dz) > 0.01) a.g.rotation.y = Math.atan2(dx, dz);
+     else if (!andando) {
+       // quietos: miran más o menos a la cámara
+@@ -415,8 +459,8 @@
+ 
+   return (
+     <>
+-      <ambientLight intensity={2.0} />
+-      <directionalLight position={[6, 12, 8]} intensity={1.1} />
++      <ambientLight intensity={1.55} color="#fff4e6" />
++      <directionalLight position={[6, 12, 8]} intensity={1.6} color="#ffe9cc" />
+       <primitive object={mundo.raiz} />
+     </>
+   );
+@@ -425,20 +469,58 @@
  // ---------------------------------------------------------------- textos y efectos encima
  const contorno = (px: number) => ({ WebkitTextStroke: `${px}px #222`, paintOrder: "stroke fill" as const });
  
@@ -55,32 +134,32 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
 +  ini = k - ((k - ini) % 6);
 +  const fin = Math.min(ps.length, ini + 6);
 +  const claves = clave.map(sinTilde);
-+  return (
+   return (
+-    <div style={{ position: "absolute", top: 1360, width: "100%", textAlign: "center", fontFamily: FUENTE, fontWeight: 600, fontSize: 66, color: "white", ...contorno(7), transform: `scale(${s})` }}>
+-      {txt}
 +    <div style={{ position: "absolute", top: 205, left: 70, width: 940, textAlign: "center", fontFamily: FUENTE, fontWeight: 800, fontSize: 60, lineHeight: 1.12, ...contorno(8) }}>
 +      {ps.slice(ini, fin).map((w, i) => {
 +        const txt = w.p.replace(/[.,;:¿?¡!…"«»]/g, "").toLowerCase(), dicha = ini + i <= k, rojo = claves.includes(sinTilde(txt));
 +        const s = ini + i === k ? interpolate(t - w.ini, [0, 0.08], [0.85, 1], clamp) : 1;
 +        return <span key={i} style={{ display: "inline-block", margin: "0 9px", color: rojo ? "#ff4040" : "white", opacity: dicha ? 1 : 0.45, transform: `scale(${s})` }}>{txt}</span>;
 +      })}
-+    </div>
-+  );
-+};
-+
+     </div>
+   );
+ };
+ 
 +// insignias abajo: círculo con ✓ / ✗ / ! y una palabra
 +const Insignia: React.FC<{ texto: string; bien?: boolean; mal?: boolean; t: number; desde: number; hasta: number; x: number }> = ({ texto, bien, mal, t, desde, hasta, x }) => {
 +  if (t < desde || t > hasta) return null;
 +  const s = interpolate(t, [desde, desde + 0.28], [0.2, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
 +  const color = bien ? "#3ccb6b" : mal ? "#ff4b4b" : "#ffc531", signo = bien ? "✓" : mal ? "✗" : "!";
-   return (
--    <div style={{ position: "absolute", top: 1360, width: "100%", textAlign: "center", fontFamily: FUENTE, fontWeight: 600, fontSize: 66, color: "white", ...contorno(7), transform: `scale(${s})` }}>
--      {txt}
++  return (
 +    <div style={{ position: "absolute", left: x, top: 1555, transform: `translate(-50%,-50%) scale(${s})`, textAlign: "center", fontFamily: FUENTE, fontWeight: 800 }}>
 +      <div style={{ width: 118, height: 118, margin: "0 auto", borderRadius: 59, background: "white", border: `9px solid ${color}`, boxShadow: "0 0 0 5px #222", color, fontSize: 76, lineHeight: "104px" }}>{signo}</div>
 +      <div style={{ marginTop: 10, fontSize: 40, color: "white", whiteSpace: "nowrap", ...contorno(7) }}>{texto}</div>
-     </div>
-   );
- };
- 
++    </div>
++  );
++};
++
 +// línea roja de medida entre dos puntos de la pantalla, con su cifra
 +const Medida: React.FC<{ texto: string; a: { x: number; y: number }; b: { x: number; y: number }; t: number; desde: number; hasta: number }> = ({ texto, a, b, t, desde, hasta }) => {
 +  if (t < desde || t > hasta) return null;
@@ -101,7 +180,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  const ARTICULOS = ["el", "la", "los", "las", "un", "una", "unos", "unas"];
  
  const Nombre: React.FC<{ texto: string; t: number; desde: number; hasta: number }> = ({ texto, t, desde, hasta }) => {
-@@ -449,7 +500,7 @@
+@@ -449,7 +531,7 @@
    const s = interpolate(t, [desde, desde + 0.3], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2.2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
    const tam = resto.length > 16 ? 76 : 92;
    return (
@@ -110,7 +189,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {art && <div style={{ fontSize: 46, color: "white" }}>{art}</div>}
        <div style={{ fontSize: tam, color: "#ffc531" }}>{resto}</div>
      </div>
-@@ -461,7 +512,7 @@
+@@ -461,7 +543,7 @@
    const s = interpolate(t, [desde, desde + 0.27], [0.3, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) * interpolate(t, [hasta - 0.2, hasta], [1, 0], clamp);
    const x = hueco === 0 ? 300 : 780;
    return (
@@ -119,7 +198,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {texto}
      </div>
    );
-@@ -497,12 +548,12 @@
+@@ -497,12 +579,12 @@
  
    return (
      <AbsoluteFill style={{ background: C.pared }}>
@@ -134,7 +213,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  
        {hechos
          .filter((h) => h.problema)
-@@ -521,7 +572,15 @@
+@@ -521,7 +603,15 @@
          .map((h, k) => (
            <Nombre key={k} texto={h.nombre!} t={t} desde={h.t} hasta={siguiente(h)} />
          ))}
@@ -153,7 +232,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
 diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
 --- a/src/motor/animales.ts	2026-12-06 16:42:40.062110741 +0000
-+++ b/src/motor/animales.ts	2026-12-06 16:42:40.034792189 +0000
++++ b/src/motor/animales.ts	2026-12-06 17:02:53.466459149 +0000
 @@ -541,7 +541,7 @@
        const abrir = e.accion === "resbalar" ? k : 0;
        patas[0].rotation.z = abrir * 0.6;
@@ -163,9 +242,75 @@ diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
      },
    };
  };
+diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
+--- a/src/motor/escenario.ts	2026-12-06 17:03:05.869347028 +0000
++++ b/src/motor/escenario.ts	2026-12-06 17:02:53.467818595 +0000
+@@ -31,7 +31,17 @@
+ 
+ const casa = (raiz: THREE.Group, k: number) => {
+   const N = Math.ceil(7 * k);
+-  for (let i = -N; i <= N; i++) for (let j = -Math.ceil(5 * k); j <= Math.ceil(6 * k); j++) caja(raiz, [1, 0.2, 1], [i, -0.1, j], (i + j) % 2 === 0 ? C.sueloA : C.sueloB);
++  // suelo de tablas de madera cálida (largos y tonos al azar fijo, juntas escalonadas)
++  const tonos = ["#d6a26c", "#c9935e", "#dcae7a", "#cf9a64"];
++  const z0 = -Math.ceil(5 * k) - 0.5, z1 = Math.ceil(6 * k) + 0.5, ancho = 0.55;
++  for (let f = 0, z = z0; z < z1; f++, z += ancho) {
++    let x = -N - 0.5 - rnd(f, 3) * 1.5;
++    for (let c = 0; x < N + 0.5; c++) {
++      const largo = 1.8 + rnd(f * 31 + c, 4) * 1.6;
++      caja(raiz, [largo - 0.02, 0.2, ancho - 0.02], [x + largo / 2, -0.1, z + ancho / 2], tonos[(f * 3 + c) % tonos.length]);
++      x += largo;
++    }
++  }
+   const zf = -5.6 * k;
+   const xi = -7.6 * k;
+   pared(raiz, 15 * k + 2, [0, 0, zf], 0);
+@@ -47,10 +57,7 @@
+   // estante con botes
+   caja(raiz, [2.6, 0.12, 0.6], [-3.6 * k, 4.2, zf + 0.4], C.madera);
+   [["#e98f7c", -0.9], ["#f0d27a", -0.2], ["#8fb8d9", 0.5]].forEach(([col, x], i) => cilindro(raiz, 0.22, 0.22, 0.45 + i * 0.08, [-3.6 * k + (x as number), 4.5 + i * 0.04, zf + 0.4], col as string, { lados: 20 }));
+-  // calendario
+-  caja(raiz, [1.0, 1.2, 0.05], [-1.2 * k, 3.5, zf + 0.13], "#fbfaf5");
+-  caja(raiz, [1.0, 0.3, 0.07], [-1.2 * k, 4.0, zf + 0.15], C.rojo);
+-  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) caja(raiz, [0.14, 0.12, 0.02], [-1.2 * k - 0.35 + i * 0.23, 3.55 - j * 0.22, zf + 0.17], "#9aa1a8");
++  // (sin calendario: se cruzaba con los subtítulos)
+   // saco en la esquina
+   const saco = new THREE.Group();
+   pieza(saco, new THREE.CylinderGeometry(0.75, 0.9, 1.9, 24), "#e8dcc0", [0, 0, 0], { motas: true, umbral: 30 });
+@@ -231,7 +238,7 @@
+ const ninguno = (): Recinto => {
+   const g = new THREE.Group();
+   const alf = new THREE.Group();
+-  pieza(alf, new THREE.CylinderGeometry(3.6, 3.6, 0.04, 64), "#9cc2b4", [0, 0.02, 0], { umbral: 30 });
++  pieza(alf, new THREE.CylinderGeometry(3.6, 3.6, 0.04, 64), "#7dbcae", [0, 0.02, 0], { umbral: 30 });
+   alf.scale.set(1.15, 1, 0.8);
+   g.add(alf);
+   return { g, ancho: 6, fondo: 4.2, suelo: 0.04, escala: 1.15, paredAlta: 0 };
+diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
+--- a/src/motor/estilo.ts	2026-12-06 17:03:05.869047720 +0000
++++ b/src/motor/estilo.ts	2026-12-06 17:02:53.471572265 +0000
+@@ -19,8 +19,8 @@
+ export const TINTA = 0x2a2a2e;
+ 
+ export const C = {
+-  pared: "#a9c6ae",
+-  zocalo: "#ece6d6",
++  pared: "#ecd2a6",
++  zocalo: "#f6ead2",
+   moldura: "#f6f2e6",
+   sueloA: "#e7e2d4",
+   sueloB: "#cfd8d3",
+@@ -41,7 +41,7 @@
+ };
+ 
+ export const gradiente = (() => {
+-  const d = new Uint8Array([196, 196, 196, 255, 228, 228, 228, 255, 255, 255, 255, 255]);
++  const d = new Uint8Array([150, 150, 150, 255, 212, 212, 212, 255, 255, 255, 255, 255]);
+   const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
+   t.minFilter = t.magFilter = THREE.NearestFilter;
+   t.needsUpdate = true;
 diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
 --- a/src/motor/idea.ts	2026-12-06 16:42:40.061700531 +0000
-+++ b/src/motor/idea.ts	2026-12-06 16:42:40.029233886 +0000
++++ b/src/motor/idea.ts	2026-12-06 17:02:53.463063024 +0000
 @@ -37,6 +37,8 @@
    donde?: Donde;
    /** Tamaño del objeto (1 = normal). */
@@ -200,7 +345,7 @@ diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
  };
 diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
 --- a/src/motor/objetos.ts	2026-12-06 16:42:40.061775868 +0000
-+++ b/src/motor/objetos.ts	2026-12-06 16:42:40.031643529 +0000
++++ b/src/motor/objetos.ts	2026-12-06 17:02:53.464809814 +0000
 @@ -466,14 +466,59 @@
  };
  
