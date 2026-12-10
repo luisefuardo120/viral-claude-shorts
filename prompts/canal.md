@@ -72,6 +72,19 @@ Cada video tiene que salir mejor que el anterior. Al terminar el render:
   - *Aplicado en la v2 (pedido del usuario: «el de muestra está mejor hecho»):* en la plantilla (parche) suelo de tablas de madera, paredes cálidas, sin calendario, sombras toon más marcadas, luz cálida, sombra suave de contacto bajo el animal y bajo cada objeto, cámaras más cerca (cerca 6,2 · medio 8,8 · detalle 3,6); en la idea, camas del gancho en los rincones del fondo y planos «medio» en vez de «general». Filtro final más suave (`eq=saturation=1.3:contrast=1.04`).
   - **Importante:** el paso final de ffmpeg tiene que acabar en `format=yuv420p` (y `-movflags +faststart`): con el filtro de color salió en yuv444p y el móvil del usuario no lo podía reproducir.
 
+- **gallinas-protegidas:** primer vídeo con depredadores (diseño propio en `src/motor/gallinas.ts` del parche: zorro que
+  escarba y lanza tierra, halcón que vuela en círculos con su sombra, mapache con antifaz que mete la mano), corral con
+  valla al fondo y a los lados (tela de gallinero → malla de acero, con puerta y pestillo), malla enterrada, techo de
+  malla que baja del cielo, mosquetón y puerta automática de la caseta que se cierra sola. Motor: `animar(t, dt)` (dt =
+  segundos desde que apareció el objeto) y `fijo: true` (el objeto aparece y se va de golpe: sin eso, las piezas
+  descentradas, como un animal por fuera de la valla, «encogían» hacia dentro del corral). Las gallinas «entran» en la
+  caseta con `animales: "monton"` en un punto dentro de ella (las paredes las tapan).
+  - *Para el siguiente (revisión del video terminado):* 1) la cámara automática quita un plano si llega otro antes de
+    1,2 s: juntar en el mismo momento lo que tenga que verse en un plano (`pon` + `problema` + `camara`), o el plano se
+    pierde. 2) en los planos de detalle, apartar antes a los animales de la línea entre la cámara (delante a la derecha)
+    y lo que se enseña, o una gallina gigante tapa media pantalla. 3) el jardín sigue siendo pobre (valla, dos árboles,
+    cielo liso): probar un fondo pintado de granja como en gato-agua, ahora con el recinto gallinero.
+
 ### Candidatos (búsqueda del 6-dic-2026, NexLev: Shorts en inglés de >1 M en los últimos 30 días)
 - **Gallinas protegidas** — PETOPIA 3D «NEVER leave your hens unprotected» 1 M (26-nov, su 3.º éxito tras la caseta 20 M y las camas 3,8 M). En español: no hay versión; lo más cercano «Tu gallina NO puede vivir en un corral de malla» 56 mil. Plantilla: gallinero + jardín ya existen; faltan los depredadores (usar iconos/`recuerdo`) y objetos (malla enterrada, techo de malla, cerrojo, puerta automática). **Recomendado.**
 - **Filtro de la pecera** — Lazy Motion «NEVER wash your fish filter under the tap» 1,4 M. En español: lo mejor 22 mil (+ resubida en inglés 38 mil). Plantilla: acuario, filtro y pez ya existen (lo más fácil); faltan grifo y cubo.

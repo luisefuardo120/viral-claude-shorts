@@ -7,7 +7,7 @@ import { Idea } from "../motor/idea";
 const FONDO: [number, number] = [0.25, -1]; // junto a la valla del fondo (el zorro escarba por fuera)
 const PUERTA: [number, number] = [0.8, -1]; // la puerta del corral con su pestillo
 const CASETA: [number, number] = [-0.71, -0.31]; // la puerta de la caseta
-const DENTRO: [number, number] = [-0.75, -0.95]; // dentro de la caseta
+const DENTRO: [number, number] = [-0.85, -1]; // dentro de la caseta
 
 export const IDEA: Idea = {
   titulo: "Nunca dejes a tus gallinas sin protección",
