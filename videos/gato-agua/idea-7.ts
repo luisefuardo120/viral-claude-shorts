@@ -18,6 +18,7 @@ export const IDEA: Idea = {
   cuantos: 1,
   recinto: "ninguno",
   lugar: "casa",
+  fondo: "salon2.jpg",   // copia en videos/gato-agua/fondo-salon.jpg → public/fondos/salon2.jpg,
   musica: "curioso",
   clave: ["sed", "pegado", "sucia", "hondo", "bigotes", "ancho", "quieta", "fuente", "rincón", "varios", "húmeda", "ochenta"],
   momentos: [

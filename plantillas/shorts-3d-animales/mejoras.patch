@@ -1,6 +1,6 @@
 diff -ruN a/remotion.config.ts b/remotion.config.ts
 --- a/remotion.config.ts	2026-12-06 16:42:40.062228918 +0000
-+++ b/remotion.config.ts	2026-12-06 19:19:27.220838276 +0000
++++ b/remotion.config.ts	2026-12-10 02:24:36.534365778 +0000
 @@ -6,3 +6,5 @@
  Config.setJpegQuality(95);
  // en ordenadores lentos los fondos tardan en cargar
@@ -9,7 +9,16 @@ diff -ruN a/remotion.config.ts b/remotion.config.ts
 +if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
 diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
 --- a/src/motor/Short.tsx	2026-12-06 16:42:40.061515092 +0000
-+++ b/src/motor/Short.tsx	2026-12-06 19:19:27.212167876 +0000
++++ b/src/motor/Short.tsx	2026-12-10 02:24:36.524093210 +0000
+@@ -5,7 +5,7 @@
+ import * as THREE from "three";
+ import { useThree } from "@react-three/fiber";
+ import { ThreeCanvas } from "@remotion/three";
+-import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
++import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+ import { Idea, Momento, Donde, Forma } from "./idea";
+ import { crearAnimal } from "./animales";
+ import { crearObjeto } from "./objetos";
 @@ -112,7 +112,8 @@
    let actual: EstadoForma = { forma: "sueltos", alto: 0, t: -99 };
    for (const h of hechos) {
@@ -47,7 +56,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
    // final: plano general con toda la casa terminada
    const tf = Math.max(fin - 4.2, (lista[lista.length - 1]?.t ?? 0) + 1.5);
    if (tf < fin - 1) lista.push({ ...general(tf), az: frontal ? -4 : 30 });
-@@ -242,6 +247,32 @@
+@@ -242,16 +247,43 @@
    sitioObjeto: (h: Hecho) => V3;
  };
  
@@ -80,7 +89,12 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  const crearMundo = (idea: Idea, hechos: Hecho[]): Mundo => {
    const recinto = crearRecinto(idea.recinto);
    const lugar = idea.lugar ?? (idea.recinto === "gallinero" ? "jardin" : "casa");
-@@ -252,6 +283,7 @@
+   const raiz = new THREE.Group();
+-  raiz.add(crearLugar(lugar, recinto.escala));
+-  raiz.add(recinto.g);
++  if (!idea.fondo) raiz.add(crearLugar(lugar, recinto.escala));   // con fondo pintado, la habitación es la imagen
++  if (!(idea.fondo && idea.recinto === "ninguno")) raiz.add(recinto.g);   // con fondo pintado y sin recinto: sin alfombra 3D, el suelo es el del dibujo
+   const animales = Array.from({ length: Math.max(1, Math.min(12, idea.cuantos)) }, (_, i) => {
      const a = crearAnimal(idea.animal, i);
      if (a.nada) a.g.scale.multiplyScalar(1.6); // los peces, más grandes: el acuario es grande
      raiz.add(a.g);
@@ -217,11 +231,31 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {texto}
      </div>
    );
-@@ -497,12 +582,12 @@
+@@ -479,7 +564,13 @@
+   const hechos = useMemo(() => lineaDeTiempo(idea, tiempos), [idea, tiempos]);
+   const mundo = useMemo(() => crearMundo(idea, hechos), [idea, hechos]);
+   const lista = useMemo(() => tomas(idea, hechos, mundo.recinto, mundo.animales[0].radio, mundo.animales.length, mundo.sitioObjeto, fin), [idea, hechos, mundo, fin]);
+-  const cam = camaraThree(posCamara(lista, t));
++  const pc = posCamara(lista, t);
++  const cam = camaraThree(pc);
++  // fondo pintado: se acerca cuando la cámara se acerca y se desliza un poco al girar (parallax: parece que tiene fondo)
++  const distCam = pc.pos.distanceTo(pc.mira);
++  const azCam = Math.atan2(pc.pos.x - pc.mira.x, pc.pos.z - pc.mira.z);
++  const zoomFondo = 1.08 + Math.max(0, 15 - distCam) * 0.018;
++  const dxFondo = -azCam * 160 - pc.mira.x * 30;
+   const noche = nocheEn(hechos, t);
+ 
+   // cuánto dura cada rótulo: hasta el siguiente momento que cambie algo (máx. 2,8 s)
+@@ -497,12 +588,17 @@
  
    return (
      <AbsoluteFill style={{ background: C.pared }}>
 -      <AbsoluteFill style={{ filter: `saturate(0.92) brightness(${1 - noche * 0.35})` }}>
++      {idea.fondo && (
++        <AbsoluteFill style={{ overflow: "hidden", filter: `brightness(${1 - noche * 0.15})` }}>
++          <Img src={staticFile(`fondos/${idea.fondo}`)} style={{ width: "100%", height: "100%", objectFit: "cover", transformOrigin: "50% 12%", transform: `translateX(${dxFondo}px) scale(${zoomFondo})` }} />
++        </AbsoluteFill>
++      )}
 +      <AbsoluteFill style={{ filter: `saturate(0.92) brightness(${1 - noche * 0.15})` }}>
          <ThreeCanvas width={width} height={height} gl={{ antialias: true }}>
            <Escena idea={idea} hechos={hechos} mundo={mundo} lista={lista} />
@@ -232,7 +266,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  
        {hechos
          .filter((h) => h.problema)
-@@ -521,7 +606,15 @@
+@@ -521,7 +617,15 @@
          .map((h, k) => (
            <Nombre key={k} texto={h.nombre!} t={t} desde={h.t} hasta={siguiente(h)} />
          ))}
@@ -251,7 +285,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
 diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
 --- a/src/motor/animales.ts	2026-12-06 16:42:40.062110900 +0000
-+++ b/src/motor/animales.ts	2026-12-06 19:19:27.216018628 +0000
++++ b/src/motor/animales.ts	2026-12-10 02:24:36.528385961 +0000
 @@ -541,7 +541,136 @@
        const abrir = e.accion === "resbalar" ? k : 0;
        patas[0].rotation.z = abrir * 0.6;
@@ -400,7 +434,7 @@ diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
  export const registrarAnimal = (tipo: TipoAnimal, f: (i: number) => Animal) => {
 diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
 --- a/src/motor/escenario.ts	2026-12-06 17:03:05.869346857 +0000
-+++ b/src/motor/escenario.ts	2026-12-06 19:19:27.217339397 +0000
++++ b/src/motor/escenario.ts	2026-12-10 02:24:36.529603375 +0000
 @@ -31,7 +31,17 @@
  
  const casa = (raiz: THREE.Group, k: number) => {
@@ -443,7 +477,7 @@ diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
    return { g, ancho: 6, fondo: 4.2, suelo: 0.04, escala: 1.15, paredAlta: 0 };
 diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
 --- a/src/motor/estilo.ts	2026-12-06 17:03:05.869047641 +0000
-+++ b/src/motor/estilo.ts	2026-12-06 19:19:27.218502721 +0000
++++ b/src/motor/estilo.ts	2026-12-10 02:24:36.530853993 +0000
 @@ -19,8 +19,8 @@
  export const TINTA = 0x2a2a2e;
  
@@ -466,7 +500,7 @@ diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
    t.needsUpdate = true;
 diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
 --- a/src/motor/idea.ts	2026-12-06 16:42:40.061700344 +0000
-+++ b/src/motor/idea.ts	2026-12-06 19:19:27.213411333 +0000
++++ b/src/motor/idea.ts	2026-12-10 02:24:36.525554806 +0000
 @@ -37,6 +37,8 @@
    donde?: Donde;
    /** Tamaño del objeto (1 = normal). */
@@ -491,17 +525,19 @@ diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
  };
  
  export type Idea = {
-@@ -62,5 +68,7 @@
+@@ -62,5 +68,9 @@
    recinto: "caja" | "jaula" | "acuario" | "gallinero" | "ninguno";
    lugar?: "casa" | "jardin"; // dónde está el recinto (por defecto: casa; el gallinero, jardín)
    musica?: "alegre" | "tranquilo" | "curioso";
++  /** Fondo pintado (imagen vertical en public/fondos/): sustituye la habitación 3D; delante quedan la alfombra, los animales y los objetos. */
++  fondo?: string;
 +  /** Palabras que salen en rojo en el subtítulo (sin tildes ni mayúsculas importa poco): ["desesperado", "columna"]. */
 +  clave?: string[];
    momentos: Momento[];
  };
 diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
 --- a/src/motor/objetos.ts	2026-12-06 16:42:40.061775922 +0000
-+++ b/src/motor/objetos.ts	2026-12-06 19:19:27.214626818 +0000
++++ b/src/motor/objetos.ts	2026-12-10 02:24:36.527025650 +0000
 @@ -466,14 +466,59 @@
  };
  
@@ -720,8 +756,8 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
    termometro,
    ventilador,
 diff -ruN a/src/motor/tipos.ts b/src/motor/tipos.ts
---- a/src/motor/tipos.ts	2026-12-06 19:19:27.204679964 +0000
-+++ b/src/motor/tipos.ts	2026-12-06 19:19:27.219674552 +0000
+--- a/src/motor/tipos.ts	2026-12-06 19:19:27.204679965 +0000
++++ b/src/motor/tipos.ts	2026-12-10 02:24:36.532094943 +0000
 @@ -3,7 +3,7 @@
  // Todo mira hacia +z (hacia la cámara cuando el animal está «de frente»).
  import * as THREE from "three";
