@@ -37,7 +37,7 @@ defineVisuals({
   // 4. rain; water runs down the edge cracks into the base; the drain is clogged with leaves and the puddle grows
   lluvia: {
     bg: '#8fb4d6',
-    build(w) { const S = bhSet(w), cap = dioCaptions(w, BH_FIX), lab = bhLab(w, 'ATASCADO', BH.red, [BH_DRAIN[0], 0.15, BH_DRAIN[2] + 0.1], 0.05, true), ag = bhLab(w, 'AGUA', '#7fd0ff', [BH_PH + 0.35, -0.6, 0.1], 0.045, true);
+    build(w) { const S = bhSet(w), cap = dioCaptions(w, BH_FIX), lab = bhLab(w, 'ATASCADO', BH.red, [BH_DRAIN[0] - 0.2, 0.15, BH_DRAIN[2] + 0.1], 0.05, true), ag = bhLab(w, 'AGUA', '#7fd0ff', [-BH_PH - 0.1, -0.6, 0.1], 0.045, true);
       return (t) => { const kl = w.K('llueve'), kg = w.K('grietas'), kd = w.K('desague');
         bhPose(S, t, { patch: 1, rain: p3Ramp(t, kl - 0.3, kl + 0.6), seep: p3Ramp(t, kg - 0.2, kg + 0.8), wet: 0.35 * p3Ramp(t, kg, kd + 2), puddle: 0.5 + 0.5 * p3Ramp(t, kd, kd + 2) }); bhNoWorker(S);
         ag.pose(t < kd ? bhPop(t, kg + 0.3) : 0.001); lab.pose(bhPop(t, kd + 0.2));
@@ -61,7 +61,7 @@ defineVisuals({
   // 7. the wheel bends the patch, squeezes the mud and a jet of muddy water shoots out of the cracks: BOMBEO
   bombeo: {
     bg: BH.sky,
-    build(w) { const S = bhSet(w), cap = dioCaptions(w, BH_FIX), lab = bhLab(w, 'BOMBEO', BH.yellow, [0, 1.25, -0.6], 0.06);
+    build(w) { const S = bhSet(w), cap = dioCaptions(w, BH_FIX), lab = bhLab(w, 'BOMBEO', BH.yellow, [0, 0.35, 0.3], 0.06);
       return (t) => { const kd = w.K('dobla'), kc = w.K('chorro'), x = BH_TRUCK(t);
         // after the truck, the wheels of the traffic keep pressing: one press every 1.2 s
         const press = t < kd + 1.4 ? bhBendOf(x) : Math.max(0, Math.sin((t - kd) * Math.PI / 1.2)) ** 3;
@@ -69,7 +69,7 @@ defineVisuals({
         bhPose(S, t, { patch: 1, mud: 1, wet: 1, puddle: 1, truck: x, bend: press, jet, pump: t > kc - 1.3 ? 0.6 : 0 }); bhNoWorker(S);
         S.carA.pose(t > kd + 1.4 ? -12 + ((t - kd) % 4.8) * 5 : -30, -2.2);
         lab.pose(bhPop(t, w.K('bombeo')));
-        if (t < kd - 0.6) bhWide(w, 1); else bhSection(w, p3Ramp(t, kd, w.s.t1) * 0.6); cap(t); }; },
+        bhSection(w, p3Ramp(t, w.s.t0, w.s.t1) * 0.6); cap(t); }; },
   },
   // 8. each squirt takes some of the base: a hole grows under the patch (EN EL AIRE) until it cracks and breaks
   aire: {
@@ -85,11 +85,11 @@ defineVisuals({
   // 9. the fix is not on top (✗ ARRIBA) but below: dig the mud out to firm ground, fill with clean stone, unclog the drain
   arreglo: {
     bg: BH.sky,
-    build(w) { const S = bhSet(w), cap = dioCaptions(w, BH_FIX), no = bhLab(w, '✗ ARRIBA', BH.red, [0, 1.0, -0.8], 0.05), ok = bhLab(w, 'SUELO FIRME', BH.key, [-1.6, -1.12, 0.1], 0.045, true);
+    build(w) { const S = bhSet(w), cap = dioCaptions(w, BH_FIX), no = bhLab(w, '✗ ARRIBA', BH.red, [0, 1.0, -0.8], 0.05), ok = bhLab(w, 'SUELO FIRME', BH.key, [-0.3, -1.12, 0.1], 0.045, true);
       return (t) => { const kr = w.K('arriba'), kb = w.K('abajo'), ks = w.K('sacar'), kf = w.K('firme'), kd = w.K('desatascar');
         const out = p3Ramp(t, ks, kf - 0.3), fill = p3Ramp(t, kf - 0.6, kf + 0.3), drain = p3Ramp(t, kd + 0.2, w.s.t1 - 0.2);
         bhPose(S, t, { patch: t < kb ? 1 : 0, broken: 0, mud: 1 - out, wet: 1 - out, hollow: t < kb ? 0.6 : 0.6 * (1 - fill), clean: fill, puddle: 1 - drain, clog: t < kd ? 1 : 0, drain: t < kd ? 0 : drain });
-        if (t < kd) bhWorker(S, w, t, [-1.3, 0, -2.3], { expr: t < kf ? 'stern' : 'smile', mode: 'stand' }, t < kb ? null : 'shovel');
+        if (t < kb) bhWorker(S, w, t, [-1.75, 0, -0.75], { expr: 'stern', mode: 'stand' }); else if (t < kd) bhNoWorker(S);
         else bhWorker(S, w, t, [BH_DRAIN[0] - 0.9, 0, BH_DRAIN[2] + 0.6], { expr: 'grin', mode: 'stand' });
         no.pose(t < kb ? bhPop(t, kr) : 0.001); ok.pose(t < kd ? bhPop(t, kf) : 0.001);
         if (t < kb) bhCut(w, 0.5, -0.3); else if (t < kd - 0.1) bhSection(w, p3Ramp(t, kb, kd), -0.4); else bhDrainCam(w, p3Ramp(t, kd, w.s.t1)); cap(t); }; },
