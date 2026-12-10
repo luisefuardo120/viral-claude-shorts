@@ -80,5 +80,27 @@ Cada video tiene que salir mejor que el anterior. Al terminar el render:
   - *Para el siguiente:* 1) poner siempre un momento en la primera palabra con `camara: "detalle"` (y el icono en ese mismo momento) para que el gancho salga cerca. 2) la parte de abajo del encuadre sigue quedando vacía (alfombra lisa): meter objetos delante. 3) probar el gato en más temas (arenero, rascador, ventana): gatos y perros son lo que más pesa.
   - *v2 — fondos pintados (como el short del dron que pasó el usuario):* `fondo: "x.jpg"` en la idea (imagen en `public/fondos/` de la plantilla) sustituye la habitación 3D por un dibujo; con `recinto: "ninguno"` también se quita la alfombra y quedan el animal, los objetos y sus sombras sobre el suelo pintado. El fondo se acerca y se desliza con la cámara (parallax). Imagen con ai33 Imagen 3: `POST https://api.ai33.pro/v3/image` JSON `{model_id:"image-v3", prompt, aspect_ratio:"9:16", resolution:"2K"}` (1.200 créditos) → `GET /v3/task/<id>` → `metadata.image_urls[0]` (webp; pasarlo a jpg). **Receta del prompt:** «Hand-painted cartoon illustration… seen from above at a 25-degree downward angle… the floor fills the lower 65 percent as a large open, empty floor area… only the top 35 percent shows the back wall… no people, no animals, no text». Visto desde abajo NO sirve: el suelo no coincide con el 3D y los objetos flotan. Copia del fondo en `videos/<tema>/fondo-*.jpg`.
 
+### Candidatos (búsqueda del 10-dic-2026)
+NexLev se quedó sin consultas (plan gratis, 50 por semana; vuelve el 10-dic a las 16:43 UTC), así que no hubo búsqueda de
+«outliers». Se miraron a mano en la web de YouTube los canales de PETOPIA 3D y Lazy Motion y búsquedas de Shorts en
+inglés del último mes; el hueco en español se comprobó con búsquedas de Shorts en español.
+- **Gato que se escapa** — «Your Cat Might Run Away Because of THIS! 😨🐈» 3,8 M (hace ~4 semanas, canal sin comprobar).
+  En español: lo mejor «¿Por qué tu gato quiere escaparse?» 28 mil. Plantilla: el gato ya existe. Falta: ver qué dice el
+  original (YouTube bloqueó la página del vídeo) y seguramente un fondo pintado (ventana, puerta, jardín). **Recomendado**
+  si el error que cuenta se puede enseñar (problema → arreglo).
+- **Gallinas protegidas** — PETOPIA 3D «NEVER leave your hens unprotected» ya 1,3 M (era 1 M el 6-dic: sigue creciendo).
+  En español sigue libre: lo más cercano reciente «Cómo hacer un gallinero: de caja a fortaleza contra el zorro» 3 mil.
+  Plantilla: gallinero y jardín existen; faltan depredadores y objetos (malla enterrada, techo de malla, cerrojo,
+  puerta automática). **Plan B seguro.**
+- **Filtro de la pecera** — Lazy Motion «NEVER wash your fish filter under the tap» 1,5 M. En español sigue libre:
+  «¡Nunca laves el filtro con agua del grifo!» 500 vistas (hace 1 año). Plantilla: lo más fácil (faltan grifo y cubo),
+  pero pez y no perro/gato.
+- **Terrazas de arroz** — Lazy Motion «Why these 1,300 year old rice terraces never run dry» 4,9 M (hace ~10 días).
+  En español no hay versión (solo sale el mismo vídeo con el título traducido automáticamente). Encaja con «nada está
+  puesto porque sí» (ingeniería), pero no es mascota y hay que construir el mundo entero (terrazas, canales, bosque).
+- **Descartados (quemados en español):** agua del gato junto a la comida (inglés 10 M, español ya 4,5 M); acariciar al
+  gato según sus ojos (español 2,8 M y 10 M); error del primer día con el cachorro (inglés 4,4 M, tema de cachorro ya
+  quemado). PETOPIA 3D ha pasado a mascotas de fantasía (Godzilla 835 mil): no es nuestro tema.
+
 ### Preferencias del usuario al entregar
 - Hashtags SIEMPRE separados por comas: `#gatos, #gato, #mascotas, #cuidadoanimal, #shorts`.
