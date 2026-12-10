@@ -1,6 +1,6 @@
 diff -ruN a/remotion.config.ts b/remotion.config.ts
---- a/remotion.config.ts	2026-12-06 16:42:40.062228918 +0000
-+++ b/remotion.config.ts	2026-12-10 02:24:36.534365778 +0000
+--- a/remotion.config.ts	2026-12-10 10:57:52.010209707 +0000
++++ b/remotion.config.ts	2026-12-10 10:57:52.011878974 +0000
 @@ -6,3 +6,5 @@
  Config.setJpegQuality(95);
  // en ordenadores lentos los fondos tardan en cargar
@@ -8,8 +8,8 @@ diff -ruN a/remotion.config.ts b/remotion.config.ts
 +// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
 +if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
 diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
---- a/src/motor/Short.tsx	2026-12-06 16:42:40.061515092 +0000
-+++ b/src/motor/Short.tsx	2026-12-10 02:24:36.524093210 +0000
+--- a/src/motor/Short.tsx	2026-12-10 10:57:52.018571258 +0000
++++ b/src/motor/Short.tsx	2026-12-10 10:57:52.020177001 +0000
 @@ -5,7 +5,7 @@
  import * as THREE from "three";
  import { useThree } from "@react-three/fiber";
@@ -110,7 +110,7 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        const sitio = sitioObjeto(h);
        o.g.position.set(...sitio);
        o.g.visible = false;
-@@ -326,6 +359,18 @@
+@@ -326,11 +359,23 @@
        const baja = interpolate(t, [h.t - 0.2, h.t + 1.0], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.1)) });
        o.g.position.set(sitio[0], sitio[1] + (1 - baja) * 8, sitio[2]);
        o.g.scale.setScalar(tam * (qu < 1 ? qu : 1));
@@ -129,6 +129,12 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
      } else {
        o.g.position.set(...sitio);
        o.g.scale.set(tam * Math.max(k, 0.001), tam * Math.max(k, 0.001), tam * Math.max(k, 0.001));
+     }
+-    o.animar?.(t);
++    o.animar?.(t, t - h.t);
+     if (!o.colgante && o.alto * tam > 0.6 && o.radio * tam < 1.3 && k > 0.5) visibles.push({ sitio, radio: o.radio * tam, suelo: true });
+   }
+ 
 @@ -404,6 +449,8 @@
      // montón: los de atrás, encima
      if (fo.forma === "monton" && !a.nada) y += (i >= Math.ceil(n * 0.6) ? radio * 0.9 : 0) * p;
@@ -284,8 +290,8 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {!sinVoz && voz && <Audio src={staticFile(voz)} />}
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
 diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
---- a/src/motor/animales.ts	2026-12-06 16:42:40.062110900 +0000
-+++ b/src/motor/animales.ts	2026-12-10 02:24:36.528385961 +0000
+--- a/src/motor/animales.ts	2026-12-10 10:57:52.026445653 +0000
++++ b/src/motor/animales.ts	2026-12-10 10:57:52.028087989 +0000
 @@ -541,7 +541,136 @@
        const abrir = e.accion === "resbalar" ? k : 0;
        patas[0].rotation.z = abrir * 0.6;
@@ -433,8 +439,8 @@ diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
  
  export const registrarAnimal = (tipo: TipoAnimal, f: (i: number) => Animal) => {
 diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
---- a/src/motor/escenario.ts	2026-12-06 17:03:05.869346857 +0000
-+++ b/src/motor/escenario.ts	2026-12-10 02:24:36.529603375 +0000
+--- a/src/motor/escenario.ts	2026-12-10 10:57:52.033992714 +0000
++++ b/src/motor/escenario.ts	2026-12-10 10:57:52.035762392 +0000
 @@ -31,7 +31,17 @@
  
  const casa = (raiz: THREE.Group, k: number) => {
@@ -476,8 +482,8 @@ diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
    g.add(alf);
    return { g, ancho: 6, fondo: 4.2, suelo: 0.04, escala: 1.15, paredAlta: 0 };
 diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
---- a/src/motor/estilo.ts	2026-12-06 17:03:05.869047641 +0000
-+++ b/src/motor/estilo.ts	2026-12-10 02:24:36.530853993 +0000
+--- a/src/motor/estilo.ts	2026-12-10 10:57:52.044759578 +0000
++++ b/src/motor/estilo.ts	2026-12-10 10:57:52.046388238 +0000
 @@ -19,8 +19,8 @@
  export const TINTA = 0x2a2a2e;
  
@@ -498,9 +504,398 @@ diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
    const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
    t.minFilter = t.magFilter = THREE.NearestFilter;
    t.needsUpdate = true;
+diff -ruN a/src/motor/gallinas.ts b/src/motor/gallinas.ts
+--- a/src/motor/gallinas.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/src/motor/gallinas.ts	2026-12-10 10:57:52.076599459 +0000
+@@ -0,0 +1,385 @@
++// Objetos del short «Nunca dejes a tus gallinas sin protección» (idea propia del canal Curiosfera):
++// el corral con tela de gallinero o malla de acero (con su puerta y pestillo), la malla enterrada, el techo de malla,
++// el mosquetón, la puerta automática de la caseta y los tres depredadores (zorro, halcón y mapache, diseño propio).
++// Medidas del gallinero: interior 6,5 × 4 centrado en (0, 0); la caseta está al fondo a la izquierda (x -3,45…-0,85,
++// z -2,5…-0,5) y su puerta en (-1,85, 1,0, -0,49). Las vallas van en x = ±3,95 y z = -2,75 (el frente queda abierto).
++import * as THREE from "three";
++import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
++import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
++import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
++import { Objeto } from "./tipos";
++import { caja, cilindro, esfera, mat, pieza, plano, rnd, W, H } from "./estilo";
++import { cara } from "./animales";
++
++type V3 = [number, number, number];
++
++const XL = 3.95; // vallas de los lados
++const ZF = -2.75; // valla del fondo
++const ZD = 2.2; // hasta dónde llegan los lados
++const ALTO = 1.9;
++const PUERTA: [number, number] = [0.95, 2.25]; // hueco de la puerta en la valla del fondo
++const PESTILLO: V3 = [2.08, 1.0, ZF + 0.08];
++
++/** Líneas gruesas (malla de alambre) a partir de una lista de segmentos [x1,y1,z1,x2,y2,z2,…]. */
++const alambre = (pts: number[], color: string, grueso: number) =>
++  new LineSegments2(new LineSegmentsGeometry().setPositions(pts), new LineMaterial({ color: new THREE.Color(color).getHex(), linewidth: grueso, resolution: new THREE.Vector2(W, H) }));
++
++/** Malla en un rectángulo vertical: «rombo» = tela de gallinero (rombos grandes) o cuadros pequeños (acero). */
++const panel = (pts: number[], a: V3, b: V3, alto: number, paso: number, rombo: boolean) => {
++  const dx = b[0] - a[0], dz = b[2] - a[2];
++  const largo = Math.hypot(dx, dz);
++  const ux = dx / largo, uz = dz / largo;
++  const P = (s: number, y: number) => [a[0] + ux * s, a[1] + y, a[2] + uz * s];
++  if (rombo) {
++    // dos familias de diagonales que se cruzan
++    for (let s0 = -alto; s0 < largo; s0 += paso) {
++      for (const sg of [1, -1]) {
++        let s1 = s0, y1 = sg > 0 ? 0 : alto, s2 = s0 + alto, y2 = sg > 0 ? alto : 0;
++        if (s1 < 0) { const c = -s1; s1 = 0; y1 = sg > 0 ? c : alto - c; }
++        if (s2 > largo) { const c = s2 - largo; s2 = largo; y2 = sg > 0 ? alto - c : c; }
++        if (s2 > s1) pts.push(...P(s1, y1), ...P(s2, y2));
++      }
++    }
++  } else {
++    for (let s = 0; s <= largo + 0.001; s += paso) pts.push(...P(s, 0), ...P(s, alto));
++    for (let y = 0; y <= alto + 0.001; y += paso) pts.push(...P(0, y), ...P(largo, y));
++  }
++};
++
++/** Corral: valla al fondo y a los lados, con puerta y pestillo sencillo. «acero» = malla fuerte de agujero pequeño. */
++const corral = (acero: boolean) => (): Objeto => {
++  const g = new THREE.Group();
++  const madera = acero ? "#8d6a4c" : "#b48a62";
++  const y0 = 0.05, h = ALTO - 0.15;
++  // postes y travesaños
++  const postes: V3[] = [];
++  for (let x = -XL; x <= XL + 0.01; x += XL / 3) postes.push([x, 0, ZF]);
++  for (let z = ZF + 1.65; z <= ZD + 0.01; z += 1.65) { postes.push([-XL, 0, z]); postes.push([XL, 0, z]); }
++  postes.push([PUERTA[0], 0, ZF], [PUERTA[1], 0, ZF]);
++  for (const p of postes) caja(g, [0.16, ALTO, 0.16], [p[0], ALTO / 2, p[2]], madera, true);
++  caja(g, [XL * 2, 0.1, 0.1], [0, ALTO - 0.05, ZF], madera);
++  caja(g, [0.1, 0.1, ZD - ZF], [-XL, ALTO - 0.05, (ZD + ZF) / 2], madera);
++  caja(g, [0.1, 0.1, ZD - ZF], [XL, ALTO - 0.05, (ZD + ZF) / 2], madera);
++  // malla (la de la puerta va aparte)
++  const pts: number[] = [];
++  const paso = acero ? 0.11 : 0.3;
++  panel(pts, [-XL, y0, ZF + 0.04], [PUERTA[0] - 0.08, y0, ZF + 0.04], h, paso, !acero);
++  panel(pts, [PUERTA[1] + 0.08, y0, ZF + 0.04], [XL, y0, ZF + 0.04], h, paso, !acero);
++  panel(pts, [-XL + 0.04, y0, ZF], [-XL + 0.04, y0, ZD], h, paso, !acero);
++  panel(pts, [XL - 0.04, y0, ZF], [XL - 0.04, y0, ZD], h, paso, !acero);
++  g.add(alambre(pts, acero ? "#55606b" : "#a9b1b9", acero ? 1.5 : 1.3));
++  // puerta: marco de madera con su malla
++  const puerta = new THREE.Group();
++  const an = PUERTA[1] - PUERTA[0] - 0.2;
++  const px = (PUERTA[0] + PUERTA[1]) / 2;
++  for (const y of [0.15, ALTO - 0.3]) caja(puerta, [an, 0.1, 0.08], [px, y, ZF + 0.06], madera);
++  for (const x of [px - an / 2 + 0.05, px + an / 2 - 0.05]) caja(puerta, [0.1, ALTO - 0.45, 0.08], [x, ALTO / 2 - 0.08, ZF + 0.06], madera);
++  caja(puerta, [an * 1.05, 0.08, 0.06], [px, 0.9, ZF + 0.07], madera, false, [0, 0, 0.62]);
++  const pp: number[] = [];
++  panel(pp, [px - an / 2 + 0.1, 0.2, ZF + 0.1], [px + an / 2 - 0.1, 0.2, ZF + 0.1], ALTO - 0.55, paso, !acero);
++  puerta.add(alambre(pp, acero ? "#55606b" : "#a9b1b9", acero ? 1.5 : 1.3));
++  // pestillo sencillo: un cerrojo que corre
++  caja(puerta, [0.3, 0.07, 0.06], [PESTILLO[0] - 0.12, PESTILLO[1], PESTILLO[2] + 0.06], "#c9ced4");
++  caja(puerta, [0.06, 0.16, 0.06], [PESTILLO[0] - 0.2, PESTILLO[1] + 0.07, PESTILLO[2] + 0.08], "#c9ced4");
++  caja(puerta, [0.1, 0.16, 0.1], [PESTILLO[0] + 0.08, PESTILLO[1], PESTILLO[2] + 0.06], "#9aa2aa");
++  g.add(puerta);
++  return { g, radio: 4.2, alto: ALTO };
++};
++
++/** Malla enterrada: zanja de tierra recién removida por fuera de la valla, con la malla asomando antes de taparla. */
++const mallaEnterrada = (): Objeto => {
++  const g = new THREE.Group();
++  const tierra = "#8a5f3f";
++  const tramos: [V3, V3][] = [
++    [[-XL - 0.35, 0, ZF - 0.35], [XL + 0.35, 0, ZF - 0.35]],
++    [[-XL - 0.35, 0, ZF - 0.35], [-XL - 0.35, 0, ZD]],
++    [[XL + 0.35, 0, ZF - 0.35], [XL + 0.35, 0, ZD]],
++  ];
++  for (const [a, b] of tramos) {
++    const largo = Math.hypot(b[0] - a[0], b[2] - a[2]);
++    const rotY = Math.atan2(b[0] - a[0], b[2] - a[2]);
++    const m: V3 = [(a[0] + b[0]) / 2, 0.04, (a[2] + b[2]) / 2];
++    caja(g, [0.7, 0.08, largo + 0.7], m, tierra, true, [0, rotY, 0]);
++  }
++  // terrones
++  for (let i = 0; i < 46; i++) {
++    const k = i % 3;
++    const s = rnd(i, 7);
++    const [a, b] = tramos[k];
++    const p: V3 = [a[0] + (b[0] - a[0]) * s + (rnd(i, 8) - 0.5) * 0.5, 0.1, a[2] + (b[2] - a[2]) * s + (rnd(i, 9) - 0.5) * 0.5];
++    esfera(g, 0.07 + rnd(i, 10) * 0.05, p, i % 2 ? "#7a5236" : "#9c6e4b", [1, 0.6, 1], 0.05);
++  }
++  // la malla, que baja en la zanja (se ve la franja de arriba, gris oscuro, y una lengüeta hacia fuera)
++  const pts: number[] = [];
++  for (const [a, b] of tramos) {
++    const largo = Math.hypot(b[0] - a[0], b[2] - a[2]);
++    const ux = (b[0] - a[0]) / largo, uz = (b[2] - a[2]) / largo;
++    const nx = -uz, nz = ux; // normal
++    const fuera = a[2] < ZF ? -1 : a[0] < 0 ? 1 : -1;
++    for (let s = 0; s <= largo + 0.001; s += 0.12) {
++      const x = a[0] + ux * s, z = a[2] + uz * s;
++      pts.push(x - nx * 0.25 * fuera, 0.1, z - nz * 0.25 * fuera, x + nx * 0.25 * fuera, 0.1, z + nz * 0.25 * fuera);
++    }
++    for (const o of [-0.25, -0.12, 0, 0.12, 0.25]) pts.push(a[0] + nx * o, 0.1, a[2] + nz * o, b[0] + nx * o, 0.1, b[2] + nz * o);
++  }
++  g.add(alambre(pts, "#4f5964", 1.6));
++  return { g, radio: 4.5, alto: 0.15 };
++};
++
++/** Techo de malla sobre el corral (baja desde arriba). */
++const techoMalla = (): Objeto => {
++  const g = new THREE.Group();
++  const y = ALTO + 0.02;
++  const pts: number[] = [];
++  for (let x = -XL; x <= XL + 0.001; x += 0.3) pts.push(x, y, ZF, x, y, ZD);
++  for (let z = ZF; z <= ZD + 0.001; z += 0.3) pts.push(-XL, y, z, XL, y, z);
++  g.add(alambre(pts, "#c3c9cf", 1.1));
++  // marco
++  caja(g, [XL * 2 + 0.1, 0.08, 0.1], [0, y, ZD], "#b48a62");
++  caja(g, [XL * 2 + 0.1, 0.08, 0.1], [0, y, ZF], "#b48a62");
++  // dos postes delante para sujetarlo
++  for (const x of [-XL, XL]) caja(g, [0.16, ALTO, 0.16], [x, ALTO / 2, ZD], "#b48a62", true);
++  return { g, radio: 4.5, alto: 0.3, colgante: true };
++};
++
++/** Mosquetón enganchado al pestillo, con su cadenita (para que un mapache no pueda abrirlo). */
++const mosqueton = (): Objeto => {
++  const g = new THREE.Group();
++  const d = new THREE.Group();
++  d.position.set(0.02, 0.98, -0.98);
++  d.scale.setScalar(1.7);
++  const aro = new THREE.TorusGeometry(0.11, 0.025, 10, 28);
++  pieza(d, aro, "#f08a3c", [0, -0.06, 0.04], { esc: [0.75, 1.3, 1], redondo: true, grueso: 0.25 });
++  caja(d, [0.03, 0.17, 0.035], [0.08, -0.06, 0.05], "#c9ced4");
++  // cadenita colgando
++  for (let i = 0; i < 4; i++) {
++    const es = new THREE.TorusGeometry(0.035, 0.011, 6, 14);
++    pieza(d, es, "#c9ced4", [-0.06 - i * 0.02, -0.25 - i * 0.06, 0.05], { rot: [0, i % 2 ? Math.PI / 2 : 0, 0], redondo: true, grueso: 0.3 });
++  }
++  g.add(d);
++  return { g, radio: 0.1, alto: 0.3 };
++};
++
++/** Puerta automática de la caseta: cajita con motor y placa solar; la trampilla baja sola ~1,2 s después de aparecer. */
++const puertaAuto = (): Objeto => {
++  const g = new THREE.Group();
++  caja(g, [0.95, 0.28, 0.2], [0, 1.68, 0.1], "#5f6b75");
++  esfera(g, 0.04, [0.33, 1.7, 0.21], "#7ee07a", [1, 1, 0.5], 0.1);
++  // placa solar en el tejado
++  caja(g, [0.7, 0.04, 0.5], [0.1, 2.95, -0.55], "#2f4d7a", false, [-0.55, 0, 0]);
++  const pts: number[] = [];
++  for (const s of [-0.12, 0.12]) pts.push(0.1 + s, 2.98, -0.35, 0.1 + s, 2.71, -0.75);
++  g.add(alambre(pts, "#9fb7d6", 1.2));
++  // guías y trampilla
++  for (const x of [-0.45, 0.45]) caja(g, [0.06, 1.1, 0.08], [x, 1.0, 0.06], "#8a949d");
++  const tramp = new THREE.Group();
++  caja(tramp, [0.84, 1.0, 0.05], [0, 0, 0], "#e9d9b8", true);
++  caja(tramp, [0.5, 0.06, 0.06], [0, -0.3, 0.03], "#c9a47c");
++  g.add(tramp);
++  return {
++    g, radio: 0.2, alto: 1.8,
++    animar: (_t, dt = 0) => {
++      const p = Math.min(1, Math.max(0, (dt - 1.2) / 0.9));
++      const s = p * p * (3 - 2 * p);
++      tramp.position.set(0, 1.62 + (1.0 - 1.62) * s, 0.07);
++      tramp.scale.set(1, 0.12 + 0.88 * s, 1);
++    },
++  };
++};
++
++// ---------------------------------------------------------------- depredadores (diseño propio, cuerpo de piezas)
++const ojosFieros = (padre: THREE.Object3D, sep: number, y: number, z: number, r: number, color: string) => {
++  for (const s of [1, -1]) {
++    esfera(padre, r, [s * sep, y, z], color, [1, 0.75, 0.6], 0.12);
++    const p = new THREE.Mesh(new THREE.SphereGeometry(r * 0.45, 10, 8), new THREE.MeshBasicMaterial({ color: "#1f1f22" }));
++    p.position.set(s * sep, y, z + r * 0.45);
++    padre.add(p);
++  }
++};
++
++/** Zorro detrás de la valla del fondo, escarbando con las patas de delante y lanzando tierra. */
++const zorro = (): Objeto => {
++  const g = new THREE.Group();
++  const a = new THREE.Group();
++  a.position.set(0, 0, -1.85); // queda por fuera de la valla del fondo
++  g.add(a);
++  const naranja = "#e0783a", crema = "#f6ead8", oscuro = "#3b2f2c";
++  const cuerpo = new THREE.Group();
++  cuerpo.position.set(0, 0.62, -0.1);
++  cuerpo.rotation.x = 0.32; // agachado hacia delante (cabeza baja, cola alta)
++  a.add(cuerpo);
++  esfera(cuerpo, 0.42, [0, 0, 0], naranja, [0.85, 0.75, 1.35]);
++  esfera(cuerpo, 0.3, [0, -0.12, 0.25], crema, [0.8, 0.6, 1.0]);
++  const cabeza = new THREE.Group();
++  cabeza.position.set(0, 0.12, 0.62);
++  cuerpo.add(cabeza);
++  esfera(cabeza, 0.27, [0, 0, 0], naranja, [1, 0.9, 0.95]);
++  esfera(cabeza, 0.18, [0, -0.09, 0.08], crema, [1.15, 0.6, 1]);
++  pieza(cabeza, new THREE.ConeGeometry(0.11, 0.32, 18), naranja, [0, -0.05, 0.3], { rot: [Math.PI / 2, 0, 0], umbral: 40 });
++  esfera(cabeza, 0.045, [0, -0.05, 0.46], oscuro, undefined, 0.15);
++  for (const s of [1, -1]) {
++    pieza(cabeza, new THREE.ConeGeometry(0.1, 0.26, 4), naranja, [s * 0.15, 0.27, -0.02], { rot: [0, 0, -s * 0.25], umbral: 30 });
++    pieza(cabeza, new THREE.ConeGeometry(0.05, 0.12, 4), oscuro, [s * 0.15, 0.35, 0.02], { rot: [0, 0, -s * 0.25], umbral: 30 });
++  }
++  ojosFieros(cabeza, 0.1, 0.06, 0.2, 0.05, "#f4d24a");
++  // cola esponjosa con punta blanca, levantada
++  const cola = new THREE.Group();
++  cola.position.set(0, 0.15, -0.55);
++  cuerpo.add(cola);
++  esfera(cola, 0.2, [0, 0.12, -0.25], naranja, [0.8, 0.8, 1.8]);
++  esfera(cola, 0.13, [0, 0.22, -0.6], crema, [0.9, 0.9, 1.1]);
++  // patas: las de atrás quietas, las de delante escarban
++  const pata = (x: number, z: number) => {
++    const p = new THREE.Group();
++    p.position.set(x, 0.45, z);
++    pieza(p, new THREE.CylinderGeometry(0.06, 0.05, 0.45, 10), oscuro, [0, -0.22, 0], { umbral: 40 });
++    a.add(p);
++    return p;
++  };
++  pata(-0.16, -0.45); pata(0.16, -0.45);
++  const dl = pata(-0.15, 0.32), dr = pata(0.15, 0.32);
++  // agujero y montón de tierra bajo la valla
++  const hoyo = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), plano("#4a3222"));
++  hoyo.rotation.x = -Math.PI / 2;
++  hoyo.position.set(0, 0.02, 0.75);
++  hoyo.scale.set(1.3, 0.8, 1);
++  a.add(hoyo);
++  esfera(a, 0.3, [0.45, 0.05, 0.05], "#8a5f3f", [1.3, 0.5, 1], 0.05);
++  esfera(a, 0.22, [-0.5, 0.05, -0.1], "#8a5f3f", [1.2, 0.5, 1], 0.05);
++  const terrones = Array.from({ length: 6 }, (_, i) => esfera(a, 0.05 + 0.02 * (i % 2), [0, 0, 0], i % 2 ? "#7a5236" : "#9c6e4b", undefined, 0.08));
++  return {
++    g, radio: 0.2, alto: 1.2,
++    animar: (t) => {
++      dl.rotation.x = -0.6 + Math.sin(t * 16) * 0.7;
++      dr.rotation.x = -0.6 + Math.sin(t * 16 + Math.PI) * 0.7;
++      cuerpo.position.y = 0.62 + Math.abs(Math.sin(t * 16)) * 0.03;
++      cola.rotation.y = Math.sin(t * 5) * 0.35;
++      terrones.forEach((m, i) => {
++        const f = (t * 1.8 + i / terrones.length) % 1;
++        const s = i % 2 ? 1 : -1;
++        m.position.set(s * (0.15 + f * 0.6), 0.1 + Math.sin(f * Math.PI) * 0.75, 0.55 - f * 1.2);
++        m.visible = f < 0.95;
++      });
++    },
++  };
++};
++
++/** Halcón que vuela en círculos sobre el corral (baja del cielo al aparecer), con su sombra en el suelo. */
++const halcon = (): Objeto => {
++  const g = new THREE.Group();
++  const vuelo = new THREE.Group();
++  g.add(vuelo);
++  const ave = new THREE.Group();
++  vuelo.add(ave);
++  const marron = "#8a5a3a", claro = "#f1e4cf", ala = "#6e4630";
++  esfera(ave, 0.26, [0, 0, 0], marron, [0.75, 0.7, 1.5]);
++  esfera(ave, 0.2, [0, -0.06, 0.05], claro, [0.7, 0.55, 1.3]);
++  const cabeza = new THREE.Group();
++  cabeza.position.set(0, 0.08, 0.42);
++  ave.add(cabeza);
++  esfera(cabeza, 0.16, [0, 0, 0], marron);
++  esfera(cabeza, 0.1, [0, -0.04, 0.06], claro, [1, 0.8, 1]);
++  pieza(cabeza, new THREE.ConeGeometry(0.05, 0.14, 10), "#f2c14a", [0, -0.03, 0.17], { rot: [Math.PI / 2 + 0.5, 0, 0], umbral: 40 });
++  ojosFieros(cabeza, 0.07, 0.04, 0.11, 0.035, "#f4d24a");
++  const alas = [1, -1].map((s) => {
++    const w = new THREE.Group();
++    w.position.set(s * 0.12, 0.05, 0);
++    const geo = new THREE.BoxGeometry(0.9, 0.04, 0.42);
++    geo.translate(s * 0.45, 0, 0);
++    pieza(w, geo, ala, [0, 0, 0]);
++    const punta = new THREE.BoxGeometry(0.4, 0.035, 0.28);
++    punta.translate(s * 1.05, 0, -0.05);
++    pieza(w, punta, "#4e3222", [0, 0, 0]);
++    ave.add(w);
++    return { w, s };
++  });
++  const cola = new THREE.BoxGeometry(0.3, 0.04, 0.35);
++  pieza(ave, cola, ala, [0, 0, -0.5], { rot: [0.1, 0, 0] });
++  const sombraAve = new THREE.Mesh(new THREE.CircleGeometry(0.6, 24), new THREE.MeshBasicMaterial({ color: "#2b1a0e", transparent: true, opacity: 0.25, depthWrite: false }));
++  sombraAve.rotation.x = -Math.PI / 2;
++  sombraAve.scale.set(1.8, 0.6, 1);
++  g.add(sombraAve);
++  const R = 1.6, H0 = 3.1;
++  return {
++    g, radio: 0.2, alto: 3.4, colgante: true,
++    animar: (t) => {
++      const a = t * 0.9;
++      const x = Math.cos(a) * R, z = Math.sin(a) * R * 0.7;
++      vuelo.position.set(x, H0 + Math.sin(t * 2) * 0.15, z);
++      // mira hacia donde va (tangente) y se inclina hacia dentro
++      ave.rotation.set(0, Math.atan2(-Math.sin(a) * R, Math.cos(a) * R * 0.7), 0.45);
++      alas.forEach(({ w, s }) => (w.rotation.z = s * Math.sin(t * 7) * 0.35));
++      // la sombra se queda en el suelo, en el sitio que tapa el ave (relativa al objeto, que baja al aparecer)
++      sombraAve.position.set(x, 0.03 - g.position.y + 0.06, z);
++    },
++  };
++};
++
++/** Mapache de pie junto a la puerta: mete la manita por la malla y toquetea el pestillo. */
++const mapache = (): Objeto => {
++  const g = new THREE.Group();
++  const a = new THREE.Group();
++  a.position.set(-0.15, 0, -1.55); // por fuera de la puerta
++  g.add(a);
++  const gris = "#8d9198", claro = "#d9dbde", oscuro = "#2e2f33";
++  const cuerpo = new THREE.Group();
++  cuerpo.position.y = 0.55;
++  a.add(cuerpo);
++  esfera(cuerpo, 0.34, [0, 0, 0], gris, [1, 1.25, 0.9]);
++  esfera(cuerpo, 0.24, [0, -0.05, 0.12], claro, [0.9, 1.1, 0.6]);
++  const cabeza = new THREE.Group();
++  cabeza.position.set(0, 0.55, 0.05);
++  cuerpo.add(cabeza);
++  esfera(cabeza, 0.25, [0, 0, 0], gris, [1.1, 0.9, 0.95]);
++  esfera(cabeza, 0.13, [0, -0.07, 0.2], claro, [1, 0.7, 1]);
++  esfera(cabeza, 0.04, [0, -0.04, 0.33], oscuro, undefined, 0.15);
++  // antifaz negro
++  esfera(cabeza, 0.12, [0, 0.03, 0.15], oscuro, [2.2, 0.55, 0.7], 0.04);
++  cara(cabeza, 0.09, 0.04, 0.23, 0.035, false);
++  for (const s of [1, -1]) {
++    esfera(cabeza, 0.09, [s * 0.18, 0.2, -0.02], gris, [1, 1, 0.5]);
++    esfera(cabeza, 0.05, [s * 0.18, 0.2, 0.01], claro, [1, 1, 0.5], 0.1);
++  }
++  // cola a anillos
++  const cola = new THREE.Group();
++  cola.position.set(0.25, -0.35, -0.25);
++  cuerpo.add(cola);
++  for (let i = 0; i < 6; i++) esfera(cola, 0.11 - i * 0.008, [i * 0.09, -0.06 + i * 0.03, -i * 0.08], i % 2 ? oscuro : gris, undefined, 0.06);
++  // patas de atrás
++  for (const s of [1, -1]) esfera(a, 0.12, [s * 0.18, 0.1, 0.05], oscuro, [1, 0.8, 1.4], 0.08);
++  // brazos: el derecho se estira hacia la malla (+z) y vuelve
++  const brazo = (s: number) => {
++    const b = new THREE.Group();
++    b.position.set(s * 0.26, 0.2, 0.1);
++    cuerpo.add(b);
++    const geo = new THREE.CylinderGeometry(0.06, 0.07, 0.5, 10);
++    geo.translate(0, -0.25, 0);
++    pieza(b, geo, gris, [0, 0, 0], { umbral: 40 });
++    esfera(b, 0.075, [0, -0.52, 0], oscuro, [1, 0.8, 1.2], 0.1);
++    return b;
++  };
++  const bd = brazo(-1), bi = brazo(1);
++  return {
++    g, radio: 0.2, alto: 1.4,
++    animar: (t) => {
++      const f = (Math.sin(t * 4) + 1) / 2;
++      bd.rotation.x = -1.2 - f * 0.45;
++      bi.rotation.x = -1.0 + Math.sin(t * 4 + 1.5) * 0.25;
++      cabeza.rotation.z = Math.sin(t * 2) * 0.12;
++      cola.rotation.y = Math.sin(t * 3) * 0.3;
++      cuerpo.position.y = 0.55 + f * 0.03;
++    },
++  };
++};
++
++export const OBJETOS_GALLINAS: Record<string, () => Objeto> = {
++  "corral-tela": corral(false),
++  "corral-acero": corral(true),
++  "malla-enterrada": mallaEnterrada,
++  "techo-malla": techoMalla,
++  mosqueton,
++  "puerta-auto": puertaAuto,
++  zorro,
++  halcon,
++  mapache,
++};
 diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
---- a/src/motor/idea.ts	2026-12-06 16:42:40.061700344 +0000
-+++ b/src/motor/idea.ts	2026-12-10 02:24:36.525554806 +0000
+--- a/src/motor/idea.ts	2026-12-10 10:57:52.052927976 +0000
++++ b/src/motor/idea.ts	2026-12-10 10:57:52.054569506 +0000
 @@ -37,6 +37,8 @@
    donde?: Donde;
    /** Tamaño del objeto (1 = normal). */
@@ -536,9 +931,17 @@ diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
    momentos: Momento[];
  };
 diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
---- a/src/motor/objetos.ts	2026-12-06 16:42:40.061775922 +0000
-+++ b/src/motor/objetos.ts	2026-12-10 02:24:36.527025650 +0000
-@@ -466,14 +466,59 @@
+--- a/src/motor/objetos.ts	2026-12-10 10:57:52.060857244 +0000
++++ b/src/motor/objetos.ts	2026-12-10 10:57:52.062448599 +0000
+@@ -9,6 +9,7 @@
+ import { Objeto } from "./tipos";
+ import { aristas, C, caja, casco, cilindro, esfera, mat, pieza, plano, rnd } from "./estilo";
+ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
++import { OBJETOS_GALLINAS } from "./gallinas";
+ 
+ type V3 = [number, number, number];
+ 
+@@ -466,14 +467,59 @@
  };
  
  // ================================================================ PERROS
@@ -602,7 +1005,7 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
  const manta = (): Objeto => {
    const g = new THREE.Group();
    // manta doblada: dos capas con el pliegue redondo delante
-@@ -730,6 +775,120 @@
+@@ -730,6 +776,120 @@
    return { g, radio: 0.5, alto: 0.7 };
  };
  
@@ -723,7 +1126,7 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
  // ---------------------------------------------------------------- registro
  export const CREAR: Record<string, () => Objeto> = {
    // pollitos
-@@ -759,13 +918,30 @@
+@@ -759,13 +919,30 @@
    "comedero-tolva": comederoTolva,
    conchas,
    // perros
@@ -755,9 +1158,18 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
    // genéricos
    termometro,
    ventilador,
+@@ -780,6 +957,8 @@
+   luz,
+   comida,
+   objeto,
++  // short de las gallinas protegidas (Curiosfera)
++  ...OBJETOS_GALLINAS,
+ };
+ 
+ export type TipoObjeto = keyof typeof CREAR;
 diff -ruN a/src/motor/tipos.ts b/src/motor/tipos.ts
---- a/src/motor/tipos.ts	2026-12-06 19:19:27.204679965 +0000
-+++ b/src/motor/tipos.ts	2026-12-10 02:24:36.532094943 +0000
+--- a/src/motor/tipos.ts	2026-12-10 10:57:52.068754937 +0000
++++ b/src/motor/tipos.ts	2026-12-10 10:57:52.070344340 +0000
 @@ -3,7 +3,7 @@
  // Todo mira hacia +z (hacia la cámara cuando el animal está «de frente»).
  import * as THREE from "three";
@@ -767,3 +1179,10 @@ diff -ruN a/src/motor/tipos.ts b/src/motor/tipos.ts
  
  /** Lo que hace el animal en este fotograma (el motor lo calcula; el animal solo se mueve). */
  export type EstadoAnimal = {
+@@ -29,5 +29,5 @@
+   alto: number;
+   colgante?: boolean; // cuelga del techo (lámpara): el motor lo baja desde arriba al aparecer
+   pared?: boolean; // va pegado a la pared del fondo del recinto (henil, termómetro)
+-  animar?: (t: number) => void; // movimiento propio opcional (burbujas, llama, luz)
++  animar?: (t: number, dt?: number) => void; // movimiento propio opcional (burbujas, llama, luz); dt = segundos desde que apareció
+ };
