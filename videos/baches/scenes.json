@@ -1,0 +1,312 @@
+{
+ "style": "3d",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Curiosfera: ¿por qué los baches siempre vuelven? Corte de la calle por capas (asfalto, base de piedras, suelo); el agua atrapada vuelve la base barro y cada rueda la bombea por las grietas. Fuentes: fuentes.md.",
+ "music": {
+  "bpm": 108
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "type": "question",
+   "title": "¿Por qué vuelven los baches?",
+   "highlight": "baches",
+   "mood": "curious",
+   "keys": [
+    {
+     "id": "lunes",
+     "at": 11,
+     "sfx": "pop",
+     "t": 3.26
+    },
+    {
+     "id": "viernes",
+     "at": 14,
+     "sfx": "fail",
+     "t": 4.06
+    }
+   ],
+   "visual": "el bache abierto en la calle cortada; LUNES: el parche aparece; VIERNES: el bache otra vez",
+   "t0": 0,
+   "t1": 5.4
+  },
+  {
+   "id": "parche",
+   "from": 19,
+   "type": "process",
+   "title": "El parche",
+   "highlight": "parche",
+   "mood": "calm",
+   "keys": [
+    {
+     "id": "echan",
+     "at": 20,
+     "sfx": "whoosh",
+     "t": 6.04
+    },
+    {
+     "id": "aplastan",
+     "at": 24,
+     "sfx": "thump",
+     "t": 7.56
+    },
+    {
+     "id": "parche",
+     "at": 29,
+     "sfx": "pop",
+     "t": 9.7
+    }
+   ],
+   "visual": "el obrero echa asfalto caliente con la pala, lo aplasta con el pisón; etiqueta PARCHE",
+   "t0": 5.4,
+   "t1": 10.69
+  },
+  {
+   "id": "base",
+   "from": 33,
+   "type": "object",
+   "title": "Debajo está la base",
+   "highlight": "base",
+   "mood": "calm",
+   "keys": [
+    {
+     "id": "asfalto",
+     "at": 39,
+     "sfx": "tick",
+     "t": 11.9
+    },
+    {
+     "id": "debajo",
+     "at": 40,
+     "sfx": "whoosh",
+     "t": 12.68
+    },
+    {
+     "id": "base",
+     "at": 52,
+     "sfx": "pop",
+     "t": 16.08
+    }
+   ],
+   "visual": "la cámara baja al corte: ASFALTO arriba, BASE de piedras apretadas debajo",
+   "t0": 10.69,
+   "t1": 17.15
+  },
+  {
+   "id": "lluvia",
+   "from": 56,
+   "type": "process",
+   "title": "Cuando llueve…",
+   "highlight": "llueve",
+   "mood": "tense",
+   "ambience": [
+    "wind"
+   ],
+   "keys": [
+    {
+     "id": "llueve",
+     "at": 58,
+     "t": 17.9
+    },
+    {
+     "id": "grietas",
+     "at": 64,
+     "sfx": "tick",
+     "t": 19.6
+    },
+    {
+     "id": "desague",
+     "at": 69,
+     "sfx": "pop",
+     "t": 21.38
+    }
+   ],
+   "visual": "lluvia; el agua baja por las grietas del borde del parche hasta la base; la rejilla atascada de hojas, el charco crece: ATASCADO",
+   "t0": 17.15,
+   "t1": 24.06
+  },
+  {
+   "id": "barro",
+   "from": 77,
+   "type": "process",
+   "title": "La base se vuelve barro",
+   "highlight": "barro",
+   "mood": "tense",
+   "keys": [
+    {
+     "id": "empapa",
+     "at": 80,
+     "t": 25.1
+    },
+    {
+     "id": "barro",
+     "at": 83,
+     "sfx": "thump",
+     "t": 26.04
+    }
+   ],
+   "visual": "en el corte, la base se oscurece (mojada) y se vuelve barro: BARRO",
+   "t0": 24.06,
+   "t1": 26.78
+  },
+  {
+   "id": "camion",
+   "from": 85,
+   "type": "stat",
+   "title": "Pasa un camión",
+   "highlight": "camión",
+   "mood": "energetic",
+   "stat": {
+    "value": "1.000+",
+    "text": "coches = 1 camión cargado"
+   },
+   "keys": [
+    {
+     "id": "camion",
+     "at": 88,
+     "sfx": "whoosh",
+     "t": 28.08
+    },
+    {
+     "id": "stat",
+     "at": 94,
+     "sfx": "impact",
+     "t": 30.02
+    }
+   ],
+   "visual": "plano abierto: el camión entra y avanza; el dato; su rueda pisa el parche y se dobla",
+   "t0": 26.78,
+   "t1": 30.99
+  },
+  {
+   "id": "bombeo",
+   "from": 97,
+   "type": "process",
+   "title": "El bombeo",
+   "highlight": "bombeo",
+   "mood": "tense",
+   "keys": [
+    {
+     "id": "dobla",
+     "at": 100,
+     "sfx": "thump",
+     "t": 32.06
+    },
+    {
+     "id": "chorro",
+     "at": 110,
+     "sfx": "whoosh",
+     "t": 35.26
+    },
+    {
+     "id": "bombeo",
+     "at": 114,
+     "sfx": "pop",
+     "t": 36.72
+    }
+   ],
+   "visual": "corte: cada rueda dobla el parche, aprieta el barro y salta un chorro marrón por las grietas: BOMBEO",
+   "t0": 30.99,
+   "t1": 38.01
+  },
+  {
+   "id": "aire",
+   "from": 118,
+   "type": "process",
+   "title": "Se queda en el aire",
+   "highlight": "aire",
+   "mood": "dark",
+   "keys": [
+    {
+     "id": "lleva",
+     "at": 122,
+     "t": 39.1
+    },
+    {
+     "id": "aire",
+     "at": 139,
+     "sfx": "scratch",
+     "t": 42.56
+    },
+    {
+     "id": "rompe",
+     "at": 140,
+     "sfx": "impact",
+     "t": 42.8
+    }
+   ],
+   "visual": "la tierra sube con cada chorro y deja un hueco negro bajo el parche: EN EL AIRE; el parche se agrieta y se rompe",
+   "t0": 38.01,
+   "t1": 43.74
+  },
+  {
+   "id": "arreglo",
+   "from": 143,
+   "type": "process",
+   "title": "El arreglo va abajo",
+   "highlight": "abajo",
+   "mood": "wonder",
+   "keys": [
+    {
+     "id": "arriba",
+     "at": 151,
+     "sfx": "fail",
+     "t": 45.48
+    },
+    {
+     "id": "abajo",
+     "at": 153,
+     "sfx": "whoosh",
+     "t": 46.32
+    },
+    {
+     "id": "sacar",
+     "at": 154,
+     "t": 46.96
+    },
+    {
+     "id": "firme",
+     "at": 160,
+     "sfx": "pop",
+     "t": 48.14
+    },
+    {
+     "id": "desatascar",
+     "at": 162,
+     "sfx": "shimmer",
+     "t": 48.8
+    }
+   ],
+   "visual": "✗ ARRIBA sobre el parche; la cámara baja: el obrero saca el barro, piedra limpia hasta el SUELO FIRME; la rejilla sin hojas, el charco se va en remolino",
+   "t0": 43.74,
+   "t1": 50.1
+  },
+  {
+   "id": "cierre",
+   "from": 165,
+   "type": "closing",
+   "title": "Por eso vuelve",
+   "highlight": "vuelve",
+   "mood": "triumphant",
+   "keys": [
+    {
+     "id": "vuelve",
+     "at": 174,
+     "sfx": "hit",
+     "t": 52
+    },
+    {
+     "id": "agujero",
+     "at": 181,
+     "t": 54.08
+    }
+   ],
+   "visual": "la calle arreglada: los coches pasan y no salta nada; termina en el plano del principio (bucle)",
+   "t0": 50.1,
+   "t1": 54.857
+  }
+ ],
+ "duration": 54.857
+}

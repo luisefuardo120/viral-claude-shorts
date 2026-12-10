@@ -1,0 +1,195 @@
+{
+ "duration": 54.857,
+ "phrases": [
+  {
+   "n": 1,
+   "t0": 0,
+   "t1": 5.36,
+   "from": 0,
+   "to": 18,
+   "text": "Porque los baches siempre vuelven al mismo sitio, lo tapan el lunes y el viernes ahí está otra vez.",
+   "question": false
+  },
+  {
+   "n": 2,
+   "t0": 5.62,
+   "t1": 7.16,
+   "from": 19,
+   "to": 22,
+   "text": "Entonces echan asfalto nuevo,",
+   "question": false
+  },
+  {
+   "n": 3,
+   "t0": 7.48,
+   "t1": 10.6,
+   "from": 23,
+   "to": 32,
+   "text": "lo aplaz también y queda perfecto, eso es el parche.",
+   "question": false
+  },
+  {
+   "n": 4,
+   "t0": 10.94,
+   "t1": 16.92,
+   "from": 33,
+   "to": 55,
+   "text": "Pero la calle no es solo asfalto, debajo hay una capa de piedras apretadas que aguanta todo el peso, eso es la base.",
+   "question": false
+  },
+  {
+   "n": 5,
+   "t0": 17.4,
+   "t1": 18.28,
+   "from": 56,
+   "to": 58,
+   "text": "Pero cuando llueve,",
+   "question": false
+  },
+  {
+   "n": 6,
+   "t0": 18.64,
+   "t1": 24.02,
+   "from": 59,
+   "to": 76,
+   "text": "el agua se cuela por grietas finísimas y si el desagüe está atascado no tiene por dónde salir.",
+   "question": false
+  },
+  {
+   "n": 7,
+   "t0": 24.02,
+   "t1": 30.94,
+   "from": 77,
+   "to": 96,
+   "text": "La base se empapa y se vuelve barro, entonces pasa un camión que castiga la calle como miles de coches.",
+   "question": false
+  },
+  {
+   "n": 8,
+   "t0": 31.24,
+   "t1": 32.4,
+   "from": 97,
+   "to": 100,
+   "text": "El asfalto se dobla,",
+   "question": false
+  },
+  {
+   "n": 9,
+   "t0": 32.74,
+   "t1": 36.34,
+   "from": 101,
+   "to": 113,
+   "text": "aprieta el barro y por las grietas sale un chorro de agua sucia,",
+   "question": false
+  },
+  {
+   "n": 10,
+   "t0": 36.72,
+   "t1": 37.8,
+   "from": 114,
+   "to": 117,
+   "text": "eso es el bombeo.",
+   "question": false
+  },
+  {
+   "n": 11,
+   "t0": 38.26,
+   "t1": 43.7,
+   "from": 118,
+   "to": 142,
+   "text": "Y cada chorro se lleva un poco de lo que sostenía la calle hasta que el parche se queda en el aire y se rompe.",
+   "question": false
+  },
+  {
+   "n": 12,
+   "t0": 43.92,
+   "t1": 45.82,
+   "from": 143,
+   "to": 151,
+   "text": "Por eso el arreglo de verdad no va arriba,",
+   "question": false
+  },
+  {
+   "n": 13,
+   "t0": 46.32,
+   "t1": 50.06,
+   "from": 152,
+   "to": 164,
+   "text": "va abajo, sacar el barro hasta el suelo firme y desatascar el desagüe.",
+   "question": false
+  },
+  {
+   "n": 14,
+   "t0": 50.06,
+   "t1": 54.54,
+   "from": 165,
+   "to": 181,
+   "text": "Así que ya sabes por qué ese bache siempre vuelve, el problema nunca estuvo en el agujero.",
+   "question": false
+  }
+ ],
+ "pauses": [
+  {
+   "t0": 7.16,
+   "t1": 7.48,
+   "dur": 0.32,
+   "after": 22
+  },
+  {
+   "t0": 10.6,
+   "t1": 10.94,
+   "dur": 0.34,
+   "after": 32
+  },
+  {
+   "t0": 16.92,
+   "t1": 17.4,
+   "dur": 0.48,
+   "after": 55
+  },
+  {
+   "t0": 18.28,
+   "t1": 18.64,
+   "dur": 0.36,
+   "after": 58
+  },
+  {
+   "t0": 30.94,
+   "t1": 31.24,
+   "dur": 0.3,
+   "after": 96
+  },
+  {
+   "t0": 32.4,
+   "t1": 32.74,
+   "dur": 0.34,
+   "after": 100
+  },
+  {
+   "t0": 36.34,
+   "t1": 36.72,
+   "dur": 0.38,
+   "after": 113
+  },
+  {
+   "t0": 37.8,
+   "t1": 38.26,
+   "dur": 0.46,
+   "after": 117
+  },
+  {
+   "t0": 45.82,
+   "t1": 46.32,
+   "dur": 0.5,
+   "after": 151
+  }
+ ],
+ "numbers": [
+  {
+   "i": 42,
+   "w": "una",
+   "t0": 13.16
+  }
+ ],
+ "words": 182
+}
