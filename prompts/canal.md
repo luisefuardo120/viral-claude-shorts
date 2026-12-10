@@ -85,6 +85,15 @@ Cada video tiene que salir mejor que el anterior. Al terminar el render:
     y lo que se enseña, o una gallina gigante tapa media pantalla. 3) el jardín sigue siendo pobre (valla, dos árboles,
     cielo liso): probar un fondo pintado de granja como en gato-agua, ahora con el recinto gallinero.
 
+- **baches:** estilo maqueta 3D con la calle cortada justo por el bache (asfalto, base de piedras, suelo), obrero `Toon`,
+  lluvia, filtración por las grietas, rejilla atascada con charco, base mojada → barro, camión propio (cabina naranja),
+  chorros de barro al pisar (bombeo), hueco negro bajo el parche que crece hasta romperlo; render 17 min (software).
+  - *Para el siguiente (revisión del video terminado):* 1) el camión pasa justo encima de la cámara baja y su caja tapa
+    medio cuadro un segundo: en planos de corte, los vehículos por el carril de atrás o la cámara más alta. 2) un personaje
+    de pie con la cámara baja mete la cabeza en el título: en planos bajos, sin personajes altos cerca. 3) la mitad de
+    abajo es tierra lisa: poner algo en el suelo profundo (una tubería, raíces, piedras grandes) para que también tenga vida.
+    4) etiquetas a menos de 1 m del centro del plano de corte: más lejos se salen por los lados.
+
 ### Candidatos (búsqueda del 6-dic-2026, NexLev: Shorts en inglés de >1 M en los últimos 30 días)
 - **Gallinas protegidas** — PETOPIA 3D «NEVER leave your hens unprotected» 1 M (26-nov, su 3.º éxito tras la caseta 20 M y las camas 3,8 M). En español: no hay versión; lo más cercano «Tu gallina NO puede vivir en un corral de malla» 56 mil. Plantilla: gallinero + jardín ya existen; faltan los depredadores (usar iconos/`recuerdo`) y objetos (malla enterrada, techo de malla, cerrojo, puerta automática). **Recomendado.**
 - **Filtro de la pecera** — Lazy Motion «NEVER wash your fish filter under the tap» 1,4 M. En español: lo mejor 22 mil (+ resubida en inglés 38 mil). Plantilla: acuario, filtro y pez ya existen (lo más fácil); faltan grifo y cubo.

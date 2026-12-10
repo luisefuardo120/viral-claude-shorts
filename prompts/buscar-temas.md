@@ -30,7 +30,7 @@ solo el análisis; el usuario elige.
 - El estilo tiene que estar bien hecho, pero no es lo que hace el millón. Constancia: 3-4 vídeos por semana.
 
 ## Ya hecho o descartado (no repetir)
-- Hechos: puerta de la caseta del perro, camas del perro, gato que bebe poca agua, gallinas protegidas (10-dic).
+- Hechos: puerta de la caseta del perro, camas del perro, gato que bebe poca agua, gallinas protegidas (10-dic), baches que siempre vuelven (10-dic).
 - Quemados en español: las 5 ideas de la plantilla de animales (pollitos, conejo y rejilla, betta, gallinas en el suelo,
   cachorro primera noche).
 - Candidatos ya encontrados (6-dic-2026), siguen libres: gallinas sin protección (1 M) y filtro de la pecera lavado con
