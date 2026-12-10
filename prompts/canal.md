@@ -115,5 +115,19 @@ inglés del último mes; el hueco en español se comprobó con búsquedas de Sho
   gato según sus ojos (español 2,8 M y 10 M); error del primer día con el cachorro (inglés 4,4 M, tema de cachorro ya
   quemado). PETOPIA 3D ha pasado a mascotas de fantasía (Godzilla 835 mil): no es nuestro tema.
 
+### Candidatos (búsqueda del 10-dic-2026, tarde, con NexLev)
+- **Baches que siempre vuelven** — Things Explained «Why Pothole Always Coming Back» 2,7 M (22-nov). Causa real: el agua
+  se queda bajo el asfalto (desagüe atascado), la base de piedra se vuelve barro, cada rueda dobla el firme y escupe agua
+  y tierra por las grietas («bombeo»); el parche es una tabla perfecta sobre una esponja mojada. Arreglo: sacar el barro
+  hasta el suelo firme y desatascar el desagüe. En español: 5 copias de los últimos 12 días, todas de 1–2 mil (hay
+  carrera: velocidad). Estilo 3D maqueta (corte de la calle por capas, como los vídeos del hoyo). **Recomendado.**
+- **Filtro de la pecera** — sigue igual (1,5 M en inglés, nada en español). Plantilla de animales: lo más rápido.
+- **Defecto de las casas impresas en 3D** — 11,9 M (ABW): las grietas entre capas no son lo peor; para reimprimir una
+  pared la máquina necesita entrar por arriba, y con el tejado puesto habría que abrirlo. En español: 1,2 mil. Ojo: es
+  una idea sencilla y en parte opinable (37 s); comprobar fuentes antes.
+- **Puente sin un solo clavo** — 3,9 M; en español 70–75 mil (Da Vinci): ya algo hecho.
+- **Descartados:** gato que se escapa (el original es un sketch de humor en hindi, no un consejo); sofá escondite
+  (español 2,2 M); nevera puerta secreta (español 263 mil).
+
 ### Preferencias del usuario al entregar
 - Hashtags SIEMPRE separados por comas: `#gatos, #gato, #mascotas, #cuidadoanimal, #shorts`.
