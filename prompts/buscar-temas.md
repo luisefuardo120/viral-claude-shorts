@@ -43,5 +43,7 @@ solo el análisis; el usuario elige.
   parque). Receta en `prompts/canal.md`. Esto abre temas que antes no se podían hacer.
 
 ## Preferencias del usuario
+- **Estilo fijo: la plantilla de animales** (como `videos/gallinas-protegidas/`). Al filtrar, prioriza temas que se cuenten
+  con animales y su casa/recinto (perros, gatos, gallinas, conejos, peces…): un tema de calles o máquinas no encaja.
 - Hashtags siempre separados por comas.
 - Vídeos finales con `format=yuv420p` (si no, el móvil no los reproduce).

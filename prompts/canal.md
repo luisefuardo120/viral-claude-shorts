@@ -27,7 +27,12 @@ Las 5 ideas de la plantilla de animales ya están quemadas en español (12–38 
 - Una cifra sorprendente y comprobable, si la hay. Nada sin comprobar.
 
 ## Imagen
-- Estilo maqueta del canal: `styles/3d/diorama.ts` + `theme.css` (títulos gruesos, palabra clave en verde lima, cifras en rojo, subtítulos palabra a palabra).
+- **Estilo fijo (pedido del usuario, 11-dic-2026): la plantilla «Shorts 3D de Animales» con nuestro parche**, como el vídeo
+  `videos/gallinas-protegidas/` (casita 3D con contorno, animales que hacen lo que dice la voz, rótulos «Eso es…», insignias
+  ✓/✗, subtítulos karaoke). Todos los vídeos nuevos se hacen con ella; si el tema necesita algo que no hay (un animal, un
+  objeto, un depredador), se añade a la plantilla como en `src/motor/gallinas.ts` del parche. Las notas de abajo sobre la
+  maqueta 3D (`styles/3d`) quedan solo como referencia de los vídeos antiguos.
+- (Antiguo) Estilo maqueta del canal: `styles/3d/diorama.ts` + `theme.css` (títulos gruesos, palabra clave en verde lima, cifras en rojo, subtítulos palabra a palabra).
 - Protagonista con muchas piezas pequeñas; lupas para los detalles; cámara con movimiento.
 - Marca de agua @curiosferagfx (la pone `core/mix.ts`).
 
@@ -139,4 +144,5 @@ inglés del último mes; el hueco en español se comprobó con búsquedas de Sho
   (español 2,2 M); nevera puerta secreta (español 263 mil).
 
 ### Preferencias del usuario al entregar
+- Estilo: SIEMPRE la plantilla de animales (el de «Nunca dejes a tus gallinas sin protección»). Ver «Imagen».
 - Hashtags SIEMPRE separados por comas: `#gatos, #gato, #mascotas, #cuidadoanimal, #shorts`.
