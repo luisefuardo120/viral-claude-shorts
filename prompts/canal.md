@@ -108,6 +108,17 @@ Cada video tiene que salir mejor que el anterior. Al terminar el render:
     2) los objetos de fuera se ven solo en primeros planos: en los planos generales la encimera queda cortada al borde.
     3) el pez casi no actúa (solo sube o baja): probar `uno` con `donde` para que se acerque al filtro o huya.
 
+- **estanque-carpas:** recinto nuevo «estanque» (bloque de tierra en el jardín, cortado por delante, paredes de dentro
+  pintadas en degradado azul y rayos de luz: el agua se ve viva), animal nuevo «carpa» (casi de perfil), las otras carpas
+  como bancos que nadan cada uno en su piso. Color final: `eq=saturation=1.45:contrast=1.08,vibrance=0.2,unsharp`.
+  - **Pedido del usuario (11-dic):** el de la pecera se veía pálido (interior beige, agua celeste). Lo que se ve bien
+    es lo del jardín con colores fuertes: preferir escenas al aire libre y colores saturados; la pecera se repasó con
+    `eq=saturation=2.0:contrast=1.18:brightness=-0.04:gamma=0.92,vibrance=0.35,colorbalance,unsharp`.
+  - *Para el siguiente:* 1) los primeros planos de un objeto no deben tener al animal delante: apartarlo antes
+    (`animales: "rincon"`). 2) la parte de abajo (corte de tierra con piedras y raíces) ya tiene vida; el césped del
+    jardín de la plantilla es pálido: en un próximo vídeo, probar un verde más fuerte. 3) los patos blancos se pierden
+    contra el cielo claro: darles contorno o un fondo con más color.
+
 ### Candidatos (búsqueda del 6-dic-2026, NexLev: Shorts en inglés de >1 M en los últimos 30 días)
 - **Gallinas protegidas** — PETOPIA 3D «NEVER leave your hens unprotected» 1 M (26-nov, su 3.º éxito tras la caseta 20 M y las camas 3,8 M). En español: no hay versión; lo más cercano «Tu gallina NO puede vivir en un corral de malla» 56 mil. Plantilla: gallinero + jardín ya existen; faltan los depredadores (usar iconos/`recuerdo`) y objetos (malla enterrada, techo de malla, cerrojo, puerta automática). **Recomendado.**
 - **Filtro de la pecera** — Lazy Motion «NEVER wash your fish filter under the tap» 1,4 M. En español: lo mejor 22 mil (+ resubida en inglés 38 mil). Plantilla: acuario, filtro y pez ya existen (lo más fácil); faltan grifo y cubo.
