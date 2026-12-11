@@ -154,4 +154,6 @@ inglés del último mes; el hueco en español se comprobó con búsquedas de Sho
 
 ### Preferencias del usuario al entregar
 - Estilo: SIEMPRE la plantilla de animales (el de «Nunca dejes a tus gallinas sin protección»). Ver «Imagen».
+- (11-dic) Mirado el estilo del short del dron de @nuncacuestionaste (3D con tinta + fondo pintado, la familia de
+  mromidev/claude-animated-shorts y del «2.5d_cartoon» del repo original): el usuario prefiere seguir con el de las gallinas.
 - Hashtags SIEMPRE separados por comas: `#gatos, #gato, #mascotas, #cuidadoanimal, #shorts`.
