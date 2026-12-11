@@ -99,6 +99,15 @@ Cada video tiene que salir mejor que el anterior. Al terminar el render:
     abajo es tierra lisa: poner algo en el suelo profundo (una tubería, raíces, piedras grandes) para que también tenga vida.
     4) etiquetas a menos de 1 m del centro del plano de corte: más lejos se salen por los lados.
 
+- **filtro-pecera:** plantilla de animales con objetos FUERA del recinto: `donde` admite hasta ±2,5 (una encimera con
+  fregadero y grifo a la derecha del acuario) y `alto` sin `animales` fija a qué altura mira la cámara. Bacterias buenas
+  como puntos verdes que laten (se van por el desagüe bajo el grifo; se quedan en el cubo). Filtro en 4 estados (sucio,
+  con bacterias, nuevo, por partes) y agua turbia para el veneno.
+  - *Para el siguiente:* 1) cada vez que se pone un objeto, la cámara hace su propio plano: si hay varios seguidos,
+    repetir en cada uno la misma `camara` (o poner un momento solo de cámara después) para no perder el plano.
+    2) los objetos de fuera se ven solo en primeros planos: en los planos generales la encimera queda cortada al borde.
+    3) el pez casi no actúa (solo sube o baja): probar `uno` con `donde` para que se acerque al filtro o huya.
+
 ### Candidatos (búsqueda del 6-dic-2026, NexLev: Shorts en inglés de >1 M en los últimos 30 días)
 - **Gallinas protegidas** — PETOPIA 3D «NEVER leave your hens unprotected» 1 M (26-nov, su 3.º éxito tras la caseta 20 M y las camas 3,8 M). En español: no hay versión; lo más cercano «Tu gallina NO puede vivir en un corral de malla» 56 mil. Plantilla: gallinero + jardín ya existen; faltan los depredadores (usar iconos/`recuerdo`) y objetos (malla enterrada, techo de malla, cerrojo, puerta automática). **Recomendado.**
 - **Filtro de la pecera** — Lazy Motion «NEVER wash your fish filter under the tap» 1,4 M. En español: lo mejor 22 mil (+ resubida en inglés 38 mil). Plantilla: acuario, filtro y pez ya existen (lo más fácil); faltan grifo y cubo.
