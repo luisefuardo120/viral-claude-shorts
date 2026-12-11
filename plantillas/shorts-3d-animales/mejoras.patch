@@ -1,6 +1,6 @@
 diff -ruN a/remotion.config.ts b/remotion.config.ts
---- a/remotion.config.ts	2026-12-10 10:57:52.010209707 +0000
-+++ b/remotion.config.ts	2026-12-10 11:08:20.237994232 +0000
+--- a/remotion.config.ts	2026-12-10 10:57:52.010209798 +0000
++++ b/remotion.config.ts	2026-12-11 16:36:59.339205438 +0000
 @@ -6,3 +6,5 @@
  Config.setJpegQuality(95);
  // en ordenadores lentos los fondos tardan en cargar
@@ -8,8 +8,8 @@ diff -ruN a/remotion.config.ts b/remotion.config.ts
 +// esta máquina (Linux en la nube): navegador ya instalado y 3D por software
 +if (process.platform === "linux") { Config.setBrowserExecutable("/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); Config.setChromiumOpenGlRenderer("swangle"); }
 diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
---- a/src/motor/Short.tsx	2026-12-10 10:57:52.018571258 +0000
-+++ b/src/motor/Short.tsx	2026-12-10 11:08:20.240696412 +0000
+--- a/src/motor/Short.tsx	2026-12-10 10:57:52.018571376 +0000
++++ b/src/motor/Short.tsx	2026-12-11 16:36:59.344071923 +0000
 @@ -5,7 +5,7 @@
  import * as THREE from "three";
  import { useThree } from "@react-three/fiber";
@@ -19,6 +19,15 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
  import { Idea, Momento, Donde, Forma } from "./idea";
  import { crearAnimal } from "./animales";
  import { crearObjeto } from "./objetos";
+@@ -32,7 +32,7 @@
+ // ---------------------------------------------------------------- dónde está cada cosa
+ const aSitio = (r: Recinto, d: Donde | undefined, porDefecto: Donde = [0, 0]): P => {
+   const [x, z] = d ?? porDefecto;
+-  return [Math.max(-1, Math.min(1, x)) * r.ancho * 0.4, Math.max(-1, Math.min(1, z)) * r.fondo * 0.4];
++  return [Math.max(-2.5, Math.min(2.5, x)) * r.ancho * 0.4, Math.max(-2.5, Math.min(2.5, z)) * r.fondo * 0.4];   // hasta ±2,5: objetos fuera del recinto (los animales siguen dentro: «dentro»)
+ };
+ 
+ const dentro = (r: Recinto, p: P, margen: number): P => [
 @@ -112,7 +112,8 @@
    let actual: EstadoForma = { forma: "sueltos", alto: 0, t: -99 };
    for (const h of hechos) {
@@ -39,7 +48,8 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
 +    const medio = (c: V3): Toma => ({ t: h.t - 0.25, mira: [c[0] * 0.6, c[1] + (frontal ? 0.2 : 0.55 * e), c[2] * 0.6 - (frontal ? 0 : 0.3)], dist: 8.8 * e, elev: elevMedio, az });
      const centroDonde = (d?: Donde): V3 => {
        const [x, z] = aSitio(r, d);
-       return [x, yS + (r.agua ? 1.0 : 0.4), z];
+-      return [x, yS + (r.agua ? 1.0 : 0.4), z];
++      return [x, yS + (!h.animales && h.alto !== undefined ? h.alto : r.agua ? 1.0 : 0.4), z];   // «alto» sin «animales»: a qué altura mira la cámara
      };
      if (h.camara === "general") toma = { ...general(h.t - 0.25), az };
 +    else if (h.camara === "lado") { const c = h.donde ? centroDonde(h.donde) : ultimoCentro; toma = { ...cerca(c, 7.2), az: 58, elev: 16 }; ultimoCentro = c; }
@@ -294,8 +304,8 @@ diff -ruN a/src/motor/Short.tsx b/src/motor/Short.tsx
        {!sinVoz && voz && <Audio src={staticFile(voz)} />}
        <Audio src={staticFile(`comun/musica/${musica}`)} volume={0.06} />
 diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
---- a/src/motor/animales.ts	2026-12-10 10:57:52.026445653 +0000
-+++ b/src/motor/animales.ts	2026-12-10 11:08:20.243128315 +0000
+--- a/src/motor/animales.ts	2026-12-10 10:57:52.026445627 +0000
++++ b/src/motor/animales.ts	2026-12-11 16:36:59.348855272 +0000
 @@ -541,7 +541,136 @@
        const abrir = e.accion === "resbalar" ? k : 0;
        patas[0].rotation.z = abrir * 0.6;
@@ -443,8 +453,8 @@ diff -ruN a/src/motor/animales.ts b/src/motor/animales.ts
  
  export const registrarAnimal = (tipo: TipoAnimal, f: (i: number) => Animal) => {
 diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
---- a/src/motor/escenario.ts	2026-12-10 10:57:52.033992714 +0000
-+++ b/src/motor/escenario.ts	2026-12-10 11:08:20.245398035 +0000
+--- a/src/motor/escenario.ts	2026-12-10 10:57:52.033992767 +0000
++++ b/src/motor/escenario.ts	2026-12-11 16:36:59.353475246 +0000
 @@ -31,7 +31,17 @@
  
  const casa = (raiz: THREE.Group, k: number) => {
@@ -486,8 +496,8 @@ diff -ruN a/src/motor/escenario.ts b/src/motor/escenario.ts
    g.add(alf);
    return { g, ancho: 6, fondo: 4.2, suelo: 0.04, escala: 1.15, paredAlta: 0 };
 diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
---- a/src/motor/estilo.ts	2026-12-10 10:57:52.044759578 +0000
-+++ b/src/motor/estilo.ts	2026-12-10 11:08:20.247547564 +0000
+--- a/src/motor/estilo.ts	2026-12-10 10:57:52.044759511 +0000
++++ b/src/motor/estilo.ts	2026-12-11 16:36:59.358249740 +0000
 @@ -19,8 +19,8 @@
  export const TINTA = 0x2a2a2e;
  
@@ -510,7 +520,7 @@ diff -ruN a/src/motor/estilo.ts b/src/motor/estilo.ts
    t.needsUpdate = true;
 diff -ruN a/src/motor/gallinas.ts b/src/motor/gallinas.ts
 --- a/src/motor/gallinas.ts	1970-01-01 00:00:00.000000000 +0000
-+++ b/src/motor/gallinas.ts	2026-12-10 11:08:20.255274308 +0000
++++ b/src/motor/gallinas.ts	2026-12-11 16:36:59.373434091 +0000
 @@ -0,0 +1,385 @@
 +// Objetos del short «Nunca dejes a tus gallinas sin protección» (idea propia del canal Curiosfera):
 +// el corral con tela de gallinero o malla de acero (con su puerta y pestillo), la malla enterrada, el techo de malla,
@@ -898,8 +908,26 @@ diff -ruN a/src/motor/gallinas.ts b/src/motor/gallinas.ts
 +  mapache,
 +};
 diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
---- a/src/motor/idea.ts	2026-12-10 10:57:52.052927976 +0000
-+++ b/src/motor/idea.ts	2026-12-10 11:08:20.249669207 +0000
+--- a/src/motor/idea.ts	2026-12-10 10:57:52.052927970 +0000
++++ b/src/motor/idea.ts	2026-12-11 16:36:59.362563454 +0000
+@@ -5,7 +5,7 @@
+ // Mira src/ideas/1.ts (pollitos) como ejemplo completo.
+ import { TipoAnimal, EstadoAnimal } from "./tipos";
+ 
+-/** Sitio dentro del recinto: [x, z] de -1 a 1. [-1,-1] = rincón del fondo a la izquierda; [0,0] = centro; [1,1] = delante a la derecha. */
++/** Sitio dentro del recinto: [x, z] de -1 a 1 (hasta ±2,5 para poner objetos fuera del recinto, como una encimera al lado). [-1,-1] = rincón del fondo a la izquierda; [0,0] = centro; [1,1] = delante a la derecha. */
+ export type Donde = [number, number];
+ 
+ export type Forma =
+@@ -25,7 +25,7 @@
+   en: string | [string, number];
+   /** Los animales se colocan así (andando hasta allí). */
+   animales?: Forma;
+-  /** Con «animales»: suben a esta altura (por ejemplo 1.5 para dormir en el palo del aseladero). */
++  /** Con «animales»: suben a esta altura (por ejemplo 1.5 para dormir en el palo del aseladero). Sin «animales»: la altura (sobre el suelo del recinto) a la que mira la cámara. */
+   alto?: number;
+   /** Lo que hacen todos desde ahora (hasta otro momento que lo cambie; «nada» lo quita). */
+   accion?: EstadoAnimal["accion"] | "nada";
 @@ -37,6 +37,8 @@
    donde?: Donde;
    /** Tamaño del objeto (1 = normal). */
@@ -935,17 +963,18 @@ diff -ruN a/src/motor/idea.ts b/src/motor/idea.ts
    momentos: Momento[];
  };
 diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
---- a/src/motor/objetos.ts	2026-12-10 10:57:52.060857244 +0000
-+++ b/src/motor/objetos.ts	2026-12-10 11:08:20.251843053 +0000
-@@ -9,6 +9,7 @@
+--- a/src/motor/objetos.ts	2026-12-10 10:57:52.060857295 +0000
++++ b/src/motor/objetos.ts	2026-12-11 16:36:59.366250109 +0000
+@@ -9,6 +9,8 @@
  import { Objeto } from "./tipos";
  import { aristas, C, caja, casco, cilindro, esfera, mat, pieza, plano, rnd } from "./estilo";
  import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 +import { OBJETOS_GALLINAS } from "./gallinas";
++import { OBJETOS_PECERA } from "./pecera";
  
  type V3 = [number, number, number];
  
-@@ -466,14 +467,59 @@
+@@ -466,14 +468,59 @@
  };
  
  // ================================================================ PERROS
@@ -1009,7 +1038,7 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
  const manta = (): Objeto => {
    const g = new THREE.Group();
    // manta doblada: dos capas con el pliegue redondo delante
-@@ -730,6 +776,120 @@
+@@ -730,6 +777,120 @@
    return { g, radio: 0.5, alto: 0.7 };
  };
  
@@ -1130,7 +1159,7 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
  // ---------------------------------------------------------------- registro
  export const CREAR: Record<string, () => Objeto> = {
    // pollitos
-@@ -759,13 +919,30 @@
+@@ -759,13 +920,30 @@
    "comedero-tolva": comederoTolva,
    conchas,
    // perros
@@ -1162,18 +1191,225 @@ diff -ruN a/src/motor/objetos.ts b/src/motor/objetos.ts
    // genéricos
    termometro,
    ventilador,
-@@ -780,6 +957,8 @@
+@@ -780,6 +958,10 @@
    luz,
    comida,
    objeto,
 +  // short de las gallinas protegidas (Curiosfera)
 +  ...OBJETOS_GALLINAS,
++  // short del filtro de la pecera (Curiosfera)
++  ...OBJETOS_PECERA,
  };
  
  export type TipoObjeto = keyof typeof CREAR;
+diff -ruN a/src/motor/pecera.ts b/src/motor/pecera.ts
+--- a/src/motor/pecera.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/src/motor/pecera.ts	2026-12-11 16:36:59.376661166 +0000
+@@ -0,0 +1,201 @@
++// Objetos del short «Nunca laves el filtro de tu pecera bajo el grifo» (idea propia del canal Curiosfera).
++// Dentro del acuario: el filtro sucio, con sus bacterias buenas (puntos verdes), nuevo y cambiado por partes, y el agua
++// turbia (veneno). Fuera, a la derecha del mueble: una encimera con fregadero y grifo, el chorro, la esponja bajo el
++// grifo (las bacterias se van por el desagüe), el cubo con agua de la pecera, la esponja enjuagada en el cubo, el bote de
++// anticloro y el termómetro. Los de fuera se ponen con donde ≈ [2.4, 0] (fuera del recinto) y la cámara con «alto»: 2.6.
++// Medidas del acuario: suelo de dentro en y 1,86 (origen de los objetos); el mueble mide 5,8 de ancho (x ±2,9) y 1,6 de
++// alto; el agua llega a y ≈ 4,2. La encimera (x 3,4…5,6 del mundo) tiene la tapa a y 4,0 (local 2,14).
++import * as THREE from "three";
++import { Objeto } from "./tipos";
++import { caja, cilindro, esfera, mat, pieza, plano, rnd } from "./estilo";
++
++type V3 = [number, number, number];
++const TAPA = 2.14; // altura (local) de la tapa de la encimera
++const FREG: V3 = [-0.45, TAPA, -0.4]; // centro del fregadero
++const CUBO: V3 = [0.15, TAPA, 0.2];
++
++/** Puntos verdes (bacterias buenas) repartidos por la superficie de un cilindro (esponja). */
++const bacterias = (padre: THREE.Object3D, n: number, r: number, y0: number, y1: number, semilla: number) => {
++  const geo = new THREE.SphereGeometry(0.032, 8, 6);
++  const m = new THREE.MeshBasicMaterial({ color: "#7dff5a" });
++  return Array.from({ length: n }, (_, i) => {
++    const a = rnd(i, semilla) * Math.PI * 2, y = y0 + rnd(i, semilla + 1) * (y1 - y0);
++    const p = new THREE.Mesh(geo, m);
++    p.position.set(Math.cos(a) * (r + 0.01), y, Math.sin(a) * (r + 0.01));
++    p.userData.base = p.position.clone();
++    p.userData.ph = rnd(i, semilla + 2);
++    padre.add(p);
++    return p;
++  });
++};
++
++/** Burbujitas que suben (posición por el tiempo, sin acumular). */
++const burbujasDe = (padre: THREE.Object3D, n: number, x: number, z: number, y0: number, y1: number) => {
++  const geo = new THREE.SphereGeometry(0.04, 10, 8);
++  const lista = Array.from({ length: n }, () => { const b = new THREE.Mesh(geo, plano("#eaf8ff")); padre.add(b); return b; });
++  return (t: number) => lista.forEach((b, i) => { const p = (t * 0.45 + i / n) % 1; b.position.set(x + Math.sin(t * 3 + i) * 0.05, y0 + p * (y1 - y0), z + Math.cos(t * 2 + i) * 0.04); b.scale.setScalar(0.6 + p * 0.8); });
++};
++
++// ---------------------------------------------------------------- el filtro dentro del acuario, en cuatro estados
++const filtroDe = (tipo: "sucio" | "bacterias" | "nuevo" | "partes") => (): Objeto => {
++  const g = new THREE.Group();
++  cilindro(g, 0.24, 0.27, 0.12, [0, 0.06, 0], "#5d6b7a");
++  const col = tipo === "sucio" ? "#8a6a45" : tipo === "nuevo" ? "#f2f0e6" : "#4f86b8";
++  if (tipo === "partes") {
++    cilindro(g, 0.22, 0.22, 0.35, [0, 0.295, 0], "#4f86b8");   // la mitad vieja (con bacterias)
++    cilindro(g, 0.22, 0.22, 0.35, [0, 0.645, 0], "#f2f0e6");   // la mitad nueva
++  } else cilindro(g, 0.22, 0.22, 0.7, [0, 0.47, 0], col);
++  for (let i = 0; i < 5; i++) caja(g, [0.45, 0.012, 0.45], [0, 0.2 + i * 0.13, 0], tipo === "sucio" ? "#6b4f33" : "#3f739f");
++  cilindro(g, 0.05, 0.05, 1.2, [0, 1.2, 0], "#dfe7ec");
++  const puntos = tipo === "bacterias" ? bacterias(g, 34, 0.22, 0.15, 0.8, 3) : tipo === "partes" ? bacterias(g, 16, 0.22, 0.15, 0.45, 5) : [];
++  // suciedad: copos marrones que flotan alrededor
++  const copos = tipo === "sucio" ? Array.from({ length: 14 }, (_, i) => { const c = esfera(g, 0.05 + rnd(i, 9) * 0.04, [0, 0, 0], "#7a5a3a", [1, 0.7, 1], 0.08); c.userData.ph = rnd(i, 8); return c; }) : [];
++  const burb = burbujasDe(g, tipo === "sucio" ? 2 : 8, 0, 0, 1.8, 3.0);
++  return {
++    g, radio: 0.3, alto: 1.8,
++    animar: (t) => {
++      burb(t);
++      puntos.forEach((p) => { const k = 1 + 0.35 * Math.sin(t * 5 + (p.userData.ph as number) * 6); p.scale.setScalar(k); });
++      copos.forEach((c, i) => { const ph = c.userData.ph as number, a = t * 0.4 + ph * 6; c.position.set(Math.cos(a) * (0.4 + ph * 0.3), 0.2 + ((t * 0.08 + ph) % 1) * 0.9, Math.sin(a) * (0.3 + ph * 0.2) + (i % 2) * 0.1); });
++    },
++  };
++};
++
++/** Agua turbia: el veneno (amoníaco) llenando la pecera, amarillo verdoso con motas. */
++const aguaTurbia = (): Objeto => {
++  const g = new THREE.Group();
++  const caja3 = new THREE.Mesh(new THREE.BoxGeometry(5.05, 2.4, 2.65), new THREE.MeshBasicMaterial({ color: "#c2c95a", transparent: true, opacity: 0.32, depthWrite: false }));
++  caja3.position.y = 1.12; caja3.renderOrder = 4; g.add(caja3);
++  const motas = Array.from({ length: 40 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 4), new THREE.MeshBasicMaterial({ color: "#9a9a3a", transparent: true, opacity: 0.8 })); m.userData.ph = [rnd(i, 1), rnd(i, 2), rnd(i, 3)]; g.add(m); return m; });
++  return { g, radio: 0.1, alto: 0.2, fijo: true,
++    animar: (t, dt = 0) => { const k = Math.min(1, dt / 1.2); (caja3.material as THREE.MeshBasicMaterial).opacity = 0.32 * k;
++      motas.forEach((m) => { const [a, b, c] = m.userData.ph as number[]; m.position.set((a - 0.5) * 4.8, ((b + t * 0.03) % 1) * 2.3, (c - 0.5) * 2.4); m.visible = k > 0.3; }); } };
++};
++
++// ---------------------------------------------------------------- fuera: la encimera con fregadero y grifo
++const encimera = (): Objeto => {
++  const g = new THREE.Group();
++  caja(g, [2.2, TAPA + 1.86 - 0.1, 2.6], [0, (TAPA - 1.86) / 2 - 0.05, 0], "#f2e6cf");                       // el mueble
++  caja(g, [2.3, 0.12, 2.7], [0, TAPA - 0.06, 0], "#9fb4c4");                                                   // la tapa
++  for (const x of [-0.55, 0.55]) caja(g, [1.0, 1.6, 0.04], [x, TAPA - 1.2, 1.31], "#e8d8bb");                // puertas
++  for (const x of [-0.1, 0.1]) caja(g, [0.05, 0.25, 0.05], [x, TAPA - 0.6, 1.36], "#7c8188");
++  // el fregadero: un hueco oscuro con borde de acero
++  caja(g, [0.8, 0.04, 0.8], [FREG[0], TAPA + 0.005, FREG[2]], "#c9ced4");
++  caja(g, [0.68, 0.03, 0.66], [FREG[0], TAPA + 0.02, FREG[2]], "#8a939c");
++  cilindro(g, 0.06, 0.06, 0.02, [FREG[0], TAPA + 0.04, FREG[2]], "#3a3f45", { lados: 16 });
++  // el grifo: un tubo que sube y se curva hacia el fregadero
++  cilindro(g, 0.05, 0.05, 0.7, [FREG[0], TAPA + 0.35, -0.95], "#c9ced4", { lados: 14 });
++  cilindro(g, 0.045, 0.045, 0.55, [FREG[0], TAPA + 0.7, -0.68], "#c9ced4", { rot: [Math.PI / 2, 0, 0], lados: 14 });
++  cilindro(g, 0.05, 0.04, 0.1, [FREG[0], TAPA + 0.65, -0.42], "#c9ced4", { lados: 14 });
++  caja(g, [0.08, 0.05, 0.22], [FREG[0] + 0.12, TAPA + 0.08, -0.95], "#c9ced4");
++  return { g, radio: 0.1, alto: 0.2, fijo: true };
++};
++
++/** El chorro del grifo, con salpicaduras en el fregadero. */
++const chorro = (): Objeto => {
++  const g = new THREE.Group();
++  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.065, 0.62, 12), new THREE.MeshBasicMaterial({ color: "#3aa6ff", transparent: true, opacity: 0.85, depthWrite: false }));
++  m.position.set(FREG[0], TAPA + 0.29, FREG[2]); g.add(m);
++  const gotas = Array.from({ length: 10 }, () => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), plano("#d8f2ff")); g.add(d); return d; });
++  return { g, radio: 0.1, alto: 0.2, fijo: true,
++    animar: (t) => { (m.material as THREE.MeshBasicMaterial).opacity = 0.8 + Math.sin(t * 20) * 0.08;
++      gotas.forEach((d, i) => { const u = (t * 2.2 + i / gotas.length) % 1, a = i * 2.4; d.position.set(FREG[0] + Math.cos(a) * 0.3 * u, TAPA + 0.06 + Math.sin(u * Math.PI) * 0.18, FREG[2] + Math.sin(a) * 0.25 * u); }); } };
++};
++
++/** La esponja del filtro bajo el grifo: se frota y las bacterias (puntos verdes) se van por el desagüe. */
++const esponjaGrifo = (): Objeto => {
++  const g = new THREE.Group();
++  const esp = new THREE.Group();
++  esp.position.set(FREG[0], TAPA + 0.12, FREG[2]);
++  g.add(esp);
++  pieza(esp, new THREE.CylinderGeometry(0.22, 0.22, 0.6, 24), "#6f6a52", [0, 0, 0], { rot: [0, 0, Math.PI / 2], umbral: 35 });
++  const puntos = bacterias(esp, 30, 0.22, -0.28, 0.28, 11);
++  puntos.forEach((p) => { const b = p.userData.base as THREE.Vector3; p.position.set(b.y, b.x, b.z); p.userData.base = p.position.clone(); });   // tumbada: eje x
++  return { g, radio: 0.1, alto: 0.2, fijo: true,
++    animar: (t, dt = 0) => {
++      esp.rotation.x = Math.sin(t * 10) * 0.25; esp.position.x = FREG[0] + Math.sin(t * 7) * 0.06;   // la frotan
++      puntos.forEach((p) => { const b = p.userData.base as THREE.Vector3, ph = p.userData.ph as number, s = 0.2 + ph * 2.2, u = Math.max(0, Math.min(1, (dt - s) / 0.7));
++        p.position.set(b.x + u * (ph - 0.5) * 0.3, b.y - u * 0.45, b.z + u * 0.1); p.visible = u < 0.98; });
++    } };
++};
++
++/** El cubo con agua sacada de la pecera. */
++const cubo = (): Objeto => {
++  const g = new THREE.Group();
++  pieza(g, new THREE.CylinderGeometry(0.32, 0.27, 0.55, 28, 1, true), "#6fa8dc", [CUBO[0], TAPA + 0.275, CUBO[2]], { umbral: 35 });
++  cilindro(g, 0.27, 0.27, 0.02, [CUBO[0], TAPA + 0.01, CUBO[2]], "#5d93c4", { lados: 28 });
++  const agua = new THREE.Mesh(new THREE.CircleGeometry(0.3, 32), plano("#9ccfc0"));
++  agua.rotation.x = -Math.PI / 2; agua.position.set(CUBO[0], TAPA + 0.45, CUBO[2]); g.add(agua);
++  const asa = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.015, 6, 30, Math.PI), mat("#3a3f45"));
++  asa.position.set(CUBO[0], TAPA + 0.55, CUBO[2]); g.add(asa);
++  return { g, radio: 0.1, alto: 0.2, fijo: true };
++};
++
++/** La esponja enjuagada en el cubo, apretando suave: la suciedad sale y las bacterias se quedan. */
++const esponjaCubo = (): Objeto => {
++  const g = new THREE.Group();
++  const esp = new THREE.Group();
++  esp.position.set(CUBO[0], TAPA + 0.5, CUBO[2]);
++  g.add(esp);
++  pieza(esp, new THREE.CylinderGeometry(0.17, 0.17, 0.45, 24), "#4f86b8", [0, 0, 0], { umbral: 35 });
++  const puntos = bacterias(esp, 22, 0.17, -0.2, 0.2, 17);
++  const nubes = Array.from({ length: 10 }, (_, i) => { const n = esfera(g, 0.06, [0, 0, 0], "#8a6a45", [1.4, 0.4, 1.4], 0.05); n.userData.ph = rnd(i, 19); return n; });
++  return { g, radio: 0.1, alto: 0.2, fijo: true,
++    animar: (t) => {
++      const apretar = Math.max(0, Math.sin(t * 3.2));
++      esp.scale.set(1 + apretar * 0.08, 1 - apretar * 0.22, 1 + apretar * 0.08);
++      puntos.forEach((p) => p.scale.setScalar(1 + 0.3 * Math.sin(t * 5 + (p.userData.ph as number) * 6)));
++      nubes.forEach((n, i) => { const ph = n.userData.ph as number, u = (t * 0.3 + ph) % 1, a = ph * 6.3; n.position.set(CUBO[0] + Math.cos(a) * (0.1 + u * 0.16), TAPA + 0.46, CUBO[2] + Math.sin(a) * (0.1 + u * 0.15)); n.scale.setScalar(0.6 + u); n.visible = i % 3 !== 0 || u < 0.8; });
++    } };
++};
++
++/** El bote de anticloro, inclinado sobre el cubo, echando gotas. */
++const acondicionador = (): Objeto => {
++  const g = new THREE.Group();
++  const bote = new THREE.Group();
++  bote.position.set(CUBO[0] - 0.22, TAPA + 0.82, CUBO[2]);
++  bote.rotation.z = -2.1;
++  g.add(bote);
++  pieza(bote, new THREE.CylinderGeometry(0.13, 0.13, 0.42, 20), "#e8483a", [0, 0, 0], { umbral: 35 });
++  cilindro(bote, 0.05, 0.08, 0.1, [0, 0.26, 0], "#f4f3ee", { lados: 16 });
++  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 128;
++  const c = cv.getContext("2d")!; c.fillStyle = "#ffffff"; c.fillRect(0, 0, 256, 128); c.fillStyle = "#2a2a2e"; c.font = "900 54px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("SIN Cl", 128, 66);
++  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
++  const et = new THREE.Mesh(new THREE.CylinderGeometry(0.133, 0.133, 0.2, 20, 1, true, -0.9, 1.8), new THREE.MeshBasicMaterial({ map: tex }));
++  bote.add(et);
++  const gotas = Array.from({ length: 5 }, () => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), plano("#ffd2a0")); g.add(d); return d; });
++  const boca = new THREE.Vector3(0, 0.32, 0);
++  return { g, radio: 0.1, alto: 0.2, fijo: true,
++    animar: (t) => { bote.updateMatrixWorld(true); g.updateMatrixWorld(true);
++      const p = g.worldToLocal(bote.localToWorld(boca.clone()));
++      gotas.forEach((d, i) => { const u = (t * 1.5 + i / gotas.length) % 1; d.position.set(p.x + u * 0.05, p.y - u * (p.y - (TAPA + 0.45)), p.z); }); } };
++};
++
++/** El termómetro metido en el cubo (para igualar la temperatura). */
++const termoCubo = (): Objeto => {
++  const g = new THREE.Group();
++  const tm = new THREE.Group();
++  tm.position.set(CUBO[0] + 0.12, TAPA + 0.62, CUBO[2] + 0.05);
++  tm.rotation.z = -0.35;
++  g.add(tm);
++  pieza(tm, new THREE.CylinderGeometry(0.035, 0.035, 0.75, 10), "#f4f3ee", [0, 0, 0], { umbral: 35 });
++  const rojo = cilindro(tm, 0.022, 0.022, 0.5, [0, -0.1, 0.02], "#d9655a", { lados: 10 });
++  esfera(tm, 0.055, [0, -0.37, 0], "#d9655a", [1, 1, 1], 0.1);
++  return { g, radio: 0.1, alto: 0.2, fijo: true,
++    animar: (t, dt = 0) => { const k = Math.min(1, 0.4 + dt * 0.3); rojo.scale.y = k; rojo.position.y = -0.35 + 0.25 * k; } };
++};
++
++export const OBJETOS_PECERA: Record<string, () => Objeto> = {
++  "filtro-sucio": filtroDe("sucio"),
++  "filtro-bacterias": filtroDe("bacterias"),
++  "filtro-nuevo": filtroDe("nuevo"),
++  "filtro-partes": filtroDe("partes"),
++  "agua-turbia": aguaTurbia,
++  encimera,
++  chorro,
++  "esponja-grifo": esponjaGrifo,
++  cubo,
++  "esponja-cubo": esponjaCubo,
++  acondicionador,
++  "termo-cubo": termoCubo,
++};
 diff -ruN a/src/motor/tipos.ts b/src/motor/tipos.ts
---- a/src/motor/tipos.ts	2026-12-10 10:57:52.068754937 +0000
-+++ b/src/motor/tipos.ts	2026-12-10 11:08:20.253620651 +0000
+--- a/src/motor/tipos.ts	2026-12-10 10:57:52.068754911 +0000
++++ b/src/motor/tipos.ts	2026-12-11 16:36:59.370059530 +0000
 @@ -3,7 +3,7 @@
  // Todo mira hacia +z (hacia la cámara cuando el animal está «de frente»).
  import * as THREE from "three";

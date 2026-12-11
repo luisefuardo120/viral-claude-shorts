@@ -11,3 +11,5 @@
   - https://journals.flvc.org/edis/article/download/109188/104367/152407
 - Nota: hay pruebas de aficionados que dicen que el cloro del grifo afecta poco a las bacterias en un enjuague corto; lo que más se las lleva es frotar y apretar fuerte (aquariumscience.org). Por eso el guion dice «si la frotas bajo el grifo»:
   - https://aquariumscience.org/index.php/6-9-tap-water-rinsing
+
+Música: "Wallpaper" Kevin MacLeod (incompetech.com) · Licensed under Creative Commons: By Attribution 4.0 License · http://creativecommons.org/licenses/by/4.0/
