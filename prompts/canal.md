@@ -152,6 +152,19 @@ inglés del último mes; el hueco en español se comprobó con búsquedas de Sho
 - **Descartados:** gato que se escapa (el original es un sketch de humor en hindi, no un consejo); sofá escondite
   (español 2,2 M); nevera puerta secreta (español 263 mil).
 
+### Candidatos (búsqueda del 11-dic-2026, NexLev; solo temas que caben en la plantilla de animales)
+- **El estanque que se alimenta solo** — Lazy Motion «Infinite Food Source» 13,6 M (25-nov). Fórmula idéntica a la
+  plantilla: «Si cavas un estanque y lo llenas de carpas, ya tienes una granja. Pero… Así que… Eso es…»: carpa herbívora
+  (come la hierba de la orilla) → plateada (filtra las algas) → cabezona (come las pulgas de agua) → común (remueve el
+  fondo) → caseta de patos encima (abonan; peces de 10 cm o más) → rueda que airea de noche (amanece sin oxígeno) → disco
+  blanco para medir lo verde → se vacía y el lodo abona moreras para gusanos de seda (China, más de 2.500 años).
+  En español: lo más cercano «ecosistema de comida infinita» 1,8 mil; temas vecinos (cerdos sobre el estanque 25 mil,
+  arroz y peces 48 mil). Plantilla: hace falta un estanque en el jardín y cuatro carpas (colores/tamaños del pez),
+  patos y su caseta, la rueda, el disco y las moreras. **Recomendado.**
+- **Terrazas de arroz que nunca se secan** — sigue libre (4,9 M en inglés). Más terreno que animales.
+- **Descartado:** «If your fish ever follows your finger… don't tap the glass» 1,4 M: es un cuento de miedo, no un consejo.
+  La serpiente y su escondite (Rygy 725 mil) ya está hecha en español (1,8 M).
+
 ### Preferencias del usuario al entregar
 - Estilo: SIEMPRE la plantilla de animales (el de «Nunca dejes a tus gallinas sin protección»). Ver «Imagen».
 - (11-dic) Mirado el estilo del short del dron de @nuncacuestionaste (3D con tinta + fondo pintado, la familia de
