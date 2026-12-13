@@ -34,6 +34,8 @@ Las 5 ideas de la plantilla de animales ya están quemadas en español (12–38 
   Entrega: título con «| Curiosfera», descripción que nombra a Curiosfera (@curiosferagfx), hashtags separados por comas.
   - Resultados: «En este pueblo, la más fuerte es la abuela» llevaba 4,2 mil vistas a las 5 horas (13-dic-2026),
     según el usuario. Buena señal: seguir con la serie y publicar seguido.
+    A las 5 h 49 min: 4,6 mil vistas, 1.º de los últimos 10 vídeos del canal, **91,4 % de reproducción promedio**,
+    49 «me gusta». El formato engancha: vídeos de ~25 s con remate final funcionan.
 - **Estilo fijo (pedido del usuario, 11-dic-2026): la plantilla «Shorts 3D de Animales» con nuestro parche**, como el vídeo
   `videos/gallinas-protegidas/` (casita 3D con contorno, animales que hacen lo que dice la voz, rótulos «Eso es…», insignias
   ✓/✗, subtítulos karaoke). Todos los vídeos nuevos se hacen con ella; si el tema necesita algo que no hay (un animal, un
