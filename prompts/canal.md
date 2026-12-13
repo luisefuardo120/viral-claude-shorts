@@ -27,6 +27,11 @@ Las 5 ideas de la plantilla de animales ya están quemadas en español (12–38 
 - Una cifra sorprendente y comprobable, si la hay. Nada sin comprobar.
 
 ## Imagen
+- **CAMBIO (13-dic-2026): el formato del canal ahora es «En este pueblo…»** (skill `in-this-town`, instalado en
+  `~/.claude/skills/in-this-town`), con la voz de ai33 en español, subtítulos y rótulos en español y la marca
+  @curiosferagfx. El usuario pidió olvidar la plantilla de las gallinas. Cómo se hace: `videos/pueblo-abuela/LEEME.md`
+  (voz en una toma → tiempos de cada palabra → plan JSON → música del pueblo + voz → render con `--audio`).
+  Entrega: título con «| Curiosfera», descripción que nombra a Curiosfera (@curiosferagfx), hashtags separados por comas.
 - **Estilo fijo (pedido del usuario, 11-dic-2026): la plantilla «Shorts 3D de Animales» con nuestro parche**, como el vídeo
   `videos/gallinas-protegidas/` (casita 3D con contorno, animales que hacen lo que dice la voz, rótulos «Eso es…», insignias
   ✓/✗, subtítulos karaoke). Todos los vídeos nuevos se hacen con ella; si el tema necesita algo que no hay (un animal, un
