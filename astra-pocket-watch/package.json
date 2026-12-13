@@ -1,0 +1,21 @@
+{
+ "name": "stopwatch-city",
+ "version": "1.0.0",
+ "private": true,
+ "description": "A looping 9:16 3D edit: a pocket watch stops time in a rainy city.",
+ "engines": {
+  "node": ">=20"
+ },
+ "type": "module",
+ "scripts": {
+  "preview": "node render.mjs --preview",
+  "render": "node render.mjs",
+  "sfx": "node sfx.mjs"
+ },
+ "dependencies": {
+  "draco3d": "1.5.7",
+  "esbuild": "0.28.2",
+  "playwright-core": "1.66.0",
+  "three": "0.180.0"
+ }
+}
