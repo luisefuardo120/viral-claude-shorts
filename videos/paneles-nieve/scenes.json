@@ -1,0 +1,354 @@
+{
+ "style": "3d",
+ "fps": 30,
+ "format": "9:16",
+ "notes": "Spanish narration about solar panels and snow sliding off in one block. Matte low-poly 3D suburb, original characters (a man in an orange jacket and gray beanie; an older neighbor with a white mustache). Analogies: an ice rink and a dump truck. Fact: snow guards.",
+ "music": {
+  "bpm": 92,
+  "key": "D"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "type": "question",
+   "label": "Qué pasaría si",
+   "title": "Paneles solares = luz gratis",
+   "highlight": "gratis",
+   "visual": "sunny wide shot: the hero cheers in front of his house, the panels gleam",
+   "keys": [
+    {
+     "id": "luz",
+     "at": 8,
+     "t": 2.76
+    }
+   ],
+   "mood": "curious",
+   "transition": "cut",
+   "t0": 0,
+   "t1": 3.65
+  },
+  {
+   "id": "install",
+   "from": 10,
+   "type": "process",
+   "label": "Manos a la obra",
+   "title": "Doce paneles al techo",
+   "highlight": "paneles",
+   "visual": "12 panels drop onto the roof one by one; the hero points up",
+   "keys": [
+    {
+     "id": "doce",
+     "at": 13,
+     "sfx": "pop",
+     "t": 4.6
+    }
+   ],
+   "mood": "playful",
+   "transition": "cut",
+   "t0": 3.65,
+   "t1": 7.45
+  },
+  {
+   "id": "vecino",
+   "from": 21,
+   "type": "object",
+   "label": "El vecino",
+   "title": "¿Luz gratis? Espera al invierno",
+   "highlight": "invierno",
+   "visual": "the neighbor laughs and points at the hero's house",
+   "keys": [
+    {
+     "id": "rie",
+     "at": 24,
+     "t": 8.352
+    }
+   ],
+   "mood": "playful",
+   "transition": "cut",
+   "t0": 7.45,
+   "t1": 11.262
+  },
+  {
+   "id": "winter",
+   "from": 30,
+   "type": "process",
+   "label": "Invierno",
+   "title": "Llega el invierno",
+   "highlight": "invierno",
+   "visual": "the sky turns gray, it snows, the lawn turns white and a thick slab of snow covers the panels",
+   "keys": [
+    {
+     "id": "nieve",
+     "at": 36,
+     "sfx": "whoosh",
+     "t": 13.31
+    },
+    {
+     "id": "tapa",
+     "at": 38,
+     "t": 13.8
+    }
+   ],
+   "mood": "tense",
+   "transition": "cut",
+   "ambience": [
+    "wind"
+   ],
+   "t0": 11.262,
+   "t1": 15.254
+  },
+  {
+   "id": "sun",
+   "from": 42,
+   "type": "object",
+   "label": "En la mañana",
+   "title": "Sale el sol",
+   "highlight": "sol",
+   "visual": "the sun rises over the snowy roof and the snow over the panels warms up (orange)",
+   "keys": [
+    {
+     "id": "sol",
+     "at": 48,
+     "sfx": "shimmer",
+     "t": 16.664
+    },
+    {
+     "id": "calientan",
+     "at": 54,
+     "t": 18.582
+    }
+   ],
+   "mood": "wonder",
+   "transition": "cut",
+   "ambience": [
+    "wind"
+   ],
+   "t0": 15.254,
+   "t1": 19.771
+  },
+  {
+   "id": "ice",
+   "from": 57,
+   "type": "comparison",
+   "label": "Verás",
+   "title": "Liso como una pista de hielo",
+   "highlight": "hielo",
+   "visual": "an ice rink: a block of snow glides across without stopping",
+   "keys": [
+    {
+     "id": "pista",
+     "at": 65,
+     "t": 22.5
+    }
+   ],
+   "mood": "curious",
+   "transition": "cut",
+   "t0": 19.771,
+   "t1": 23.69
+  },
+  {
+   "id": "slide",
+   "from": 68,
+   "type": "process",
+   "label": "Por dentro",
+   "title": "La nieve de abajo se derrite",
+   "highlight": "derrite",
+   "visual": "cutaway of the roof edge: a water film grows under the snow and the block slides down",
+   "keys": [
+    {
+     "id": "derrite",
+     "at": 75,
+     "t": 25.324
+    },
+    {
+     "id": "bloque",
+     "at": 79,
+     "t": 26.763
+    },
+    {
+     "id": "resbalar",
+     "at": 82,
+     "sfx": "whoosh",
+     "t": 27.7
+    }
+   ],
+   "mood": "tense",
+   "transition": "cut",
+   "t0": 23.69,
+   "t1": 28.482
+  },
+  {
+   "id": "golpe",
+   "from": 83,
+   "type": "process",
+   "label": "Pero...",
+   "title": "Cae de golpe",
+   "highlight": "golpe",
+   "visual": "low shot by the car: the slab slides to the eave and tips over the edge",
+   "keys": [
+    {
+     "id": "golpe",
+     "at": 91,
+     "sfx": "whoosh",
+     "t": 31.233
+    }
+   ],
+   "mood": "tense",
+   "transition": "cut",
+   "ambience": [
+    "wind"
+   ],
+   "t0": 28.482,
+   "t1": 32.046
+  },
+  {
+   "id": "truck",
+   "from": 92,
+   "type": "comparison",
+   "label": "Como...",
+   "title": "Un camión lleno de nieve",
+   "highlight": "camión",
+   "visual": "a dump truck tips its bed and dumps all its snow on a red car",
+   "keys": [
+    {
+     "id": "camion",
+     "at": 94,
+     "t": 32.41
+    },
+    {
+     "id": "nieve",
+     "at": 97,
+     "sfx": "thump",
+     "t": 33.17
+    }
+   ],
+   "mood": "energetic",
+   "transition": "cut",
+   "t0": 32.046,
+   "t1": 35.36
+  },
+  {
+   "id": "pum",
+   "from": 102,
+   "type": "object",
+   "label": "¡Pum!",
+   "title": "Tu auto, enterrado",
+   "highlight": "enterrado",
+   "visual": "the slab lands on the car and buries it; the hero is in shock",
+   "keys": [
+    {
+     "id": "pum",
+     "at": 102,
+     "sfx": "impact",
+     "t": 35.61
+    }
+   ],
+   "mood": "epic",
+   "transition": "cut",
+   "ambience": [
+    "wind"
+   ],
+   "t0": 35.36,
+   "t1": 38.67
+  },
+  {
+   "id": "guards",
+   "from": 110,
+   "type": "object",
+   "label": "La solución",
+   "title": "Rejitas de metal en la orilla",
+   "highlight": "rejitas",
+   "visual": "close-up of the eave: the metal snow guards spring in under the panels",
+   "keys": [
+    {
+     "id": "rejitas",
+     "at": 114,
+     "sfx": "pop",
+     "t": 39.762
+    }
+   ],
+   "mood": "calm",
+   "transition": "cut",
+   "t0": 38.67,
+   "t1": 41.91
+  },
+  {
+   "id": "hold",
+   "from": 122,
+   "type": "process",
+   "label": "Ahora",
+   "title": "La nieve se queda arriba",
+   "highlight": "arriba",
+   "visual": "the snow stays on the roof held by the guards and melts drop by drop; the car is safe",
+   "keys": [
+    {
+     "id": "arriba",
+     "at": 127,
+     "t": 43.25
+    },
+    {
+     "id": "poquito",
+     "at": 131,
+     "t": 44.64
+    }
+   ],
+   "mood": "calm",
+   "transition": "cut",
+   "t0": 41.91,
+   "t1": 45.91
+  },
+  {
+   "id": "fact",
+   "from": 134,
+   "type": "object",
+   "label": "Dato real",
+   "title": "Frenos de nieve",
+   "highlight": "frenos",
+   "visual": "the camera glides along the guard row and pulls back over the snowy street",
+   "keys": [
+    {
+     "id": "frenos",
+     "at": 148,
+     "sfx": "shimmer",
+     "t": 50.871
+    }
+   ],
+   "mood": "wonder",
+   "transition": "cut",
+   "t0": 45.91,
+   "t1": 51.983
+  },
+  {
+   "id": "twist",
+   "from": 151,
+   "type": "closing",
+   "label": "Al día siguiente",
+   "title": "El vecino pone paneles… sin rejitas",
+   "highlight": "rejitas",
+   "visual": "the neighbor cheers as panels drop on his roof (no guards); then night falls and it snows over his roof and car",
+   "keys": [
+    {
+     "id": "paneles",
+     "at": 158,
+     "sfx": "pop",
+     "t": 54.63
+    },
+    {
+     "id": "noche",
+     "at": 164,
+     "sfx": "scratch",
+     "t": 57.12
+    }
+   ],
+   "mood": "playful",
+   "transition": "cut",
+   "ambience": [
+    "wind"
+   ],
+   "t0": 51.983,
+   "t1": 58.436
+  }
+ ],
+ "duration": 58.436
+}

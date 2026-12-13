@@ -1,0 +1,287 @@
+{
+ "duration": 58.436,
+ "phrases": [
+  {
+   "n": 1,
+   "t0": 0.18,
+   "t1": 3.587,
+   "from": 0,
+   "to": 9,
+   "text": "Si pones paneles solares en tu techo, tienes luz gratis.",
+   "question": false
+  },
+  {
+   "n": 2,
+   "t0": 3.9,
+   "t1": 7.28,
+   "from": 10,
+   "to": 20,
+   "text": "Así que subes doce paneles brillantes y los atornillas al techo.",
+   "question": false
+  },
+  {
+   "n": 3,
+   "t0": 7.7,
+   "t1": 8.92,
+   "from": 21,
+   "to": 24,
+   "text": "Tu vecino se ríe.",
+   "question": false
+  },
+  {
+   "n": 4,
+   "t0": 9,
+   "t1": 10.106,
+   "from": 25,
+   "to": 26,
+   "text": "¿Luz gratis?",
+   "question": true
+  },
+  {
+   "n": 5,
+   "t0": 10.19,
+   "t1": 11.222,
+   "from": 27,
+   "to": 29,
+   "text": "Espera al invierno.",
+   "question": false
+  },
+  {
+   "n": 6,
+   "t0": 11.47,
+   "t1": 12.53,
+   "from": 30,
+   "to": 33,
+   "text": "Y llega el invierno.",
+   "question": false
+  },
+  {
+   "n": 7,
+   "t0": 12.91,
+   "t1": 15.214,
+   "from": 34,
+   "to": 41,
+   "text": "Cae la nieve y tapa todos tus paneles.",
+   "question": false
+  },
+  {
+   "n": 8,
+   "t0": 15.47,
+   "t1": 19.678,
+   "from": 42,
+   "to": 56,
+   "text": "Pero en la mañana sale el sol, y los paneles oscuros se calientan un poquito.",
+   "question": false
+  },
+  {
+   "n": 9,
+   "t0": 20.021,
+   "t1": 23.437,
+   "from": 57,
+   "to": 67,
+   "text": "Verás, el vidrio es tan liso como una pista de hielo.",
+   "question": false
+  },
+  {
+   "n": 10,
+   "t0": 23.94,
+   "t1": 28.388,
+   "from": 68,
+   "to": 82,
+   "text": "Así que la nieve de abajo se derrite, y todo el bloque empieza a resbalar.",
+   "question": false
+  },
+  {
+   "n": 11,
+   "t0": 28.732,
+   "t1": 30.49,
+   "from": 83,
+   "to": 88,
+   "text": "Pero no cae copo por copo.",
+   "question": false
+  },
+  {
+   "n": 12,
+   "t0": 30.81,
+   "t1": 35.274,
+   "from": 89,
+   "to": 101,
+   "text": "Cae de golpe, como un camión lleno de nieve, justo sobre tu auto.",
+   "question": false
+  },
+  {
+   "n": 13,
+   "t0": 35.61,
+   "t1": 36.266,
+   "from": 102,
+   "to": 102,
+   "text": "Pum.",
+   "question": false
+  },
+  {
+   "n": 14,
+   "t0": 36.33,
+   "t1": 38.473,
+   "from": 103,
+   "to": 109,
+   "text": "Tu auto queda enterrado hasta el techo.",
+   "question": false
+  },
+  {
+   "n": 15,
+   "t0": 38.92,
+   "t1": 41.818,
+   "from": 110,
+   "to": 121,
+   "text": "Así que pones unas rejitas de metal en la orilla del techo.",
+   "question": false
+  },
+  {
+   "n": 16,
+   "t0": 42.16,
+   "t1": 45.774,
+   "from": 122,
+   "to": 133,
+   "text": "Ahora la nieve se queda arriba, y se derrite poquito a poquito.",
+   "question": false
+  },
+  {
+   "n": 17,
+   "t0": 46.16,
+   "t1": 50.033,
+   "from": 134,
+   "to": 145,
+   "text": "Por eso los techos con paneles en lugares fríos tienen esas rejitas.",
+   "question": false
+  },
+  {
+   "n": 18,
+   "t0": 50.392,
+   "t1": 51.943,
+   "from": 146,
+   "to": 150,
+   "text": "Se llaman frenos de nieve.",
+   "question": false
+  },
+  {
+   "n": 19,
+   "t0": 52.23,
+   "t1": 55.189,
+   "from": 151,
+   "to": 158,
+   "text": "Al día siguiente, tu vecino también pone paneles.",
+   "question": false
+  },
+  {
+   "n": 20,
+   "t0": 55.43,
+   "t1": 56.542,
+   "from": 159,
+   "to": 161,
+   "text": "Pero sin rejitas.",
+   "question": false
+  },
+  {
+   "n": 21,
+   "t0": 56.79,
+   "t1": 58.347,
+   "from": 162,
+   "to": 165,
+   "text": "Y esa noche, nieva.",
+   "question": false
+  }
+ ],
+ "pauses": [
+  {
+   "t0": 3.587,
+   "t1": 3.9,
+   "dur": 0.313,
+   "after": 9
+  },
+  {
+   "t0": 7.28,
+   "t1": 7.7,
+   "dur": 0.42,
+   "after": 20
+  },
+  {
+   "t0": 12.53,
+   "t1": 12.91,
+   "dur": 0.38,
+   "after": 33
+  },
+  {
+   "t0": 19.678,
+   "t1": 20.021,
+   "dur": 0.343,
+   "after": 56
+  },
+  {
+   "t0": 23.437,
+   "t1": 23.94,
+   "dur": 0.503,
+   "after": 67
+  },
+  {
+   "t0": 28.388,
+   "t1": 28.732,
+   "dur": 0.344,
+   "after": 82
+  },
+  {
+   "t0": 30.49,
+   "t1": 30.81,
+   "dur": 0.32,
+   "after": 88
+  },
+  {
+   "t0": 35.274,
+   "t1": 35.61,
+   "dur": 0.336,
+   "after": 101
+  },
+  {
+   "t0": 38.473,
+   "t1": 38.92,
+   "dur": 0.447,
+   "after": 109
+  },
+  {
+   "t0": 41.818,
+   "t1": 42.16,
+   "dur": 0.342,
+   "after": 121
+  },
+  {
+   "t0": 45.774,
+   "t1": 46.16,
+   "dur": 0.386,
+   "after": 133
+  },
+  {
+   "t0": 50.033,
+   "t1": 50.392,
+   "dur": 0.359,
+   "after": 145
+  },
+  {
+   "t0": 51.943,
+   "t1": 52.23,
+   "dur": 0.287,
+   "after": 150
+  }
+ ],
+ "numbers": [
+  {
+   "i": 13,
+   "w": "doce",
+   "t0": 4.6
+  },
+  {
+   "i": 64,
+   "w": "una",
+   "t0": 22.28
+  }
+ ],
+ "words": 166
+}

@@ -1,0 +1,16 @@
+{
+ "style": "3d",
+ "fps": 30,
+ "shots": [
+  { "id": "test-house", "title": "Casas y paneles que caen", "duration": 3, "snap": [0.6, 2.6] },
+  { "id": "test-hero", "title": "Tú: quieto, señala, festeja, susto", "duration": 4.8, "snap": [0.8, 2.0, 3.2, 4.4] },
+  { "id": "test-neighbor", "title": "Vecino: quieto, risa, susto", "duration": 3.6, "snap": [0.8, 2.0, 3.2] },
+  { "id": "test-winter", "title": "Invierno, nieve y calor", "duration": 3.4, "snap": [1.2, 2.5, 3.2] },
+  { "id": "test-slide", "title": "Resbala y cae sobre el auto", "duration": 3.2, "snap": [1.0, 1.95, 2.2, 3.0] },
+  { "id": "test-guards", "title": "Frenos de nieve", "duration": 3.0, "snap": [0.4, 2.6] },
+  { "id": "test-cut", "title": "Corte del techo", "duration": 3.0, "snap": [0.2, 1.3, 2.7] },
+  { "id": "test-rink", "title": "Pista de hielo", "duration": 2.0, "snap": [1.0] },
+  { "id": "test-truck", "title": "Camión de nieve", "duration": 3.0, "snap": [1.0, 2.7] },
+  { "id": "test-night", "title": "Noche en casa del vecino", "duration": 2.0, "snap": [1.5] }
+ ]
+}
