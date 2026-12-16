@@ -36,6 +36,12 @@ Las 5 ideas de la plantilla de animales ya están quemadas en español (12–38 
     según el usuario. Buena señal: seguir con la serie y publicar seguido.
     A las 5 h 49 min: 4,6 mil vistas, 1.º de los últimos 10 vídeos del canal, **91,4 % de reproducción promedio**,
     49 «me gusta». El formato engancha: vídeos de ~25 s con remate final funcionan.
+  - 16-dic-2026 (capturas de YouTube Studio): canal 51,7 mil vistas, 268 h. Abuela 16,1 mil (3 días, 93,0 %, 110 «me gusta»);
+    pingüinos 7,6 mil (1 día 19 h, 72,3 %, 60); gorila 6,7 mil (19 h, **107,2 %**, 46; ya 2.º de 10).
+    Lecciones: 1) el gancho debe ser el personaje sorprendente haciendo algo imposible en el primer segundo (abuela con
+    500 dominadas, gorila en el garaje); el de los pingüinos abría con alguien durmiendo y metía «Soy Leo, te lo explico»
+    (relleno): es el que más gente pierde. 2) **el final que vuelve al primer plano hace bucle** (gorila: empieza y acaba
+    en el garaje → más del 100 %): cerrar siempre en el plano del principio. 3) 20–25 s, sin presentaciones largas.
 - **Estilo fijo (pedido del usuario, 11-dic-2026): la plantilla «Shorts 3D de Animales» con nuestro parche**, como el vídeo
   `videos/gallinas-protegidas/` (casita 3D con contorno, animales que hacen lo que dice la voz, rótulos «Eso es…», insignias
   ✓/✗, subtítulos karaoke). Todos los vídeos nuevos se hacen con ella; si el tema necesita algo que no hay (un animal, un
