@@ -1,0 +1,468 @@
+{
+ "name": "Leo",
+ "shirt": "#ffb020",
+ "count": 24,
+ "reps": 500,
+ "years": 1,
+ "duration": 23.4,
+ "captionColor": "#ffeb44",
+ "shots": [
+  {
+   "at": 0,
+   "scene": "clouds"
+  },
+  {
+   "at": 3.15,
+   "scene": "pitch",
+   "id": 5,
+   "food": "burger"
+  },
+  {
+   "at": 4.4,
+   "scene": "aerial"
+  },
+  {
+   "at": 7.7,
+   "scene": "pitch",
+   "id": 0,
+   "food": "carrot"
+  },
+  {
+   "at": 8.7,
+   "scene": "pet",
+   "pet": "frog"
+  },
+  {
+   "at": 9.5,
+   "scene": "pitch",
+   "id": 1,
+   "food": "apple"
+  },
+  {
+   "at": 10.2,
+   "scene": "flight",
+   "kind": "river",
+   "food": "apple"
+  },
+  {
+   "at": 11.3,
+   "scene": "pet",
+   "pet": "fox"
+  },
+  {
+   "at": 12.0,
+   "scene": "pitch",
+   "id": 4,
+   "food": "steak"
+  },
+  {
+   "at": 12.75,
+   "scene": "flight",
+   "food": "steak"
+  },
+  {
+   "at": 13.9,
+   "scene": "pet",
+   "pet": "lion"
+  },
+  {
+   "at": 14.65,
+   "scene": "training"
+  },
+  {
+   "at": 16.35,
+   "scene": "gym",
+   "id": 2
+  },
+  {
+   "at": 17.15,
+   "scene": "gym",
+   "id": 3
+  },
+  {
+   "at": 18.0,
+   "scene": "gym",
+   "id": 5
+  },
+  {
+   "at": 19.9,
+   "scene": "clouds"
+  }
+ ],
+ "lines": [
+  [
+   0,
+   "En este pueblo, una hamburguesa lleva tres días volando."
+  ],
+  [
+   3.24,
+   "La lanzó la abuela."
+  ],
+  [
+   4.5,
+   "Aquí, cuanto más lejos lanzas, mejor mascota te toca."
+  ],
+  [
+   7.8,
+   "Una zanahoria, una rana."
+  ],
+  [
+   9.56,
+   "Una manzana por encima del río, un zorro."
+  ],
+  [
+   12.08,
+   "Un filete por encima de la montaña, un león."
+  ],
+  [
+   14.72,
+   "Por eso todo el pueblo entrena: los niños, la maestra… y la abuela."
+  ],
+  [
+   18.88,
+   "Y ahora todos miran al cielo, esperando a ver qué le toca."
+  ]
+ ],
+ "words": [
+  [
+   0.0,
+   0.32,
+   "en"
+  ],
+  [
+   0.32,
+   0.5,
+   "este"
+  ],
+  [
+   0.5,
+   0.82,
+   "pueblo"
+  ],
+  [
+   0.82,
+   1.16,
+   "una"
+  ],
+  [
+   1.16,
+   1.74,
+   "hamburguesa"
+  ],
+  [
+   1.74,
+   1.9,
+   "lleva"
+  ],
+  [
+   1.9,
+   2.2,
+   "tres"
+  ],
+  [
+   2.2,
+   2.44,
+   "días"
+  ],
+  [
+   2.44,
+   3.0,
+   "volando"
+  ],
+  [
+   3.24,
+   3.32,
+   "la"
+  ],
+  [
+   3.32,
+   3.7,
+   "lanzó"
+  ],
+  [
+   3.7,
+   3.8,
+   "la"
+  ],
+  [
+   3.8,
+   4.22,
+   "abuela"
+  ],
+  [
+   4.5,
+   4.74,
+   "aquí"
+  ],
+  [
+   4.96,
+   5.14,
+   "cuanto"
+  ],
+  [
+   5.14,
+   5.42,
+   "más"
+  ],
+  [
+   5.42,
+   5.72,
+   "lejos"
+  ],
+  [
+   5.72,
+   6.22,
+   "lanzas"
+  ],
+  [
+   6.34,
+   6.58,
+   "mejor"
+  ],
+  [
+   6.58,
+   7.1,
+   "mascota"
+  ],
+  [
+   7.1,
+   7.26,
+   "te"
+  ],
+  [
+   7.26,
+   7.54,
+   "toca"
+  ],
+  [
+   7.8,
+   7.96,
+   "una"
+  ],
+  [
+   7.96,
+   8.52,
+   "zanahoria"
+  ],
+  [
+   8.8,
+   8.92,
+   "una"
+  ],
+  [
+   8.92,
+   9.32,
+   "rana"
+  ],
+  [
+   9.56,
+   9.68,
+   "una"
+  ],
+  [
+   9.68,
+   10.12,
+   "manzana"
+  ],
+  [
+   10.12,
+   10.28,
+   "por"
+  ],
+  [
+   10.28,
+   10.54,
+   "encima"
+  ],
+  [
+   10.54,
+   10.78,
+   "del"
+  ],
+  [
+   10.78,
+   11.1,
+   "río"
+  ],
+  [
+   11.38,
+   11.5,
+   "un"
+  ],
+  [
+   11.5,
+   11.92,
+   "zorro"
+  ],
+  [
+   12.08,
+   12.2,
+   "un"
+  ],
+  [
+   12.2,
+   12.54,
+   "filete"
+  ],
+  [
+   12.54,
+   12.74,
+   "por"
+  ],
+  [
+   12.74,
+   12.98,
+   "encima"
+  ],
+  [
+   12.98,
+   13.16,
+   "de"
+  ],
+  [
+   13.16,
+   13.26,
+   "la"
+  ],
+  [
+   13.26,
+   13.78,
+   "montaña"
+  ],
+  [
+   13.98,
+   14.12,
+   "un"
+  ],
+  [
+   14.12,
+   14.48,
+   "león"
+  ],
+  [
+   14.72,
+   14.88,
+   "por"
+  ],
+  [
+   14.88,
+   15.06,
+   "eso"
+  ],
+  [
+   15.06,
+   15.3,
+   "todo"
+  ],
+  [
+   15.3,
+   15.48,
+   "el"
+  ],
+  [
+   15.48,
+   15.66,
+   "pueblo"
+  ],
+  [
+   15.66,
+   16.22,
+   "entrena"
+  ],
+  [
+   16.4,
+   16.54,
+   "los"
+  ],
+  [
+   16.54,
+   16.84,
+   "niños"
+  ],
+  [
+   17.22,
+   17.3,
+   "la"
+  ],
+  [
+   17.3,
+   17.78,
+   "maestra"
+  ],
+  [
+   17.78,
+   18.1,
+   "y"
+  ],
+  [
+   18.1,
+   18.22,
+   "la"
+  ],
+  [
+   18.22,
+   18.62,
+   "abuela"
+  ],
+  [
+   18.88,
+   18.98,
+   "y"
+  ],
+  [
+   18.98,
+   19.2,
+   "ahora"
+  ],
+  [
+   19.2,
+   19.46,
+   "todos"
+  ],
+  [
+   19.46,
+   19.92,
+   "miran"
+  ],
+  [
+   19.92,
+   20.04,
+   "al"
+  ],
+  [
+   20.04,
+   20.36,
+   "cielo"
+  ],
+  [
+   20.56,
+   20.94,
+   "esperando"
+  ],
+  [
+   20.94,
+   21.14,
+   "a"
+  ],
+  [
+   21.14,
+   21.28,
+   "ver"
+  ],
+  [
+   21.28,
+   21.44,
+   "qué"
+  ],
+  [
+   21.44,
+   21.56,
+   "le"
+  ],
+  [
+   21.56,
+   21.82,
+   "toca"
+  ]
+ ]
+}
