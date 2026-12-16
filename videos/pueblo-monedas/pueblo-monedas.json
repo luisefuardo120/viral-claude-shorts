@@ -1,0 +1,373 @@
+{
+ "name": "Leo",
+ "shirt": "#ffb020",
+ "count": 24,
+ "reps": 500,
+ "years": 1,
+ "duration": 21.0,
+ "captionColor": "#ffeb44",
+ "shots": [
+  {
+   "at": 0,
+   "scene": "rain"
+  },
+  {
+   "at": 3.4,
+   "scene": "pitch",
+   "id": 0,
+   "food": "apple"
+  },
+  {
+   "at": 4.7,
+   "scene": "flight",
+   "kind": "river",
+   "food": "apple"
+  },
+  {
+   "at": 6.4,
+   "scene": "pitch",
+   "id": 0,
+   "food": "carrot"
+  },
+  {
+   "at": 7.3,
+   "scene": "shrug"
+  },
+  {
+   "at": 8.46,
+   "scene": "flight",
+   "kind": "river",
+   "food": "banana"
+  },
+  {
+   "at": 9.48,
+   "scene": "coins"
+  },
+  {
+   "at": 10.64,
+   "scene": "flight",
+   "food": "steak"
+  },
+  {
+   "at": 12.1,
+   "scene": "garage",
+   "coins": true
+  },
+  {
+   "at": 13.4,
+   "scene": "training"
+  },
+  {
+   "at": 14.46,
+   "scene": "gym",
+   "id": 0
+  },
+  {
+   "at": 16.54,
+   "scene": "pitch",
+   "id": 0,
+   "food": "steak"
+  },
+  {
+   "at": 17.36,
+   "scene": "flight",
+   "food": "steak"
+  },
+  {
+   "at": 17.98,
+   "scene": "rain"
+  }
+ ],
+ "lines": [
+  [
+   0.0,
+   "En este pueblo, a un niño le llueven monedas del cielo."
+  ],
+  [
+   3.42,
+   "Aquí, cada metro que lanzas vale una moneda."
+  ],
+  [
+   6.42,
+   "Tres metros, tres monedas."
+  ],
+  [
+   8.46,
+   "Treinta metros, una bolsa llena."
+  ],
+  [
+   10.64,
+   "Trescientos metros… un garaje entero."
+  ],
+  [
+   13.4,
+   "Por eso Leo entrena todos los días, aunque llueva."
+  ],
+  [
+   16.54,
+   "Y hoy lanzó tan lejos, que las monedas siguen cayendo."
+  ]
+ ],
+ "words": [
+  [
+   0.0,
+   0.32,
+   "en"
+  ],
+  [
+   0.32,
+   0.5,
+   "este"
+  ],
+  [
+   0.5,
+   0.88,
+   "pueblo"
+  ],
+  [
+   1.22,
+   1.32,
+   "a"
+  ],
+  [
+   1.32,
+   1.44,
+   "un"
+  ],
+  [
+   1.44,
+   1.66,
+   "niño"
+  ],
+  [
+   1.66,
+   1.82,
+   "le"
+  ],
+  [
+   1.82,
+   2.16,
+   "llueven"
+  ],
+  [
+   2.16,
+   2.6,
+   "monedas"
+  ],
+  [
+   2.6,
+   2.72,
+   "del"
+  ],
+  [
+   2.72,
+   3.08,
+   "cielo"
+  ],
+  [
+   3.42,
+   3.68,
+   "aquí"
+  ],
+  [
+   4.04,
+   4.26,
+   "cada"
+  ],
+  [
+   4.26,
+   4.56,
+   "metro"
+  ],
+  [
+   4.56,
+   4.72,
+   "que"
+  ],
+  [
+   4.72,
+   5.1,
+   "lanzas"
+  ],
+  [
+   5.1,
+   5.34,
+   "vale"
+  ],
+  [
+   5.34,
+   5.58,
+   "una"
+  ],
+  [
+   5.58,
+   6.02,
+   "moneda"
+  ],
+  [
+   6.42,
+   6.6,
+   "tres"
+  ],
+  [
+   6.6,
+   6.94,
+   "metros"
+  ],
+  [
+   7.3,
+   7.46,
+   "tres"
+  ],
+  [
+   7.46,
+   8.1,
+   "monedas"
+  ],
+  [
+   8.46,
+   8.7,
+   "30"
+  ],
+  [
+   8.7,
+   9.12,
+   "metros"
+  ],
+  [
+   9.48,
+   9.62,
+   "una"
+  ],
+  [
+   9.62,
+   9.98,
+   "bolsa"
+  ],
+  [
+   9.98,
+   10.32,
+   "llena"
+  ],
+  [
+   10.64,
+   10.92,
+   "300"
+  ],
+  [
+   10.92,
+   11.54,
+   "metros"
+  ],
+  [
+   12.1,
+   12.24,
+   "un"
+  ],
+  [
+   12.24,
+   12.62,
+   "garaje"
+  ],
+  [
+   12.62,
+   13.06,
+   "entero"
+  ],
+  [
+   13.4,
+   13.58,
+   "por"
+  ],
+  [
+   13.58,
+   13.76,
+   "eso"
+  ],
+  [
+   13.76,
+   14.0,
+   "leo"
+  ],
+  [
+   14.0,
+   14.46,
+   "entrena"
+  ],
+  [
+   14.46,
+   14.7,
+   "todos"
+  ],
+  [
+   14.7,
+   14.98,
+   "los"
+  ],
+  [
+   14.98,
+   15.26,
+   "días"
+  ],
+  [
+   15.58,
+   15.78,
+   "aunque"
+  ],
+  [
+   15.78,
+   16.24,
+   "llueva"
+  ],
+  [
+   16.54,
+   16.74,
+   "y"
+  ],
+  [
+   16.74,
+   16.86,
+   "hoy"
+  ],
+  [
+   16.86,
+   17.24,
+   "lanzó"
+  ],
+  [
+   17.24,
+   17.36,
+   "tan"
+  ],
+  [
+   17.36,
+   17.74,
+   "lejos"
+  ],
+  [
+   17.98,
+   18.08,
+   "que"
+  ],
+  [
+   18.08,
+   18.24,
+   "las"
+  ],
+  [
+   18.24,
+   18.68,
+   "monedas"
+  ],
+  [
+   18.68,
+   18.98,
+   "siguen"
+  ],
+  [
+   18.98,
+   19.44,
+   "cayendo"
+  ]
+ ]
+}

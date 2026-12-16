@@ -1,0 +1,47 @@
+--- town.js.bak	2026-12-16 17:10:57.744341696 +0000
++++ town.js	2026-12-16 17:10:57.757754141 +0000
+@@ -623,6 +623,24 @@
+       B(0x78eaff, rnd() * 20 - 10 + 0.406 * sin(i + t * 5), 0.13, -6 + rnd() * 4, rnd() + 0.27, 0.015, 0.069);
+   }
+ }
++function heap(cx, cz, r, h, n) {
++  for (let i = 0; i < n; i++) {
++    const u = (i * 0.618) % 1, a = i * 2.39996, k = sqrt((i + 0.5) / n);
++    const rr = r * k * (0.55 + 0.45 * u), y = h * (1 - k) * (0.8 + 0.2 * u);
++    coin(cx + rr * sin(a), y + 0.12, cz + rr * cos(a), 0.5, a * 3 + u);
++  }
++}
++function rain() {
++  suburb();
++  group(0, 0.031, 0, 0, 1, () => person(0, { amazed: p > 0.1 }));
++  for (let i = 0; i < 44; i++) {
++    const x = sin(i * 12.9898) * 3.2, z = cos(i * 78.233) * 1.8 - 0.3;
++    const sp = 2.6 + (i % 5) * 0.35, y = 9 - ((s * sp + i * 0.71) % 9);
++    if (y > 0.25) coin(x, y, z, 0.42, t * 6 + i);
++  }
++  heap(0, 0.4, 2.4, 0.9 * min(1, 0.35 + p), 60);
++  view(0.2 - 0.4 * p, 1.9, 7.6 - 1.0 * p, 0, 2.2, 0, 52, 0.03 * sin(s * 5));
++}
+ function garage() {
+   world();
+   B(0xc4d0e5, 0, 0.006, 0, 32, 0.029, 16);
+@@ -646,7 +664,8 @@
+   }
+   B(red, -3, 0.6, -1, 2.54, 1.24, 1.441);
+   for (let j = 0; j < 3; j++) B(white, -3, 0.317 + j * 0.348, -0.249, 1.53, 0.075, 0.086);
+-  group(0, 0.026, 0.35, 0, 1, () => pet('gorilla'));
++  if (shot.coins) heap(0, 0.6, 3.6, 3.2, 170);
++  else group(0, 0.026, 0.35, 0, 1, () => pet('gorilla'));
+   group(-4, 0.034, 4, 0.61, 1, () => person(2, { amazed: true }));
+   view(0.435, 1.104 + ease(p) * 2, 4.84 + ease(p) * 12, 0, 1.991, 0);
+ }
+@@ -774,6 +793,9 @@
+     case 'pet':
+       reveal(shot.pet);
+       break;
++    case 'rain':
++      rain();
++      break;
+     case 'garage':
+       garage();
+       break;
