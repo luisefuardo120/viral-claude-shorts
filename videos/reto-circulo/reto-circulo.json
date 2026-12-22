@@ -1,0 +1,557 @@
+{
+ "name": "Leo",
+ "shirt": "#ffb020",
+ "count": 24,
+ "reps": 500,
+ "years": 1,
+ "duration": 23.0,
+ "captionColor": "#ffeb44",
+ "arena": {
+  "shrink": [
+   7.4,
+   16.0
+  ],
+  "r0": 4.3,
+  "r1": 1.75,
+  "players": [
+   {
+    "k": "frog",
+    "out": 9.6
+   },
+   {
+    "k": "lion",
+    "roar": [
+     17.1,
+     18.2
+    ]
+   },
+   {
+    "k": "fox",
+    "out": 13.75
+   },
+   {
+    "k": "gorilla",
+    "out": 13.55
+   },
+   {
+    "k": "p5",
+    "winner": true
+   },
+   {
+    "k": "penguin",
+    "out": 11.2,
+    "mode": "slide"
+   }
+  ],
+  "win": 19.42,
+  "winLabel": "¡GANA!",
+  "left": "QUEDAN "
+ },
+ "shots": [
+  {
+   "at": 0,
+   "scene": "arena",
+   "reset": true
+  },
+  {
+   "at": 3.5,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 0
+  },
+  {
+   "at": 4.1,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 5
+  },
+  {
+   "at": 4.8,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 2
+  },
+  {
+   "at": 5.3,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 3
+  },
+  {
+   "at": 5.9,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 1
+  },
+  {
+   "at": 6.7,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 4
+  },
+  {
+   "at": 7.4,
+   "scene": "arena"
+  },
+  {
+   "at": 9.1,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 0
+  },
+  {
+   "at": 10.9,
+   "scene": "arena"
+  },
+  {
+   "at": 12.35,
+   "scene": "arena",
+   "cam": "duo",
+   "pair": [
+    2,
+    3
+   ]
+  },
+  {
+   "at": 14.3,
+   "scene": "arena"
+  },
+  {
+   "at": 15.2,
+   "scene": "arena",
+   "cam": "duo",
+   "pair": [
+    1,
+    4
+   ]
+  },
+  {
+   "at": 16.95,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 1,
+   "shake": true
+  },
+  {
+   "at": 18.2,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 4
+  },
+  {
+   "at": 19.4,
+   "scene": "arena",
+   "cam": "close",
+   "focus": 4
+  },
+  {
+   "at": 20.25,
+   "scene": "arena",
+   "reset": true
+  }
+ ],
+ "lines": [
+  [
+   0.0,
+   "¡El último en quedarse en el círculo gana!"
+  ],
+  [
+   2.34,
+   "Entra todo el pueblo: la rana, el pingüino, el zorro, el gorila, el león… y la abuela."
+  ],
+  [
+   7.42,
+   "El círculo empieza a encogerse."
+  ],
+  [
+   9.12,
+   "La rana salta… y se cae."
+  ],
+  [
+   11.06,
+   "El pingüino resbala."
+  ],
+  [
+   12.38,
+   "El zorro empuja al gorila, y caen los dos."
+  ],
+  [
+   15.18,
+   "Solo quedan el león y la abuela."
+  ],
+  [
+   16.96,
+   "El león ruge… y la abuela ni se mueve."
+  ],
+  [
+   19.42,
+   "¡Gana la abuela!"
+  ],
+  [
+   20.28,
+   "¿Quién entra en el próximo?"
+  ]
+ ],
+ "words": [
+  [
+   0.0,
+   0.36,
+   "el"
+  ],
+  [
+   0.36,
+   0.62,
+   "último"
+  ],
+  [
+   0.62,
+   0.82,
+   "en"
+  ],
+  [
+   0.82,
+   1.18,
+   "quedarse"
+  ],
+  [
+   1.18,
+   1.3,
+   "en"
+  ],
+  [
+   1.3,
+   1.4,
+   "el"
+  ],
+  [
+   1.4,
+   1.8,
+   "círculo"
+  ],
+  [
+   1.8,
+   2.18,
+   "gana"
+  ],
+  [
+   2.34,
+   2.64,
+   "entra"
+  ],
+  [
+   2.64,
+   2.88,
+   "todo"
+  ],
+  [
+   2.88,
+   3.04,
+   "el"
+  ],
+  [
+   3.04,
+   3.32,
+   "pueblo"
+  ],
+  [
+   3.54,
+   3.66,
+   "la"
+  ],
+  [
+   3.66,
+   4.0,
+   "rana"
+  ],
+  [
+   4.14,
+   4.16,
+   "el"
+  ],
+  [
+   4.16,
+   4.7,
+   "pingüino"
+  ],
+  [
+   4.82,
+   4.88,
+   "el"
+  ],
+  [
+   4.88,
+   5.26,
+   "zorro"
+  ],
+  [
+   5.32,
+   5.38,
+   "el"
+  ],
+  [
+   5.38,
+   5.82,
+   "gorila"
+  ],
+  [
+   5.92,
+   5.98,
+   "el"
+  ],
+  [
+   5.98,
+   6.36,
+   "león"
+  ],
+  [
+   6.36,
+   6.72,
+   "y"
+  ],
+  [
+   6.72,
+   6.84,
+   "la"
+  ],
+  [
+   6.84,
+   7.2,
+   "abuela"
+  ],
+  [
+   7.42,
+   7.54,
+   "el"
+  ],
+  [
+   7.54,
+   7.9,
+   "círculo"
+  ],
+  [
+   7.9,
+   8.2,
+   "empieza"
+  ],
+  [
+   8.2,
+   8.38,
+   "a"
+  ],
+  [
+   8.38,
+   8.94,
+   "encogerse"
+  ],
+  [
+   9.12,
+   9.26,
+   "la"
+  ],
+  [
+   9.26,
+   9.52,
+   "rana"
+  ],
+  [
+   9.52,
+   10.02,
+   "salta"
+  ],
+  [
+   10.02,
+   10.44,
+   "y"
+  ],
+  [
+   10.44,
+   10.58,
+   "se"
+  ],
+  [
+   10.58,
+   11.0,
+   "cae"
+  ],
+  [
+   11.06,
+   11.2,
+   "el"
+  ],
+  [
+   11.2,
+   11.64,
+   "pingüino"
+  ],
+  [
+   11.64,
+   12.22,
+   "resbala"
+  ],
+  [
+   12.38,
+   12.48,
+   "el"
+  ],
+  [
+   12.48,
+   12.82,
+   "zorro"
+  ],
+  [
+   12.82,
+   13.18,
+   "empuja"
+  ],
+  [
+   13.18,
+   13.3,
+   "al"
+  ],
+  [
+   13.3,
+   13.74,
+   "gorila"
+  ],
+  [
+   13.74,
+   14.18,
+   "y"
+  ],
+  [
+   14.18,
+   14.52,
+   "caen"
+  ],
+  [
+   14.52,
+   14.66,
+   "los"
+  ],
+  [
+   14.66,
+   14.9,
+   "dos"
+  ],
+  [
+   15.18,
+   15.44,
+   "solo"
+  ],
+  [
+   15.44,
+   15.76,
+   "quedan"
+  ],
+  [
+   15.76,
+   15.86,
+   "el"
+  ],
+  [
+   15.86,
+   16.2,
+   "león"
+  ],
+  [
+   16.2,
+   16.3,
+   "y"
+  ],
+  [
+   16.3,
+   16.42,
+   "la"
+  ],
+  [
+   16.42,
+   16.76,
+   "abuela"
+  ],
+  [
+   16.96,
+   17.08,
+   "el"
+  ],
+  [
+   17.08,
+   17.34,
+   "león"
+  ],
+  [
+   17.34,
+   17.72,
+   "ruge"
+  ],
+  [
+   17.72,
+   18.14,
+   "y"
+  ],
+  [
+   18.14,
+   18.26,
+   "la"
+  ],
+  [
+   18.26,
+   18.58,
+   "abuela"
+  ],
+  [
+   18.58,
+   18.74,
+   "ni"
+  ],
+  [
+   18.74,
+   18.88,
+   "se"
+  ],
+  [
+   18.88,
+   19.24,
+   "mueve"
+  ],
+  [
+   19.42,
+   19.62,
+   "gana"
+  ],
+  [
+   19.62,
+   19.74,
+   "la"
+  ],
+  [
+   19.74,
+   20.12,
+   "abuela"
+  ],
+  [
+   20.28,
+   20.52,
+   "quién"
+  ],
+  [
+   20.52,
+   20.72,
+   "entra"
+  ],
+  [
+   20.72,
+   20.86,
+   "en"
+  ],
+  [
+   20.86,
+   20.94,
+   "el"
+  ],
+  [
+   20.94,
+   21.18,
+   "próximo"
+  ]
+ ]
+}

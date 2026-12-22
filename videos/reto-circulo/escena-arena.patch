@@ -1,0 +1,99 @@
+--- town.js.bak2	2026-12-22 02:59:26.256039657 +0000
++++ town.js	2026-12-22 02:59:40.706855226 +0000
+@@ -641,6 +641,86 @@
+   heap(0, 0.4, 2.4, 0.9 * min(1, 0.35 + p), 60);
+   view(0.2 - 0.4 * p, 1.9, 7.6 - 1.0 * p, 0, 2.2, 0, 52, 0.03 * sin(s * 5));
+ }
++function arenaState(ct) {
++  const A = plan.arena, n = A.players.length,
++    k = ease((ct - A.shrink[0]) / (A.shrink[1] - A.shrink[0])),
++    R = mix(A.r0, A.r1, k), top = 0.7;
++  return A.players.map((pl, i) => {
++    const a = (i / n) * tau + 0.35, d0 = min(2.7, R - 0.75);
++    let r = d0, y = top, rx = 0, hide = false, splash = -1;
++    const u = pl.out === undefined ? -1 : (ct - pl.out) / 1.0;
++    if (u > 0) {
++      if (pl.mode === 'slide') {
++        r = d0 + 3.4 * u * u;
++        rx = -min(1.4, u * 2.2);
++        y = top - (r > R ? 7 * (r - R) ** 2 : 0) + 0.2;
++      } else {
++        r = d0 + 3.3 * u;
++        y = top + 6 * u * (0.85 - u);
++        rx = u * 5;
++      }
++      if (y < 0) { hide = true; splash = u; }
++    }
++    const x = sin(a) * r, z = cos(a) * r;
++    return { pl, a, x, z, y, rx, hide, splash, sx: sin(a) * (R + 0.2), sz: cos(a) * (R + 0.2), d0, R };
++  });
++}
++function arena() {
++  const ct = shot.reset ? s : t, A = plan.arena;
++  world();
++  B(0x149fe8, 0, 0.12, 0, 60, 0.1, 60);
++  for (let i = 0; i < 90; i++) {
++    const x = sin(i * 12.99) * 14, z = cos(i * 7.31) * 14;
++    B(0x78eaff, x + 0.4 * sin(t * 2 + i), 0.18, z, 0.5 + (i % 3) * 0.3, 0.012, 0.06);
++  }
++  const st = arenaState(ct), R = st[0].R;
++  D(0x8a5a3c, 0, 0.3, 0, R * 2, 0.6, R * 2);
++  D(red, 0, 0.62, 0, R * 2, 0.06, R * 2);
++  D(lemon, 0, 0.655, 0, R * 2 - 0.35, 0.03, R * 2 - 0.35);
++  D(0xffec83, 0, 0.675, 0, R * 1.1, 0.02, R * 1.1);
++  let alive = 0;
++  for (const e of st) {
++    const { pl } = e;
++    if (pl.out === undefined || ct < pl.out) alive++;
++    if (e.splash > 0 && e.splash < 1.6) {
++      const f = (e.splash - 0.0) / 1.6;
++      for (let j = 0; j < 9; j++) {
++        const b = j * 0.7, sz = (1 - f) * 0.7;
++        F(white, e.x + sin(b) * f * 1.6, 0.25 + 1.6 * f * (1 - f) * (1 + (j % 3) * 0.3), e.z + cos(b) * f * 1.6, sz, sz, sz);
++      }
++    }
++    if (e.hide) continue;
++    const yaw = Math.atan2(e.x, e.z);
++    let size = pl.k === 'gorilla' || pl.k === 'lion' ? 0.62 : 0.7;
++    if (pl.roar && ct > pl.roar[0] && ct < pl.roar[1]) size *= 1 + 0.12 * abs(sin((ct - pl.roar[0]) * 9));
++    const win = A.win !== undefined && ct > A.win && pl.winner;
++    group(e.x, e.y + (win ? 0.35 * abs(sin(ct * 7)) : 0), e.z, yaw, size, () => {
++      if (pl.k.startsWith('p')) person(+pl.k.slice(1), { wave: win, amazed: pl.out !== undefined && ct > pl.out });
++      else pet(pl.k, 0.1, A.players.indexOf(pl));
++    }, e.rx);
++    if (win) {
++      label(A.winLabel || 'GANA', e.x, e.y + 2.1, e.z, 0.09);
++      for (let j = 0; j < 14; j++) {
++        const f = ((ct - A.win) * 0.7 + j * 0.13) % 1, b = j * 2.4;
++        B(shirts[j % 6], e.x + sin(b) * 1.5 * f, 3.2 - 3 * f, e.z + cos(b) * 1.5 * f, 0.14, 0.14, 0.02, f * 9, b, f * 7);
++      }
++    }
++  }
++  if (!shot.cam || shot.cam === 'wide') label((A.left || 'QUEDAN ') + alive, 0, 3.9, 0, 0.085);
++  const c = shot.cam || 'wide';
++  if (c === 'wide') {
++    const g = 0.5 + 0.06 * t;
++    view(sin(g) * (11.5 - p), 7.2 - p * 0.6, cos(g) * (11.5 - p), 0, 0.9, 0, 50);
++  } else if (c === 'duo') {
++    const [a, b] = shot.pair.map((i) => st[i]);
++    const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1;
++    view(mx - (dz / L) * (6.2 - p), 2.2, mz + (dx / L) * (6.2 - p), mx, 1.1, mz, 48, shot.shake ? 0.03 * sin(t * 40) : 0);
++  } else {
++    const e = st[shot.focus], ox = sin(e.a), oz = cos(e.a), dd = 3.6 - 0.5 * p;
++    view(e.x * 0.2 + ox * dd, 1.75, e.z * 0.2 + oz * dd + 0.0, e.x, Math.max(1.0, e.y + 0.6), e.z, 46,
++      shot.shake ? 0.035 * sin(t * 45) : 0);
++  }
++}
+ function garage() {
+   world();
+   B(0xc4d0e5, 0, 0.006, 0, 32, 0.029, 16);
+@@ -793,6 +873,9 @@
+     case 'pet':
+       reveal(shot.pet);
+       break;
++    case 'arena':
++      arena();
++      break;
+     case 'rain':
+       rain();
+       break;
