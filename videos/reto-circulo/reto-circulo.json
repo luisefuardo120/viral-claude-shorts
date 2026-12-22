@@ -97,7 +97,10 @@
    "at": 9.1,
    "scene": "arena",
    "cam": "close",
-   "focus": 0
+   "focus": 0,
+   "side": 1.3,
+   "dist": 6.5,
+   "follow": true
   },
   {
    "at": 10.9,

@@ -1,6 +1,6 @@
 --- town.js.bak2	2026-12-22 02:59:26.256039657 +0000
-+++ town.js	2026-12-22 02:59:40.706855226 +0000
-@@ -641,6 +641,86 @@
++++ town.js	2026-12-22 03:02:26.719705694 +0000
+@@ -641,6 +641,89 @@
    heap(0, 0.4, 2.4, 0.9 * min(1, 0.35 + p), 60);
    view(0.2 - 0.4 * p, 1.9, 7.6 - 1.0 * p, 0, 2.2, 0, 52, 0.03 * sin(s * 5));
  }
@@ -58,11 +58,11 @@
 +    if (pl.roar && ct > pl.roar[0] && ct < pl.roar[1]) size *= 1 + 0.12 * abs(sin((ct - pl.roar[0]) * 9));
 +    const win = A.win !== undefined && ct > A.win && pl.winner;
 +    group(e.x, e.y + (win ? 0.35 * abs(sin(ct * 7)) : 0), e.z, yaw, size, () => {
-+      if (pl.k.startsWith('p')) person(+pl.k.slice(1), { wave: win, amazed: pl.out !== undefined && ct > pl.out });
++      if (/^p\d$/.test(pl.k)) person(+pl.k.slice(1), { wave: win, amazed: pl.out !== undefined && ct > pl.out });
 +      else pet(pl.k, 0.1, A.players.indexOf(pl));
 +    }, e.rx);
 +    if (win) {
-+      label(A.winLabel || 'GANA', e.x, e.y + 2.1, e.z, 0.09);
++      label(A.winLabel || 'GANA', e.x, e.y + 2.75, e.z, 0.09);
 +      for (let j = 0; j < 14; j++) {
 +        const f = ((ct - A.win) * 0.7 + j * 0.13) % 1, b = j * 2.4;
 +        B(shirts[j % 6], e.x + sin(b) * 1.5 * f, 3.2 - 3 * f, e.z + cos(b) * 1.5 * f, 0.14, 0.14, 0.02, f * 9, b, f * 7);
@@ -79,15 +79,18 @@
 +    const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1;
 +    view(mx - (dz / L) * (6.2 - p), 2.2, mz + (dx / L) * (6.2 - p), mx, 1.1, mz, 48, shot.shake ? 0.03 * sin(t * 40) : 0);
 +  } else {
-+    const e = st[shot.focus], ox = sin(e.a), oz = cos(e.a), dd = 3.6 - 0.5 * p;
-+    view(e.x * 0.2 + ox * dd, 1.75, e.z * 0.2 + oz * dd + 0.0, e.x, Math.max(1.0, e.y + 0.6), e.z, 46,
++    const e = st[shot.focus], aa = e.a + (shot.side || 0), ox = sin(aa), oz = cos(aa);
++    const human = /^p\d$/.test(e.pl.k), big = e.pl.k === 'lion' || e.pl.k === 'gorilla';
++    const dd = (shot.dist || (human ? 4.4 : big ? 3.9 : 3.4)) - 0.4 * p, hy = human ? 1.4 : big ? 0.8 : 0.55;
++    const bx = shot.follow ? e.x : sin(e.a) * e.d0, bz = shot.follow ? e.z : cos(e.a) * e.d0, by = shot.follow ? e.y : 0.7;
++    view(bx + ox * dd, by + hy + 0.3, bz + oz * dd, bx, by + hy, bz, 46,
 +      shot.shake ? 0.035 * sin(t * 45) : 0);
 +  }
 +}
  function garage() {
    world();
    B(0xc4d0e5, 0, 0.006, 0, 32, 0.029, 16);
-@@ -793,6 +873,9 @@
+@@ -793,6 +876,9 @@
      case 'pet':
        reveal(shot.pet);
        break;
