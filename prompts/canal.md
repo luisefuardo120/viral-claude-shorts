@@ -196,3 +196,23 @@ inglés del último mes; el hueco en español se comprobó con búsquedas de Sho
 - (11-dic) Mirado el estilo del short del dron de @nuncacuestionaste (3D con tinta + fondo pintado, la familia de
   mromidev/claude-animated-shorts y del «2.5d_cartoon» del repo original): el usuario prefiere seguir con el de las gallinas.
 - Hashtags SIEMPRE separados por comas: `#gatos, #gato, #mascotas, #cuidadoanimal, #shorts`.
+
+## Fórmula de retención (MrBeast, del vídeo «How MrBeast Solved YouTube» de Aprilynne Alter) aplicada a nuestros Shorts
+MrBeast apunta a un 70 % de retención. En un vídeo largo sus tiempos son 5 s / 20 s / ciclos de 2-4 min; en un Short de 20-60 s
+los dividimos por ~4. Comprobar cada punto en el storyboard antes de montar:
+1. **Primer segundo = título + miniatura.** La primera frase dice el título casi palabra por palabra y el primer fotograma
+   enseña lo mismo que la miniatura (el animal grande + el objeto del problema). Así quien hizo clic sabe que está en el sitio.
+2. **Gancho completo en ≤ 5 s:** contexto (qué pasa), lo que está en juego (por qué importa: salud, dinero, peligro) y una
+   pregunta abierta («y al final te digo…»). En el segundo 5 ya empieza el primer problema.
+3. **Superar lo esperado / que se note el esfuerzo:** algo que diga «aquí hay trabajo»: escenario rico (fondo pintado),
+   objetos que se arman, un dato con fuente («según veterinarios…»).
+4. **Variedad visual:** MrBeast corta cada 3-5 s en vídeos largos; en un Short, algo cambia cada 1-2 s (plano, objeto,
+   icono, rótulo). Ningún tramo de más de 2 s sin novedad.
+5. **Contraste:** alternar el problema (frío, oscuro, el animal tiembla, rojo) con el arreglo (cálido, contento, verde).
+6. **Ciclos de energía que crecen:** cada «Pero → Así que → Eso es» es un ciclo; los primeros, cortos y ligeros; el último,
+   el más fuerte. Ordenar los 4 problemas de menos a más grave.
+7. **Final en alto:** el premio grande al final y la última imagen divertida o tierna (el animal contento), y el «Y recuerda…»
+   que enlaza con el principio.
+8. **Cortar lo aburrido después de montar:** ver el vídeo como un espectador y quitar cada segundo sin novedad (paseos del
+   animal hasta su sitio, pausas). Tras publicar, mirar la curva de retención en YouTube Studio: el segundo donde cae es
+   lo que hay que arreglar en el siguiente.
