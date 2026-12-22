@@ -216,3 +216,12 @@ los dividimos por ~4. Comprobar cada punto en el storyboard antes de montar:
 8. **Cortar lo aburrido después de montar:** ver el vídeo como un espectador y quitar cada segundo sin novedad (paseos del
    animal hasta su sitio, pausas). Tras publicar, mirar la curva de retención en YouTube Studio: el segundo donde cae es
    lo que hay que arreglar en el siguiente.
+
+### Resultados 22-dic y lección: el problema está en el primer segundo
+- Reto del círculo: 1.2K vistas en 18 h 48 min, 128.7 % de reproducción media (retención excelente), pero pocas vistas.
+- Hamburguesa: 9.4K en 6 días, 104.5 %. La más fuerte (abuela): 16.0K en 28 días.
+- Canal, últimos 28 días: 61.5K vistas; **68.3 % se quedaron a mirar / 31.7 % lo descartaron** (objetivo: 70 %+).
+- Lectura: quien se queda ve el vídeo entero y repite (>100 %). Lo que falla es el deslizamiento del primer segundo.
+  El círculo abría con un plano general y personajes pequeños: no se entiende nada en 1 s, y por eso tuvo pocas vistas.
+- Regla nueva para el primer fotograma: un personaje grande y cerca haciendo lo imposible, más un rótulo grande con el
+  título (3 a 6 palabras) durante ~1.5 s, y la voz desde el fotograma 0. Nada de planos generales al abrir.
