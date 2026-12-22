@@ -1,0 +1,414 @@
+{
+ "name": "Leo",
+ "shirt": "#ffb020",
+ "count": 24,
+ "reps": 500,
+ "years": 1,
+ "duration": 20.6,
+ "captionColor": "#ffeb44",
+ "shots": [
+  {
+   "at": 0,
+   "scene": "desk",
+   "pet": "penguin",
+   "mode": "write",
+   "id": 5
+  },
+  {
+   "at": 2.74,
+   "scene": "lineup"
+  },
+  {
+   "at": 5.16,
+   "scene": "pitch",
+   "id": 0,
+   "food": "carrot"
+  },
+  {
+   "at": 6.6,
+   "scene": "pet",
+   "pet": "frog"
+  },
+  {
+   "at": 7.94,
+   "scene": "desk",
+   "pet": "frog",
+   "mode": "mud",
+   "id": 0
+  },
+  {
+   "at": 9.38,
+   "scene": "pitch",
+   "id": 1,
+   "food": "apple"
+  },
+  {
+   "at": 10.34,
+   "scene": "pet",
+   "pet": "fox"
+  },
+  {
+   "at": 11.14,
+   "scene": "desk",
+   "pet": "fox",
+   "mode": "copy",
+   "id": 2
+  },
+  {
+   "at": 12.58,
+   "scene": "pitch",
+   "id": 4,
+   "food": "steak"
+  },
+  {
+   "at": 13.42,
+   "scene": "pet",
+   "pet": "lion"
+  },
+  {
+   "at": 14.1,
+   "scene": "desk",
+   "pet": "lion",
+   "mode": "eat",
+   "id": 3
+  },
+  {
+   "at": 15.3,
+   "scene": "pitch",
+   "id": 5,
+   "food": "banana"
+  },
+  {
+   "at": 16.3,
+   "scene": "desk",
+   "pet": "penguin",
+   "mode": "write",
+   "id": 5
+  },
+  {
+   "at": 17.6,
+   "scene": "desk",
+   "pet": "penguin",
+   "mode": "ten",
+   "id": 5
+  }
+ ],
+ "lines": [
+  [
+   0.0,
+   "En este pueblo, tu mascota hace tus deberes."
+  ],
+  [
+   2.74,
+   "Y la mascota te toca lanzando comida."
+  ],
+  [
+   5.16,
+   "Leo lanzó una zanahoria y le tocó una rana: llenó el cuaderno de barro."
+  ],
+  [
+   9.38,
+   "Una manzana, un zorro: lo copió todo al revés."
+  ],
+  [
+   12.58,
+   "Un filete, un león: se comió el cuaderno."
+  ],
+  [
+   15.3,
+   "Pero la abuela tiene un pingüino… y su pingüino sacó un diez."
+  ]
+ ],
+ "words": [
+  [
+   0.0,
+   0.32,
+   "en"
+  ],
+  [
+   0.32,
+   0.52,
+   "este"
+  ],
+  [
+   0.52,
+   0.86,
+   "pueblo"
+  ],
+  [
+   1.16,
+   1.26,
+   "tu"
+  ],
+  [
+   1.26,
+   1.72,
+   "mascota"
+  ],
+  [
+   1.72,
+   1.94,
+   "hace"
+  ],
+  [
+   1.94,
+   2.14,
+   "tus"
+  ],
+  [
+   2.14,
+   2.74,
+   "deberes"
+  ],
+  [
+   2.74,
+   2.94,
+   "y"
+  ],
+  [
+   2.94,
+   3.04,
+   "la"
+  ],
+  [
+   3.04,
+   3.46,
+   "mascota"
+  ],
+  [
+   3.46,
+   3.62,
+   "te"
+  ],
+  [
+   3.62,
+   3.84,
+   "toca"
+  ],
+  [
+   3.84,
+   4.4,
+   "lanzando"
+  ],
+  [
+   4.4,
+   4.78,
+   "comida"
+  ],
+  [
+   5.16,
+   5.3,
+   "leo"
+  ],
+  [
+   5.3,
+   5.7,
+   "lanzó"
+  ],
+  [
+   5.7,
+   5.86,
+   "una"
+  ],
+  [
+   5.86,
+   6.4,
+   "zanahoria"
+  ],
+  [
+   6.4,
+   6.74,
+   "y"
+  ],
+  [
+   6.74,
+   6.84,
+   "le"
+  ],
+  [
+   6.84,
+   7.16,
+   "tocó"
+  ],
+  [
+   7.16,
+   7.32,
+   "una"
+  ],
+  [
+   7.32,
+   7.68,
+   "rana"
+  ],
+  [
+   7.94,
+   8.2,
+   "llenó"
+  ],
+  [
+   8.2,
+   8.28,
+   "el"
+  ],
+  [
+   8.28,
+   8.74,
+   "cuaderno"
+  ],
+  [
+   8.74,
+   8.82,
+   "de"
+  ],
+  [
+   8.82,
+   9.2,
+   "barro"
+  ],
+  [
+   9.38,
+   9.52,
+   "una"
+  ],
+  [
+   9.52,
+   10.1,
+   "manzana"
+  ],
+  [
+   10.34,
+   10.44,
+   "un"
+  ],
+  [
+   10.44,
+   10.92,
+   "zorro"
+  ],
+  [
+   11.14,
+   11.24,
+   "lo"
+  ],
+  [
+   11.24,
+   11.56,
+   "copió"
+  ],
+  [
+   11.56,
+   11.76,
+   "todo"
+  ],
+  [
+   11.76,
+   11.98,
+   "al"
+  ],
+  [
+   11.98,
+   12.38,
+   "revés"
+  ],
+  [
+   12.58,
+   12.7,
+   "un"
+  ],
+  [
+   12.7,
+   13.18,
+   "filete"
+  ],
+  [
+   13.42,
+   13.54,
+   "un"
+  ],
+  [
+   13.54,
+   13.92,
+   "león"
+  ],
+  [
+   14.1,
+   14.24,
+   "se"
+  ],
+  [
+   14.24,
+   14.54,
+   "comió"
+  ],
+  [
+   14.54,
+   14.62,
+   "el"
+  ],
+  [
+   14.62,
+   15.18,
+   "cuaderno"
+  ],
+  [
+   15.3,
+   15.48,
+   "pero"
+  ],
+  [
+   15.48,
+   15.62,
+   "la"
+  ],
+  [
+   15.62,
+   15.92,
+   "abuela"
+  ],
+  [
+   15.92,
+   16.18,
+   "tiene"
+  ],
+  [
+   16.18,
+   16.3,
+   "un"
+  ],
+  [
+   16.3,
+   16.8,
+   "pingüino"
+  ],
+  [
+   16.8,
+   17.12,
+   "y"
+  ],
+  [
+   17.12,
+   17.24,
+   "su"
+  ],
+  [
+   17.24,
+   17.72,
+   "pingüino"
+  ],
+  [
+   17.72,
+   18.06,
+   "sacó"
+  ],
+  [
+   18.06,
+   18.16,
+   "un"
+  ],
+  [
+   18.16,
+   18.32,
+   "10"
+  ]
+ ]
+}
