@@ -15,7 +15,7 @@ def cam(x,z,ty,d,dx=0,push=.86,h=None,fov=47,whip=0,shake=False):
     ks=[{'u':0,'pos':q(1),'target':[x,ty,z]},{'u':1,'pos':q(push),'target':[x,ty,z],'ease':'linear'}]
     if whip: ks=[{'f':-1,'pos':q(1),'target':[x+whip,ty,z]},{'f':4,'pos':q(1),'target':[x,ty,z],'ease':'easeOutCubic'},ks[1]]
     c=dict(fov=fov,keys=ks)
-    if shake: c['shake']=[{'f0':0,'f1':9,'ampDeg':[.5,.5],'mode':'alt','decay':.75}]
+    if shake: c['shake']=[{'f0':2,'f1':11,'ampDeg':[.5,.5],'mode':'alt','decay':.75}]
     return c
 
 s=lambda t,**k:dict(type=t,**k)
@@ -31,7 +31,7 @@ CASA=dict(type='fachada',pos=[0,-7],wall='#ffb3d1',base='#c86a9a',door='#8a4fd0'
 PLAZA=[dict(PAN,pos=[-9.4,-12]),dict(COR,pos=[9.4,-12])]
 charco=lambda x=0,z=.6,r=2.4,**k:dict(type='charco',pos=[x,z],r=r,**k)
 W2=dict(at=0)
-shot(0,'gancho',[A('tito',0,0,0,'scream',[(2,'grittedAngry')],[('armsUp',-9)],talk=[0,3])],cam(0,0,6.7,17,push=.84,h=5.0,shake=True),[N(0,size=3.9,y=8.1,dark=.85,rain=1),charco(r=2.8),dict(type='rayo',pos=[2.3,8.4,-1.2],at=2,size=.95),*PLAZA],sfx=[s('thunder',at=1,gain=-5),RAIN])
+shot(0,'gancho',[A('tito',0,0,0,'scream',[(2,'grittedAngry')],[('armsUp',-9)],talk=[0,3])],cam(0,0,6.7,17,push=.84,h=5.0,shake=True),[N(0,size=3.9,y=8.1,dark=.85,rain=1),charco(r=2.8),dict(type='rayo',pos=[2.3,8.4,-1.2],at=2,size=.95),*PLAZA],sfx=[s('thunder',at=1,gain=-5),RAIN],motionBlur='off')
 shot(4,'contagio',[A('nina',-2.6,.4,14,'scream',clips=[('recoil',-9)]),A('cartero',0,-2.2,0,'worried',clips=[('shrugOut',-9)]),A('panadero',2.6,.4,-14,'hollowShock',clips=[('recoil',-9)])],cam(0,0,5.4,21,push=.88,whip=8),[N(-2.6,.4,size=2.2,y=7.7,appear=L(5,4),dark=.6),N(0,-2.2,size=2.2,y=9.0,appear=L(6,4)-2,dark=.6),N(2.6,.4,size=2.2,y=7.9,appear=L(7,4)-3,dark=.6),*PLAZA],sound='whoosh',sfx=[s('pop',word=5),s('pop_b',word=6),s('pop_c',word=7)])
 shot(8,'nube',[A('nina',0,0,0,'worried',look=[0,-.05])],cam(0,0,6.2,12.5,push=.86,h=5.6),[N(0,size=3.4,dark=.65,y=7.9),*PLAZA],sfx=[s('bell_pop',at=0)])
 run=dict(character='nina',pos=[-5,0],to=[5,0],yaw=62,clips=[{'clip':'runLeaning','at':-100}],faces=[{'f':0,'v':'scream'}])
