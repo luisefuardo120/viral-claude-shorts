@@ -225,3 +225,13 @@ los dividimos por ~4. Comprobar cada punto en el storyboard antes de montar:
   El círculo abría con un plano general y personajes pequeños: no se entiende nada en 1 s, y por eso tuvo pocas vistas.
 - Regla nueva para el primer fotograma: un personaje grande y cerca haciendo lo imposible, más un rótulo grande con el
   título (3 a 6 palabras) durante ~1.5 s, y la voz desde el fotograma 0. Nada de planos generales al abrir.
+
+### Investigación 30-dic: de qué van las historias estilo bloques con millones de vistas
+Búsqueda directa en YouTube (unos 650 vídeos) y transcripción de 7 de los más vistos.
+- **Historias con regla rara:** ver tu suerte (8.6M), gritar «ayuda» trae un héroe una sola vez (7.8M), todos salen de fiesta menos yo (7.6M),
+  prohibido hablar (7.3M), superpoder de un solo uso (5.4M), pausar personas (3.9M), a los 12 lo olvidas todo (3.5M), si chocas te casas (3.2M).
+- **Familia y emoción:** la niña adoptada por el policía (13M en 2 semanas), infancia difícil (37M), papá salva a su hijo (1.2M en 3 días).
+- **Memes y juegos concretos** (99 Nights, Dead Rails): 60-135M, pero dependen de personajes y juegos ajenos. No los hacemos.
+- **Esqueleto común:** regla en la 1.ª frase → el límite («solo una vez», «a los 12») → 2 o 3 ejemplos rápidos y graciosos →
+  el protagonista es la excepción → un peligro real → giro que explica POR QUÉ existe la regla. Duran 43-50 s (los simples) o 2-2,5 min.
+- **Copiar el título no funciona:** las copias de «ver tu suerte», «a los 12 olvidas todo» o «pausar» tienen entre 60 y 33 mil vistas.
