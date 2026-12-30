@@ -239,3 +239,12 @@ Búsqueda directa en YouTube (unos 650 vídeos) y transcripción de 7 de los má
   15 versiones y casi todas se quedan en 1-30 mil vistas. En cada tema solo gana una o dos (la sombra «de grande»: 8.8M en 1 día).
   Antes de escribir un guion, buscar la idea en YouTube en español e inglés.
 - **Conclusión:** la idea sola no gana, gana la mejor versión. Nuestra ventaja: personajes que se repiten (abuela, Tito, la nube) y acabado.
+
+### Fórmula de las historias largas «¿Y si tú…?» (del vídeo de TOI de la abuela, 42M, 20 min, leído entero)
+1. La pregunta en la 1.ª frase y la historia ya en marcha en el segundo 5 (el bebé recién nacido).
+2. Avanza por edades o días («a los 5», «a los 7»): cada tramo es una escena corta con su chiste; más o menos un remate cada 8-10 s.
+3. El protagonista no sabe que es especial: la gracia está en la reacción de los demás.
+4. Todo lo del principio vuelve al final (sopa, huevos, cuerda): cada chiste es una pieza de la gran escena.
+5. A mitad se descubre el secreto; luego pruebas cada vez más grandes; al 80 % un peligro real que obliga a renunciar a ganar.
+6. Giro doble: la abuela era el «pez», y se explica por qué lo hizo. Imagen final igual a la primera, y un último chiste.
+- Omnify no tiene API y prohíbe el uso automático: el usuario pega la idea a mano. Ideas en `videos/omnify-*/idea.txt`.
