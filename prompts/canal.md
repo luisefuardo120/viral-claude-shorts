@@ -235,3 +235,7 @@ Búsqueda directa en YouTube (unos 650 vídeos) y transcripción de 7 de los má
 - **Esqueleto común:** regla en la 1.ª frase → el límite («solo una vez», «a los 12») → 2 o 3 ejemplos rápidos y graciosos →
   el protagonista es la excepción → un peligro real → giro que explica POR QUÉ existe la regla. Duran 43-50 s (los simples) o 2-2,5 min.
 - **Copiar el título no funciona:** las copias de «ver tu suerte», «a los 12 olvidas todo» o «pausar» tienen entre 60 y 33 mil vistas.
+- **Ideas quemadas (no usar):** abrazos contados, tu sombra, mascotas que hablan un minuto, las cosas perdidas vuelven. Cada una tiene más de
+  15 versiones y casi todas se quedan en 1-30 mil vistas. En cada tema solo gana una o dos (la sombra «de grande»: 8.8M en 1 día).
+  Antes de escribir un guion, buscar la idea en YouTube en español e inglés.
+- **Conclusión:** la idea sola no gana, gana la mejor versión. Nuestra ventaja: personajes que se repiten (abuela, Tito, la nube) y acabado.
