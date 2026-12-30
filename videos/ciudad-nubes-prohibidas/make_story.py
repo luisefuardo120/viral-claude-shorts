@@ -14,7 +14,7 @@ base=lambda x,z=0:charco(x,z)
 # 1. el secreto
 shot(0,'gancho',[A('abuela',-2.45,.2,24,'nervous',[(3,'worried')],[('rest',-20)]),A('tito',2.45,.2,-24,'hollowShock',[(4,'scream')],[('rest',-9)])],cam(0,-.6,5.9,18.6,push=.86,h=5.2),[cuarto(wall='#7fd0c4'),arm(pos=[0,-2.6],open=[[-10,.75],[8,1]]),N(0,-1.9,y=5.3,size=3.1,dark=.2,rain=0,moods=[[-1,'susto']],tremble=True,**LOLA)],base=INT,sfx=[s('riser',word=4,lead=1.2,gain=-8),s('pop',at=0)],motionBlur='off')
 shot(7,'esconde',[A('abuela',0,.8,0,'smug',[(9,'happyArcs')],[('pointUp',9)])],cam(0,.8,5.0,9.8,push=.86),[cuarto(wall='#7fd0c4'),arm(pos=[0,-3.2],open=[[0,0]],rattle=True)],base=INT,sfx=[s('pop_soft',word=9)])
-shot(11,'armario',[A('abuela',-2.9,1,34,'dotSmile',clips=[('reachForward',-9)])],cam(.3,-1,4.7,12.5,push=.72),[cuarto(wall='#7fd0c4'),arm(pos=[.3,-2.6],open=[[0,1],[F(14,11,4),1],[F(14,11,13),0]]),N(.3,-1.9,y=4.2,size=2.8,dark=.2,rain=0,moods=[[-1,'feliz'],[F(14,11),'susto']],**LOLA)],base=INT,sfx=[s('hit' if False else 'click',word=14,gain=2)])
+shot(11,'armario',[A('abuela',-2.9,1,34,'dotSmile',clips=[('reachForward',-9)])],cam(.3,-1,4.7,12.5,push=.72),[cuarto(wall='#7fd0c4'),arm(pos=[.3,-2.6],open=[[0,1],[F(14,11,4),1],[F(14,11,13),0]]),N(.3,-3.0,y=4.2,size=2.7,dark=.2,rain=0,moods=[[-1,'feliz'],[F(14,11),'susto']],**LOLA)],base=INT,sfx=[s('hit' if False else 'click',word=14,gain=2)])
 shot(15,'policia',[A('policia',0,0,0,'angryFrown',[(17,'grittedAngry')],[('pointUp',17)])],cam(0,0,5.0,12,push=.8,whip=8),[*PLAZA,dict(type='cartel',pos=[2.3,-3.6])],sound='whoosh')
 jaula=lambda x,y,z,**k:dict(type='jaula',pos=[x,y,z],**k)
 lleva=lambda c,x0,x1:dict(character=c,pos=[x0,0],to=[x1,0],yaw=58,clips=[{'clip':'walk','at':-100},{'clip':'presentPlate','at':-40}],faces=[{'f':0,'v':'smug'}])

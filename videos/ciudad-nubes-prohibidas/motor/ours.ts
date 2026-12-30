@@ -35,7 +35,7 @@ vfx.add("nube", (p, seed) => {
     mesh(g, new THREE.TorusGeometry(.2, .05, 10, 24, Math.PI), ink, [0, happy ? -.12 : -.3, 1.05], [1, 1, 1], [0, 0, happy ? Math.PI : 0], false);
     return g;
   };
-  const ink2 = M("#1d2033", .4), wht = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+  const ink2 = M("#1d2033", .4), wht = M("#ffffff", .5);
   const scared = new THREE.Group(), asleep = new THREE.Group();
   for (const q of [-1, 1]) {
     mesh(scared, ball, wht, [q * .42, .14, .98], [.25, .3, .08], [0, 0, 0], false); mesh(scared, ball, ink2, [q * .42, .12, 1.06], [.1, .12, .04], [0, 0, 0], false);
