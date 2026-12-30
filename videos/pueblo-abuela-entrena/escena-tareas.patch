@@ -1,5 +1,5 @@
 --- town.js.bak5	2026-12-29 08:53:58.123586096 +0000
-+++ town.js	2026-12-29 08:55:20.501820040 +0000
++++ town.js	2026-12-30 09:45:18.758782906 +0000
 @@ -1,7 +1,7 @@
  // World units are metres. Characters face +Z. Rebuild each frame from time for seekable renders.
  import * as T from 'three';
@@ -49,7 +49,7 @@
 +    if (shot.close) view(-3.2 + 0.4 * p, 2.0, 9.6, 0.6, 2.0, 2.4, 46);
 +    else view(0, 2.2, 11.6 - 0.6 * p, -0.1, 1.9, 2.4, 52);
 +  } else if (m === 'laundry') {
-+    const k = shot.k || 4.5, left = max(0, 10 - floor(s * k)), done = min(8, floor(s * k * 0.8) + 1);
++    const k = shot.k || 4.5, c0 = shot.c0 === undefined ? 10 : shot.c0, left = max(0, c0 - floor(s * k)), done = min(8, floor((10 - c0 + s * k) * 0.8) + 1);
 +    for (let i of sides) D(wood, i * 2.6, 1.85, -0.4, 0.12, 3.7, 0.12);
 +    rod(white, [-2.6, 3.6, -0.4], [2.6, 3.6, -0.4], 0.03);
 +    for (let j = 0; j < done; j++) {

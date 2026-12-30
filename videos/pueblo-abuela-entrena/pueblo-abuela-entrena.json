@@ -22,6 +22,12 @@
    "tag": "200 KG"
   },
   {
+   "at": 2.34,
+   "scene": "chore",
+   "mode": "dodge",
+   "id": 5
+  },
+  {
    "at": 3.8,
    "scene": "chore",
    "mode": "granny",
@@ -61,16 +67,17 @@
    "at": 10.32,
    "scene": "chore",
    "mode": "laundry",
-   "k": 4.2,
+   "k": 3.3,
    "id": 2
   },
   {
    "at": 12.42,
    "scene": "chore",
    "mode": "laundry",
-   "k": 9,
+   "k": 5,
    "fast": true,
-   "id": 2
+   "id": 2,
+   "c0": 3
   },
   {
    "at": 13.36,
