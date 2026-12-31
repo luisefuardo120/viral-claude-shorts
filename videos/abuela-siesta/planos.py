@@ -24,8 +24,8 @@ def p1():
             gir=lerp(0,1,(t-3.3)/.35) if susto else 0;y2=lerp(yaw,yaw_de(.35,-1),(t-3.75)/.35) if t>3.75 else yaw
             rest=r3(.16,-.12,.45);sus=pos+V((-.24,-.12,.95));m1=rest.lerp(hx,h) if not susto else sus.lerp(sus,1);m2=r3(-.1,-.28,.6) if not susto else pos+V((.26,-.1,.95))
             A.pose(f,pos+ex+V((.16*gir,-.2*gir,0)),y2,lean=(.1-.25*gir,0,0),head=(-.05,0,.1 if t<3.3 else 0),hands=[m2+ex+V((.16*gir,-.2*gir,0)),m1+ex*1+V((.16*gir,-.2*gir,0))] if not susto else [m1+ex+V((.16*gir,-.2*gir,0)),m2+ex+V((.16*gir,-.2*gir,0))],boca='lengua' if t<2.8 else 'o',ojo=1 if not susto else 1.18,mir=(-.006 if t<3.7 else 0,.004))
-        pb=V((-1.36,3.2,0));gol=keys(t,[(3.0,0),(3.9,0),(4.15,1),(4.95,1)]);tap=.05*max(0,math.sin((t-3)*11))
-        B.pose(f,pb,yaw_de(.12,-1),lean=(.03+.2*gol,0,0),head=(.08,.05*math.sin(t*3),.1),hands=[pb+V((-.25,-.02,.62)),pb+V((.27,-.02,.62))],pole=(1.6,.1,-.1),boca='triste' if t<4.1 else 'sonrisa',mir=(.007,-.012),blink=.35 if t<4.2 else 0,feet=[pb+V((-.075,-.01,.056)),pb+V((.08,-.03,.056+tap))])
+        pb=V((-1.36,lerp(3.5,3.2,(t-3.05)/.75),0));gol=keys(t,[(3.0,0),(3.9,0),(4.15,1),(4.95,1)]);tap=.022*max(0,math.sin((t-3)*11))
+        B.pose(f,pb,yaw_de(.12,-1),lean=(.03+.13*gol,0,0),head=(.08,.05*math.sin(t*3),.1),hands=[pb+V((-.25,-.02,.62)),pb+V((.27,-.02,.62))],pole=(1.6,.1,-.1),boca='triste' if t<4.1 else 'sonrisa',mir=(.007,-.012),blink=.35 if t<4.2 else 0,feet=[pb+V((-.075,-.01,.056)),pb+V((.08,-.03,.056+tap))])
 def p2():
     G['XP']=(-.5,5);pon(*CASA,'tierra');A=nino();B=abuela();rg=regadera();G['QB']=0
     fl=[flor((2.2+.17*(k%4)+.03*k,.42+.36*(k//4)+.05*(k%3),.03),['#ff6fa3','#ffd23f','#ffffff','#ff8a3d','#9b7bea'][k%5],.24+.05*(k%3),1.1) for k in range(8)]

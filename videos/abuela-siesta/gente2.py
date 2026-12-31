@@ -43,12 +43,15 @@ class Persona:
         s.root.location=pos;s.root.rotation_euler=(0,0,yaw);s.root.scale=(1,1,1);s.hip.location=(0,0,hz);s.hip.scale=(k,k,k);s.tor.rotation_euler=lean;s.head.location=(0,-.004,s.neck);s.head.rotation_euler=head
         T=Rm@M.Translation((0,0,hz))@M.Scale(k,4)@Euler(lean).to_matrix().to_4x4()
         R3=Rm.to_3x3()
+        atr=R3@V((0,math.sin(max(0,lean[0]))*hz*1.05,0)) if getattr(s,'falda',0) and tuple(knee)==(0,-1,0) else None  # la falda se va hacia atras al inclinarse: los pies la siguen
+        if atr is not None:knee=(0,1,0)
         for i,sg in enumerate((-1,1)):
             sh=T@V((sg*s.shx,0,s.shz));h=V(hands[i]) if hands else sh+R3@V((sg*.05,0,-.3))
             e,h=ik(sh,h,s.al,s.al,R3@V((pole[0]*sg,pole[1],pole[2])));_pts(s.arm[i],(sh,e,h),f)
             s.hand[i].location=h;d=(h-e).normalized();q=(-d).to_track_quat('Z','Y');s.hand[i].rotation_mode='QUATERNION';s.hand[i].rotation_quaternion=q@Euler(hrot[i]).to_quaternion()
             s.hand[i].keyframe_insert('location',frame=f);s.hand[i].keyframe_insert('rotation_quaternion',frame=f)
             hp=Rm@V((sg*s.lx*k,0,hz+.02*k));ft=V(feet[i]) if feet else Rm@V((sg*s.lx*1.15*k,0,.05*k))
+            if atr is not None:ft=ft+atr
             kn,ft=ik(hp,ft,s.leg*s.ks*k,s.leg*s.ks*k,R3@V(knee));_pts(s.lg[i],(hp,kn,ft),f);s.foot[i].location=(ft.x,ft.y,ft.z-.05*k);s.foot[i].rotation_euler=(0,0,yaw+sg*.12)
             s.foot[i].keyframe_insert('location',frame=f);s.foot[i].keyframe_insert('rotation_euler',frame=f)
         for o in s.ojos:o.scale=(ojo,1,max(.08,1-blink)*ojo);o.keyframe_insert('scale',frame=f)
@@ -85,7 +88,7 @@ def nino():
 def abuela(c1='#d8344a',c2='#6a3f8f',c3='#e6e1dc',c4='#3fa7a0',piel='#f0a272',ojo='#4a6b3a',casco=None):
     ro=mat(c1,.8,bump=.55,scale=120,sheen=.35);fa=mat(c2,.75,bump=.25,scale=150,sheen=.2);me=mat(piel,.5)
     def zap(q):ball((.06,.095,.045),(0,-.03,.038),mat(c4,.8,bump=.5,scale=110,sheen=.5),q);ball(.024,(0,-.085,.075),mat('#fff3df',.9,sheen=.6),q)
-    s=Persona(1.12,piel,None,ro,me,zap,leg=.34,armr=.056,legr=.05,hr=.225);s.neck=.59;s.ks=.495;s.lx=.056;s.shx=.112;s.shz=.3
+    s=Persona(1.12,piel,None,ro,me,zap,leg=.34,armr=.056,legr=.05,hr=.225);s.neck=.59;s.falda=1;s.ks=.495;s.lx=.056;s.shx=.112;s.shz=.3
     lathe([(0,-.2),(.17,-.2),(.185,-.17),(.178,-.08),(.165,.0),(.15,.06),(.1,.1),(0,.1)],fa,par=s.tor,sy=.86)
     lathe([(0,-.03),(.15,-.035),(.166,-.01),(.168,.08),(.155,.2),(.135,.3),(.095,.36),(.05,.385),(0,.39)],ro,par=s.tor,sy=.86)
     bl=mat('#fff3df',.8,bump=.3,scale=150);lathe([(.0,.345),(.09,.35),(.098,.372),(.07,.392),(0,.395)],bl,par=s.tor,sy=.9)
