@@ -335,12 +335,12 @@ def p17():
         CASC.scale=(B.k*1.15,)*3;K(CASC,f,'location','rotation_euler','scale')
         k=V((-.28,-.42,0));gi=smooth((t-.75)/.25);A.pose(f,k,lerp(0,yaw_de(.62,-1),gi),head=(-.02-.24*gi,0,.38*gi),lean=(-.06*gi,0,0),hands=[k+V((-.21,-.05,.35)),k+V((.21,-.05,.35))],boca='triste' if t<.8 else 'o',ojo=1.1,mir=(.008*gi,.010*gi),blink=parp(f,60))
 def p18():
-    R=pista(4);A=nino();E_=minero(A);A.luz.energy=6;pol=Chorro(40,(.03,.07),mat('#c9a184',1),.6,5);a0,w=-1.93,.40
+    R=pista(4);A=nino();E_=minero(A);A.luz.energy=6;[setattr(o,'location',(0,0,-20)) for o in R[0][3].o];R[0]=(*R[0][:3],type('SinHumo',(),{'pon':lambda *a,**k:None})());pol=Chorro(40,(.03,.07),mat('#c9a184',1),.6,5);a0,w=-1.93,.40
     luz('AREA',(-.5,-1.2,2.0),60,(1,.9,.75),1.5,(0,1.8,.7));up=cam_([(0,(-1.5,-1.75,.95,-1.62,1.9,.86)),(1.14,(-.1,-1.9,.92,-.18,1.9,.84)),(2.28,(1.2,-2.05,1.0,1.12,1.9,.86))],lens=36)[1]
     for f,t in F('p18'):
         up(f);m=corre(R[0],f,t,a0,w,.42,0,brazo=True,mira=-.45)
         for i,r in enumerate(R[1:]):corre(r,f,t,[-3.0,-4.1,-5.2][i],[1.15,1.17,1.15][i],[-.45,-.4,-.45][i],i+1)
-        p,y=en_pista(a0+w*t-.31,.42);d=fwd(y);s=V((math.cos(y),math.sin(y),0));ph=t*3.1;pj=.02*abs(math.sin(ph*6.28))
+        p,y=en_pista(a0+w*t-.345,.42);d=fwd(y);s=V((math.cos(y),math.sin(y),0));ph=t*3.1;pj=.02*abs(math.sin(ph*6.28))
         andar(A,f,p+V((0,0,pj)),y,ph,amp=.24,alto=.17,lean=(.5,0,.08*math.sin(ph*6.28)),hipz=.33,head=(-.42,0,-.55),hands=[m@V((-.2,.42,.98)),m@V((.2,.42,.98))],boca='o' if int(t*3)%3 else 'risa',mir=(-.004,0),blink=1 if t%1<.09 else 0)
         pol.pon(f,lambda t0:(lambda q:(q[0]+V((0,0,.05)),-fwd(q[1])*.6+V((0,0,.35))))(en_pista(a0+w*t0-.33,.42)),spread=.25,g=0,crece=lambda x:math.sin(math.pi*x)*1.1)
 if __name__=='__main__':
