@@ -86,9 +86,9 @@ def p5():
     G['QB']=1;pon(*CASA,'perro');burb.scale=(.0001,)*3;A=nino();luces();up=cam_([(0,(.05,-2.0,1.32,-.13,.9,1.07)),(1.5,(-.02,-1.75,1.24,-.17,.9,1.05)),(2.32,(-.05,-1.6,1.2,-.2,.9,1.02))])[1]
     for f,t in F('p5'):
         up(f);b=perro_base(f,t);sq=keys(t,[(0,0),(1.38,0),(1.5,1),(1.68,0)]);perro.location=(-.27,.72,.86+.01*b-.03*sq);perro.scale=(1+.05*sq,1+.05*sq,1-.09*sq);K(perro,f,'location','scale')
-        dz=keys(t,[(0,.46),(.9,.40),(1.2,.44),(1.45,0)]);gorro.location=(0,.02*dz,dz);gorro.rotation_euler=(0,.12*math.sin(t*6)*(dz>.05),0);K(gorro,f,'location','rotation_euler')
+        dz=keys(t,[(0,.46),(.9,.40),(1.2,.44),(1.45,0)]);ad=min(1,dz/.34);gorro.location=(.27*ad,-.22*ad,dz-.17*ad);gorro.rotation_euler=(0,.12*math.sin(t*6)*(dz>.05),0);K(gorro,f,'location','rotation_euler')
         ce=t>1.95;ojosperro(f,not ce,not ce)
-        hun=smooth((t-1.85)/.4);k=V((-.50+.1*hun,1.04+.15*hun,.60-.8*hun));w=V((-.27,.74,.86+dz+.09));
+        hun=smooth((t-1.85)/.4);k=V((-.50+.1*hun,1.04+.15*hun,.60-.8*hun));w=V((-.27+.27*ad,.74-.22*ad,.86+dz-.17*ad+.09));
         man=[w+V((-.16,.06,0)),w+V((.17,.06,0))] if t<1.62 else [k+V((-.27,-.1,.8)),k+V((.27,-.1,.8))]
         A.pose(f,k,yaw_de(.42,-.9),lean=(.12,0,.05*math.sin(t*5)),hipz=.22,head=(.16+.1*(dz<.05),.1*math.sin(t*3),.05),hands=man,feet=[k+V((-.1,.1,.05)),k+V((.1,.1,.05))],pole=(1.2,.2,-.2),boca='lengua' if t<1.45 else 'risa',mir=(-.003,-.014 if t<1.6 else 0),blink=parp(f,20))
         pomp.location=(.262,-.002,.285+.02*sq);K(pomp,f,'location')
@@ -108,12 +108,12 @@ def p6():
         sac=.03*math.sin(t*11) if hab else 0
         B.pose(f,BP,yaw_de(.72,-.70),lean=(.16+.02*math.sin(t*2),0,-.05),head=(.10+sac,.07+.05*math.sin(t*2.3),.32-.28*q*(t>2.9)),hands=(izq,fr_.lerp(BP+V((.2,-.25,.6)),q*0)),hrot=((0,0,0),(.9,0,0)),pole=(1,.6,-.7),boca=bo,blink=parp(f,55),mir=(.004,-.006))
 def p7():
-    G['QB']=1;pon(*CASA,'perro','tierra','puerta_s','dentro','monton','cubeta');burb.scale=(.0001,)*3;A=nino();minero(A);pal=pala_();B=abuela();tz_=tazon();cu_=tube([(0,0,0),(0,0,.1),(0,0,.2)],.009,oro,order=2);cb_=ball((.03,.02,.012),(0,0,0),oro)
+    G['QB']=1;pon(*CASA,'perro','tierra','puerta_s','dentro','monton','cubeta');burb.scale=(.0001,)*3;A=nino();minero(A);pal=pala_();B=abuela();tz_=tazon();cu_=tube([(0,0,0),(0,0,.12),(0,0,.24)],.009,oro,order=2);cb_=ball((.03,.02,.012),(0,0,0),oro)
     ch=Chorro(26,(.014,.03),tz,.7,7);luces();up=cam_([(0,(-.34,-3.35,1.1,-.30,.8,.88)),(.28,(-.32,-3.3,1.08,-.30,.8,.86)),(1.28,(.38,-7.35,-.25,-.08,.3,-.80)),(2.02,(.28,-7.1,-.33,-.08,.3,-.82))])[1]
     for f,t in F('p7'):
         up(f);linterna(f);b=perro_base(f,t);sor=max(0,math.sin(t*9));perro.location=(-.27+.03,.66,.86-.045*sor);perro.rotation_euler=(math.radians(6)+.22*sor,math.radians(4),math.radians(-10));K(perro,f,'location','rotation_euler');ojosperro(f,True,True)
         ta=V((-.18,.43,.67));tz_.location=ta;K(tz_,f,'location')
-        BP=V((-.92,.64,0));m=V((-.52,.42,.9+.03*math.sin(t*9)));cu_.location=m-V((0,0,.05));cu_.rotation_euler=(0,1.2,0);cb_.location=m+V((.19,0,.02));K(cu_,f,'location','rotation_euler');K(cb_,f,'location')
+        BP=V((-.92,.64,0));m=V((-.52,.42,.9+.03*math.sin(t*9)));cu_.location=m-V((0,0,.05));cu_.rotation_euler=(0,1.85,0);cb_.location=m+V((.235,0,-.116));K(cu_,f,'location','rotation_euler');K(cb_,f,'location')
         B.pose(f,BP,yaw_de(.72,-.70),lean=(.14,0,-.05),head=(.12,.07*math.sin(t*4),.3),hands=(BP+V((-.25,-.2,.48)),m),pole=(1,.6,-.7),boca='sonrisa',blink=parp(f,20),mir=(.004,-.008))
         gp,fw,p=cavar(A,f,V((-.34,.36,TZ+.015)),yaw_de(-.80,-.60),pal,fase=4)
         ch.pon(f,lambda t0:(gp+fw*.1+V((0,0,.4)),V((1.35,-.05,1.4))),spread=.35,g=2.3,piso=TZ+.05)
@@ -317,13 +317,22 @@ def p17():
         hz=keys(t,[(1.0,.62),(1.5,1.72),(1.88,0)]) if t<1.5 else keys(t,[(1.5,.45),(1.86,0)])
         cp=(cab+V((0,0,.0)))
         orig=pb+V((.32,-.12,.5));cp=orig.lerp(cab+V((0,-.0,.45)),ha) if t<1.5 else (cab+V((0,0,.45))).lerp(cab,po)
-        CASC.location=cp;CASC.rotation_euler=(0,0,y);CASC.scale=(B.k*1.15,)*3;K(CASC,f,'location','rotation_euler','scale')
+        gira=2*math.pi*min(1,max(0,(t-1.05)/.72))
         s=V((math.cos(y),math.sin(y),0));hab=2.32<t<2.62 or 2.95<t<3.5;ap=smooth((t-2.85)/.2)
         if t<1.0:mm=[pb-s*.24+V((0,-.05,.42)),cp+s*-.02+V((0,-.02,.0))]
-        elif t<1.95:mm=[cp-s*.28+V((0,0,.05)),cp+s*.28+V((0,0,.05))]
-        else:q=smooth((t-1.95)/.25);mm=[(cp-s*.28).lerp(pb-s*.27+V((0,-.02,.6)),q),(cp+s*.28).lerp(pb+s*.27+V((0,-.02,.6)),q).lerp(pb-s*.02+fwd(y)*.42+V((0,0,.70)),ap)]
+        elif t<1.95:q=smooth((t-1.0)/.16);mm=[(orig-s*.02+V((0,-.02,0))).lerp(cab-s*.40+V((0,-.05,.10)),q),(orig+s*.02).lerp(cab+s*.40+V((0,-.05,.10)),q)]
+        else:q=smooth((t-1.95)/.25);mm=[(cab-s*.40+V((0,-.05,.10))).lerp(pb-s*.27+V((0,-.02,.6)),q),(cab+s*.40+V((0,-.05,.10))).lerp(pb+s*.27+V((0,-.02,.6)),q).lerp(pb-s*.02+fwd(y)*.42+V((0,0,.70)),ap)]
+        TB=None
         if t<.85:andar(B,f,pb,y,t*1.9,amp=.1,alto=.05,hands=mm,boca='sonrisa')
-        else:B.pose(f,pb,y,lean=(.05+.1*ap,0,0),head=(.22 if t>1.9 else .0,.05*math.sin(t*3),-.25*smooth((t-1.9)/.3)),hands=mm,pole=(1.4,.2,-.3),boca=('risa' if math.sin(t*24)>-.2 else 'o') if hab else 'sonrisa',mir=(-.008,-.012) if t>1.9 else (0,.004),blink=1 if 2.05<t<2.12 else 0)
+        hc=(.22*smooth((t-1.87)/.14),.05*math.sin(t*3),-.25*smooth((t-1.9)/.3))
+        if t>=.85:TB=B.pose(f,pb,y,lean=(.05+.1*ap,0,0),head=hc,hands=mm,pole=(1.4,.2,-.3),boca=('risa' if math.sin(t*24)>-.2 else 'o') if hab else 'sonrisa',mir=(-.008,-.012) if t>1.9 else (0,.004),blink=1 if 2.05<t<2.12 else 0)
+        if TB is None:CASC.location=cp;CASC.rotation_euler=(0,0,y)
+        else:
+            MC=TB@M.Translation((0,-.004,B.neck))@Euler(hc).to_matrix().to_4x4();hp=MC.translation;rc=MC.to_euler()
+            alto_=hp+V((0,0,.62));CASC.location=(orig.lerp(alto_,1-(1-min(1,max(0,(t-1.02)/.45)))**2) if t<1.47 else alto_.lerp(hp,min(1,(t-1.47)/.38)**2))
+            if t<1.85:CASC.rotation_euler=(-gira,0,y)
+            else:CASC.rotation_euler=(rc.x-.2*smooth((t-1.87)/.14),rc.y,rc.z);CASC.location=hp+MC.to_3x3()@V((0,.01,.025))
+        CASC.scale=(B.k*1.15,)*3;K(CASC,f,'location','rotation_euler','scale')
         k=V((-.28,-.42,0));gi=smooth((t-.75)/.25);A.pose(f,k,lerp(0,yaw_de(.62,-1),gi),head=(-.02-.24*gi,0,.38*gi),lean=(-.06*gi,0,0),hands=[k+V((-.21,-.05,.35)),k+V((.21,-.05,.35))],boca='triste' if t<.8 else 'o',ojo=1.1,mir=(.008*gi,.010*gi),blink=parp(f,60))
 def p18():
     R=pista(4);A=nino();E_=minero(A);A.luz.energy=6;pol=Chorro(40,(.03,.07),mat('#c9a184',1),.6,5);a0,w=-1.93,.40
